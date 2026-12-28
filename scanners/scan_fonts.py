@@ -5,10 +5,125 @@ Scans the 'fonts/' folder and extracts authentic TrueType / OpenType font family
 import os
 import json
 import struct
+import urllib.request
 from typing import List, Dict, Any, Optional
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS_DIR = os.path.join(PROJECT_ROOT, "fonts")
+
+_GF_BASE = "https://raw.githubusercontent.com/google/fonts/main/ofl"
+
+# Curated extra SIL OFL fonts downloadable on demand from Google Fonts (static TTFs only)
+DOWNLOADABLE_FONT_CATALOG: List[Dict[str, str]] = [
+    {
+        "id": "aref-ruqaa-ink",
+        "font_family": "Aref Ruqaa Ink",
+        "filename": "ArefRuqaaInk-Regular.ttf",
+        "label": "Aref Ruqaa Ink (رقعة حبرية)",
+        "style": "Ruqaa / Ink",
+        "license": "SIL OFL",
+        "url": f"{_GF_BASE}/arefruqaaink/ArefRuqaaInk-Regular.ttf",
+    },
+    {
+        "id": "lateef-bold",
+        "font_family": "Lateef Bold",
+        "filename": "Lateef-Bold.ttf",
+        "label": "Lateef Bold (نسخ عريض هادئ)",
+        "style": "Naskh / Bold",
+        "license": "SIL OFL",
+        "url": f"{_GF_BASE}/lateef/Lateef-Bold.ttf",
+    },
+    {
+        "id": "harmattan-bold",
+        "font_family": "Harmattan Bold",
+        "filename": "Harmattan-Bold.ttf",
+        "label": "Harmattan Bold (نسخ واضح عريض)",
+        "style": "Naskh / Bold",
+        "license": "SIL OFL",
+        "url": f"{_GF_BASE}/harmattan/Harmattan-Bold.ttf",
+    },
+    {
+        "id": "lalezar",
+        "font_family": "Lalezar",
+        "filename": "Lalezar-Regular.ttf",
+        "label": "Lalezar (عناوين عريضة قوية)",
+        "style": "Display",
+        "license": "SIL OFL",
+        "url": f"{_GF_BASE}/lalezar/Lalezar-Regular.ttf",
+    },
+    {
+        "id": "ibm-plex-arabic",
+        "font_family": "IBM Plex Sans Arabic",
+        "filename": "IBMPlexSansArabic-Bold.ttf",
+        "label": "IBM Plex Arabic (حديث أنيق)",
+        "style": "Modern",
+        "license": "SIL OFL",
+        "url": f"{_GF_BASE}/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
+    },
+    {
+        "id": "tajawal-bold",
+        "font_family": "Tajawal",
+        "filename": "Tajawal-Bold.ttf",
+        "label": "Tajawal Bold (بسيط ونظيف)",
+        "style": "Modern",
+        "license": "SIL OFL",
+        "url": f"{_GF_BASE}/tajawal/Tajawal-Bold.ttf",
+    },
+    {
+        "id": "almarai-bold",
+        "font_family": "Almarai",
+        "filename": "Almarai-Bold.ttf",
+        "label": "Almarai Bold (معاصر واضح)",
+        "style": "Modern",
+        "license": "SIL OFL",
+        "url": f"{_GF_BASE}/almarai/Almarai-Bold.ttf",
+    },
+]
+
+def get_font_catalog_status() -> Dict[str, Any]:
+    os.makedirs(FONTS_DIR, exist_ok=True)
+    existing = set(os.listdir(FONTS_DIR))
+    items = []
+    for entry in DOWNLOADABLE_FONT_CATALOG:
+        items.append({
+            **entry,
+            "installed": entry["filename"] in existing,
+        })
+    return {
+        "status": "ok",
+        "catalog": items,
+        "external": [
+            {
+                "id": "kfgqpc-hafs",
+                "label": "KFGQPC Uthmanic Script Hafs (مجمع الملك فهد)",
+                "license": "Free non-modified redistribution",
+                "url": "https://qurancomplex.gov.sa/",
+            }
+        ],
+    }
+
+def download_catalog_font(font_id: str) -> Dict[str, Any]:
+    entry = next((e for e in DOWNLOADABLE_FONT_CATALOG if e["id"] == font_id), None)
+    if not entry:
+        raise ValueError(f"Unknown font id: {font_id}")
+    os.makedirs(FONTS_DIR, exist_ok=True)
+    dest = os.path.join(FONTS_DIR, os.path.basename(entry["filename"]))
+    req = urllib.request.Request(entry["url"], headers={"User-Agent": "QuranReelsStudio/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = resp.read()
+    if len(data) < 1024:
+        raise ValueError("Downloaded font file appears invalid")
+    with open(dest, "wb") as f:
+        f.write(data)
+    scanned = scan_fonts()
+    target = next((ft for ft in scanned.get("fonts", []) if ft["filename"] == entry["filename"]), None)
+    return {
+        "status": "ok",
+        "id": font_id,
+        "filename": entry["filename"],
+        "font": target or {"font_family": entry["font_family"], "filename": entry["filename"]},
+        "total": scanned.get("total", 0),
+    }
 
 def extract_ttf_names(file_path: str) -> Dict[str, str]:
     """
@@ -129,8 +244,34 @@ def scan_fonts() -> Dict[str, Any]:
             # Friendly Arabic label mapping if applicable
             arabic_label = None
             f_low = family.lower()
-            if "aref" in f_low:
+            if "aref" in f_low and "ink" in f_low:
+                arabic_label = "Aref Ruqaa Ink (رقعة حبرية ✦)"
+            elif "aref" in f_low:
                 arabic_label = "Aref Ruqaa (رقعة - ريفرنس ✦)"
+            elif "scheherazade" in f_low:
+                arabic_label = "Scheherazade New (نسخ قرآني واضح ✦)"
+            elif "lateef" in f_low:
+                arabic_label = "Lateef (نسخ انسيابي هادئ ✦)"
+            elif "harmattan" in f_low:
+                arabic_label = "Harmattan (نسخ واسع مريح ✦)"
+            elif "gulzar" in f_low:
+                arabic_label = "Gulzar (نسخ مخطوطات فاخر ✦)"
+            elif "mirza" in f_low:
+                arabic_label = "Mirza (خط يدوي دافئ ✦)"
+            elif "katibeh" in f_low:
+                arabic_label = "Katibeh (مخطوطة شرقية ✦)"
+            elif "rakkas" in f_low:
+                arabic_label = "Rakkas (عريض سينمائي ✦)"
+            elif "alkalami" in f_low:
+                arabic_label = "Alkalami (خط قصب تراثي ✦)"
+            elif "lalezar" in f_low:
+                arabic_label = "Lalezar (عناوين قوية)"
+            elif "ibm plex" in f_low:
+                arabic_label = "IBM Plex Arabic (حديث أنيق)"
+            elif "tajawal" in f_low:
+                arabic_label = "Tajawal (عربي نظيف)"
+            elif "almarai" in f_low:
+                arabic_label = "Almarai (معاصر واضح)"
             elif "mashq" in f_low:
                 arabic_label = "خط مشق (AGA Mashq - خط أصيل ✦)"
             elif "ejaza" in f_low:
@@ -139,8 +280,10 @@ def scan_fonts() -> Dict[str, Any]:
                 arabic_label = "Deco Type Naskh Variants (نسخ ديكو ✦)"
             elif "farsi" in f_low or "fars" in f_low:
                 arabic_label = "Farsi Simple Bold (فارسي عريض ✦)"
+            elif "amiri quran" in f_low:
+                arabic_label = "Amiri Quran (رسم مصحف ✦)"
             elif "amiri" in f_low:
-                arabic_label = f"Amiri ({family})"
+                arabic_label = "Amiri (نسخ كلاسيكي ✦)"
             elif "thuluth" in f_low or "ثلث" in filename:
                 arabic_label = "GE Thuluth (خط الثلث ✦)"
             else:

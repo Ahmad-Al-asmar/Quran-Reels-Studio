@@ -186,6 +186,21 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({'error': str(e)}).encode('utf-8'))
             return
 
+        if self.path.startswith('/api/fonts/catalog'):
+            try:
+                from scanners.scan_fonts import get_font_catalog_status
+                data = get_font_catalog_status()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps(data, ensure_ascii=False).encode('utf-8'))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps({'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+            return
+
         if self.path.startswith('/api/scan_fonts'):
             try:
                 data = scan_fonts()
@@ -482,6 +497,25 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_response(500)
                 self.end_headers()
                 self.wfile.write(json.dumps({'error': str(e)}).encode('utf-8'))
+            return
+
+        if self.path.startswith('/api/fonts/download'):
+            try:
+                from scanners.scan_fonts import download_catalog_font
+                content_length = int(self.headers.get('Content-Length', 0))
+                body = self.rfile.read(content_length).decode('utf-8')
+                req_data = json.loads(body)
+                font_id = str(req_data.get('id') or '').strip()
+                res = download_catalog_font(font_id)
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps(res, ensure_ascii=False).encode('utf-8'))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps({'error': str(e)}, ensure_ascii=False).encode('utf-8'))
             return
 
         if self.path.startswith('/api/upload_font'):

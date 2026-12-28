@@ -28,7 +28,19 @@
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Marhey:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Marhey:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Lateef:wght@400;700&family=Harmattan:wght@400;700&family=Gulzar&family=Mirza:wght@400;700&family=Katibeh&family=Rakkas&family=Alkalami&display=swap');
+
+    /* Bundled SIL OFL Fonts (Offline-ready) */
+    @font-face { font-family: 'Scheherazade New'; src: url('/fonts/ScheherazadeNew-Regular.ttf') format('truetype'), url('fonts/ScheherazadeNew-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Scheherazade New'; src: url('/fonts/ScheherazadeNew-Bold.ttf') format('truetype'), url('fonts/ScheherazadeNew-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Lateef'; src: url('/fonts/Lateef-Regular.ttf') format('truetype'), url('fonts/Lateef-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Harmattan'; src: url('/fonts/Harmattan-Regular.ttf') format('truetype'), url('fonts/Harmattan-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Gulzar'; src: url('/fonts/Gulzar-Regular.ttf') format('truetype'), url('fonts/Gulzar-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Mirza'; src: url('/fonts/Mirza-Regular.ttf') format('truetype'), url('fonts/Mirza-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Mirza'; src: url('/fonts/Mirza-Bold.ttf') format('truetype'), url('fonts/Mirza-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Katibeh'; src: url('/fonts/Katibeh-Regular.ttf') format('truetype'), url('fonts/Katibeh-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Rakkas'; src: url('/fonts/Rakkas-Regular.ttf') format('truetype'), url('fonts/Rakkas-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Alkalami'; src: url('/fonts/Alkalami-Regular.ttf') format('truetype'), url('fonts/Alkalami-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 
     /* Local Custom Fonts */
     @font-face {
@@ -310,6 +322,11 @@
         <span id="headerLinkLabel">ربط الملف</span>
       </button>
 
+      <button type="button" id="tourStartBtn" onclick="startGuidedTour(0)" title="جولة تعريفية سريعة" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] font-semibold transition cursor-pointer">
+        <span class="text-accent font-bold">?</span>
+        <span id="tourStartLabel" class="hidden sm:inline">جولة</span>
+      </button>
+
       <select id="uiLangSelect" onchange="setUiLanguage(this.value)" title="UI Language / لغة الواجهة" class="bg-surface2/80 hover:bg-surface2 text-slate-200 text-[11px] font-semibold px-2 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
         <option value="ar">العربية</option>
         <option value="en">EN</option>
@@ -337,7 +354,7 @@
     <!-- =======================================================================
          ZONE 2A: RIGHT RTL ICON RAIL (68px fixed)
          ======================================================================= -->
-    <nav class="w-[68px] shrink-0 bg-surface1 hairline-l flex flex-col items-center py-3 gap-1.5 z-30">
+    <nav id="studioIconRail" class="w-[68px] shrink-0 bg-surface1 hairline-l flex flex-col items-center py-3 gap-1.5 z-30">
       <button type="button" data-tab="text" onclick="toggleResourceDrawer('text')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer bg-accent-muted text-accent">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
         <span>النصوص</span>
@@ -515,8 +532,22 @@
           <input type="text" id="fontSearchInput" oninput="populateFontsUI()" placeholder="ابحث عن اسم الخط..." class="w-full bg-surface2 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-accent select-text">
         </div>
 
-        <div id="liveFontsListContainer" class="flex-1 overflow-y-auto p-3 space-y-2">
-          <!-- Populated dynamically with live user phrase text & hover preview -->
+        <div class="flex-1 overflow-y-auto p-3 space-y-3">
+          <div id="liveFontsListContainer" class="space-y-2">
+            <!-- Populated dynamically with live user phrase text & hover preview -->
+          </div>
+
+          <!-- Extra Downloadable SIL OFL Font Catalog -->
+          <div id="fontCatalogSection" class="pt-3 border-t border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 id="fontCatalogTitle" class="text-[11px] font-bold text-slate-300">خطوط إضافية للتنزيل (SIL OFL)</h3>
+              <button type="button" onclick="loadFontCatalog(true)" title="تحديث القائمة" class="text-[10px] text-slate-400 hover:text-accent cursor-pointer">↻</button>
+            </div>
+            <div id="fontCatalogList" class="space-y-1.5">
+              <!-- Populated from /api/fonts/catalog -->
+            </div>
+            <div id="fontCatalogExternal" class="pt-1"></div>
+          </div>
         </div>
       </div>
 
@@ -674,7 +705,7 @@
       <!-- =====================================================================
            MINI-TIMELINE (2 Tracks: Video/Script + Audio)
            ===================================================================== -->
-      <section class="h-[162px] shrink-0 bg-surface1 hairline-t flex flex-col px-4 py-2 select-none z-20">
+      <section id="miniTimelineSection" class="h-[162px] shrink-0 bg-surface1 hairline-t flex flex-col px-4 py-2 select-none z-20">
         <!-- Mini-Timeline Transport Bar -->
         <div class="flex items-center justify-between gap-2 pb-2 hairline-b shrink-0">
           <div class="flex items-center gap-2.5">
@@ -747,7 +778,7 @@
     <!-- =======================================================================
          ZONE 4: LEFT CONTEXTUAL INSPECTOR (310px fixed)
          ======================================================================= -->
-    <aside class="w-[295px] xl:w-[320px] shrink-0 bg-surface1 hairline-r flex flex-col min-h-0 z-20">
+    <aside id="inspectorPanel" class="w-[295px] xl:w-[320px] shrink-0 bg-surface1 hairline-r flex flex-col min-h-0 z-20">
       <!-- Context Segmented Tabs -->
       <div class="p-3 hairline-b shrink-0">
         <div class="grid grid-cols-3 gap-1 bg-surface0 p-1 rounded-xl text-[11px] font-semibold">
@@ -1130,6 +1161,36 @@
   </div>
 
   <!-- =========================================================================
+       INTERACTIVE GUIDED TOUR OVERLAY
+       ========================================================================= -->
+  <div id="tourOverlay" class="hidden fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <!-- Clickable transparent shield -->
+    <div class="absolute inset-0" onclick="endGuidedTour(true)"></div>
+    <!-- Glowing spotlight cutout around active element -->
+    <div id="tourSpotlight" class="fixed rounded-2xl pointer-events-none transition-all duration-300 ease-out"
+         style="box-shadow: 0 0 0 9999px rgba(4, 8, 16, 0.72), 0 0 0 2px #10B981, 0 0 28px rgba(16, 185, 129, 0.45);"></div>
+    <!-- Floating Tour Tooltip Card -->
+    <div id="tourCard" class="fixed w-[310px] sm:w-[340px] bg-surface1 rounded-2xl hairline shadow-2xl p-4 space-y-3 transition-all duration-200 z-[71]">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div id="tourStepBadge" class="inline-flex items-center gap-1.5 text-[10px] font-bold text-accent bg-accent-muted px-2 py-0.5 rounded-md">1 / 7</div>
+          <h3 id="tourTitle" class="text-sm font-bold text-white leading-snug"></h3>
+        </div>
+        <button type="button" onclick="endGuidedTour(true)" class="w-7 h-7 rounded-lg hover:bg-surface2 text-slate-400 hover:text-white flex items-center justify-center text-base leading-none shrink-0 cursor-pointer">×</button>
+      </div>
+      <p id="tourBody" class="text-xs text-slate-300 leading-relaxed"></p>
+      <div id="tourDots" class="flex items-center gap-1.5 pt-0.5"></div>
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <button type="button" id="tourSkipBtn" onclick="endGuidedTour(true)" class="text-[11px] text-slate-400 hover:text-white transition cursor-pointer">تخطي</button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="tourPrevBtn" onclick="prevTourStep()" class="px-3 py-1.5 rounded-lg bg-surface2 hover:bg-white/10 text-slate-200 text-xs font-medium disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer">السابق</button>
+          <button type="button" id="tourNextBtn" onclick="nextTourStep()" class="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] text-xs font-bold transition cursor-pointer">التالي</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
        JAVASCRIPT: STUDIO WORKSPACE ENGINE
        ========================================================================= -->
   <script>
@@ -1217,7 +1278,18 @@
         subStyle: 'التنسيق', subMotion: 'الحركة', subEffects: 'التأثيرات',
         posTop: 'علوي', posCenter: 'المنتصف', posBottom: 'سفلي',
         transToggle: 'ترجمة الآية داخل الفيديو', transSize: 'حجم خط الترجمة',
-        surahWord: 'سورة', ayahWord: 'آية', clipWord: 'مقطع', reciterPrefix: 'القارئ:', noAmbient: 'بدون صوت محيطي'
+        surahWord: 'سورة', ayahWord: 'آية', clipWord: 'مقطع', reciterPrefix: 'القارئ:', noAmbient: 'بدون صوت محيطي',
+        tourBtn: 'جولة', fontCatalogTitle: 'خطوط إضافية للتنزيل (SIL OFL)', fontDownload: 'تنزيل', fontInstalled: 'مثبّت ✓', fontDownloading: 'جارٍ...',
+        tourPrev: 'السابق', tourNext: 'التالي', tourFinish: 'ابدأ العمل ✓', tourSkip: 'تخطي',
+        tourSteps: [
+          { title: 'شريط الأدوات الرئيسي', body: 'تنقّل بسرعة بين النصوص، مكتبة الفيديو، معرض الخطوط، الأصوات المحيطية، وسجل التصديرات النهائية.' },
+          { title: 'اختيار السورة والمشاهد', body: 'اختر السورة ونطاق الآيات لتُجلب العبارات تلقائياً بتقسيم متوازن. يمكنك السحب لإعادة الترتيب أو النقر للتعديل المباشر.' },
+          { title: 'مكتبة الخطوط الحيّة (15+ خطاً)', body: 'مرّر المؤشر فوق أي خط لمعاينة الآية الفعلية فوراً على شاشة الهاتف. بالأسفل يمكنك تنزيل خطوط SIL OFL إضافية بنقرة واحدة.' },
+          { title: 'خلفيات الفيديو والمونتاج', body: 'مرّر المؤشر لمعاينة أي مقطع بصمت، وانقر لاختياره كخلفية أو لبناء تسلسل متعدد المقاطع بانتقالات ناعمة.' },
+          { title: 'معاينة الهاتف الحيّة (9:16)', body: 'تبقى أمامك طوال الوقت. انقر على النص لتعديله مباشرة، واستخدم «معاينة صافية» لإخفاء عناصر Reels الوهمية.' },
+          { title: 'الشريط الزمني التفاعلي', body: 'انقر أو اسحب مؤشر التشغيل الأخضر للقفز إلى أي ثانية ومراجعة تزامن الفيديو والنص والصوت.' },
+          { title: 'الخصائص والترجمة والتصدير', body: 'خصّص حجم الخط والوهج وفعّل ترجمة الآية بـ 8 لغات من اللوحة الجانبية، ثم اضغط «تصدير الريلز» لإنتاج الفيديو!' }
+        ]
       },
       en: {
         dir: 'ltr', brand: 'Quran Reels Studio', saved: 'Connected • Auto-saved', offline: 'Offline mode (local)',
@@ -1237,7 +1309,18 @@
         subStyle: 'Style', subMotion: 'Motion', subEffects: 'Effects',
         posTop: 'Top', posCenter: 'Center', posBottom: 'Bottom',
         transToggle: 'Show verse translation', transSize: 'Translation font size',
-        surahWord: 'Surah', ayahWord: 'Ayah', clipWord: 'clips', reciterPrefix: 'Reciter:', noAmbient: 'No ambient sound'
+        surahWord: 'Surah', ayahWord: 'Ayah', clipWord: 'clips', reciterPrefix: 'Reciter:', noAmbient: 'No ambient sound',
+        tourBtn: 'Tour', fontCatalogTitle: 'More SIL OFL Fonts', fontDownload: 'Get', fontInstalled: 'Installed ✓', fontDownloading: '...',
+        tourPrev: 'Back', tourNext: 'Next', tourFinish: 'Start Creating ✓', tourSkip: 'Skip',
+        tourSteps: [
+          { title: 'Workspace Navigation', body: 'Quickly switch between Text & Verses, Video Backgrounds, Live Fonts, Ambient Audio, and Final Exports.' },
+          { title: 'Surah & Scene Cards', body: 'Pick a surah and ayah range to auto-sync balanced phrases. Drag cards to reorder or click to edit.' },
+          { title: 'Live Font Gallery (15+ Fonts)', body: 'Hover any Arabic font to preview your actual verse live on the phone. Download extra SIL OFL fonts below with one click.' },
+          { title: 'Video Library & Sequences', body: 'Hover clips to preview silently and click to pick a single background or build a multi-clip montage.' },
+          { title: 'Live 9:16 Canvas', body: 'Always visible while editing. Click the verse to edit inline and toggle Clean View to hide overlay chrome.' },
+          { title: 'Interactive Mini-Timeline', body: 'Click or drag the emerald playhead to scrub across video clips, verse phrases, and audio.' },
+          { title: 'Inspector, Translations & Export', body: 'Adjust font size, glow, and optional 8-language verse subtitles, then hit Export Reel to render!' }
+        ]
       },
       fr: {
         dir: 'ltr', brand: 'Quran Reels Studio', saved: 'Connecté • Sauvegardé', offline: 'Hors ligne (local)',
@@ -1257,7 +1340,18 @@
         subStyle: 'Style', subMotion: 'Mouvement', subEffects: 'Effets',
         posTop: 'Haut', posCenter: 'Centre', posBottom: 'Bas',
         transToggle: 'Afficher la traduction', transSize: 'Taille de la traduction',
-        surahWord: 'Sourate', ayahWord: 'Verset', clipWord: 'clips', reciterPrefix: 'Récitateur :', noAmbient: 'Sans ambiance'
+        surahWord: 'Sourate', ayahWord: 'Verset', clipWord: 'clips', reciterPrefix: 'Récitateur :', noAmbient: 'Sans ambiance',
+        tourBtn: 'Visite', fontCatalogTitle: 'Plus de polices (SIL OFL)', fontDownload: 'Obtenir', fontInstalled: 'Installée ✓', fontDownloading: '...',
+        tourPrev: 'Précédent', tourNext: 'Suivant', tourFinish: 'Commencer ✓', tourSkip: 'Passer',
+        tourSteps: [
+          { title: 'Barre de navigation', body: 'Passez rapidement du texte aux vidéos, polices, sons d’ambiance et exports finaux.' },
+          { title: 'Sourate & scènes', body: 'Choisissez une sourate et des versets pour générer des phrases équilibrées. Réorganisez par glisser-déposer.' },
+          { title: 'Galerie de polices (15+)', body: 'Survolez une police pour prévisualiser votre verset en direct. Téléchargez d’autres polices SIL OFL en un clic.' },
+          { title: 'Vidéothèque & montage', body: 'Survolez pour prévisualiser et cliquez pour créer un fond unique ou une séquence multi-clips.' },
+          { title: 'Aperçu téléphone 9:16', body: 'Toujours visible. Cliquez sur le texte pour éditer et activez Vue pure pour masquer l’interface fictive.' },
+          { title: 'Timeline interactive', body: 'Cliquez ou glissez le curseur vert pour parcourir la vidéo, le texte et l’audio.' },
+          { title: 'Inspecteur, traduction & export', body: 'Réglez le style et la traduction (8 langues), puis cliquez sur Exporter pour générer le Reel !' }
+        ]
       },
       tr: {
         dir: 'ltr', brand: 'Quran Reels Studio', saved: 'Bağlı • Otomatik kayıt', offline: 'Çevrimdışı (yerel)',
@@ -1277,7 +1371,18 @@
         subStyle: 'Stil', subMotion: 'Hareket', subEffects: 'Efektler',
         posTop: 'Üst', posCenter: 'Orta', posBottom: 'Alt',
         transToggle: 'Ayet çevirisini göster', transSize: 'Çeviri yazı boyutu',
-        surahWord: 'Sure', ayahWord: 'Ayet', clipWord: 'klip', reciterPrefix: 'Kari:', noAmbient: 'Ortam sesi yok'
+        surahWord: 'Sure', ayahWord: 'Ayet', clipWord: 'klip', reciterPrefix: 'Kari:', noAmbient: 'Ortam sesi yok',
+        tourBtn: 'Tur', fontCatalogTitle: 'Ek SIL OFL Yazı Tipleri', fontDownload: 'İndir', fontInstalled: 'Kurulu ✓', fontDownloading: '...',
+        tourPrev: 'Geri', tourNext: 'İleri', tourFinish: 'Başla ✓', tourSkip: 'Atla',
+        tourSteps: [
+          { title: 'Araç Çubuğu', body: 'Metin, Video, Yazı Tipi, Ortam Sesleri ve Çıktılar sekmeleri arasında hızlıca geçiş yapın.' },
+          { title: 'Sure ve Sahne Kartları', body: 'Sure ve ayet aralığını seçin; dengeli cümleler otomatik oluşturulsun. Sürükleyip sıralayın.' },
+          { title: 'Canlı Font Galerisi (15+ Font)', body: 'Ayetinizi canlı görmek için fontun üzerine gelin. Aşağıdan tek tıkla ek SIL OFL fontlar indirin.' },
+          { title: 'Video Kütüphanesi', body: 'Önizlemek için üzerine gelin, tekli veya çoklu klip dizisi oluşturmak için tıklayın.' },
+          { title: 'Canlı 9:16 Önizleme', body: 'Her zaman görünür. Metne tıklayarak düzenleyin, Temiz Görünüm ile sahte ikonları gizleyin.' },
+          { title: 'Etkileşimli Zaman Çizelgesi', body: 'Video, metin ve ses akışında gezinmek için yeşil imleci tıklayın veya sürükleyin.' },
+          { title: 'Özellikler, Çeviri ve Dışa Aktarma', body: 'Font boyutunu, parlamayı ve 8 dilli ayet çevirisini ayarlayın, ardından Dışa Aktar’a tıklayın!' }
+        ]
       }
     };
 
@@ -1382,6 +1487,10 @@
       setTxt('#posBottomBtn', t('posBottom'));
       setTxt('#lblTransToggle', t('transToggle'));
       setTxt('#lblTransSize', t('transSize'));
+      setTxt('#tourStartLabel', t('tourBtn'));
+      setTxt('#fontCatalogTitle', t('fontCatalogTitle'));
+      renderFontCatalogUI();
+      if (tourActive) renderTourStep();
     }
 
     let currentConfig = {
@@ -1518,6 +1627,7 @@
         refreshDownloadedVideos(true),
         refreshBackgroundAudio(true),
         refreshFonts(true),
+        loadFontCatalog(false),
         loadCustomRecordings(true),
         refreshFinalReels()
       ]);
@@ -1525,10 +1635,27 @@
       setPageLoadingProgress(100);
       checkOngoingRenderStatus();
 
+      // Auto-start guided tour once for first-time visitors
+      if (!localStorage.getItem('quran_tour_seen')) {
+        setTimeout(() => { if (!tourActive) startGuidedTour(0); }, 650);
+      }
+
       // Keyboard Shortcuts
       window.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         const editingField = (tag === 'input' || tag === 'textarea' || e.target.isContentEditable);
+
+        if (tourActive) {
+          if (e.key === 'Escape') { endGuidedTour(true); return; }
+          if (e.key === 'ArrowRight') {
+            document.documentElement.dir === 'rtl' ? prevTourStep() : nextTourStep();
+            return;
+          }
+          if (e.key === 'ArrowLeft') {
+            document.documentElement.dir === 'rtl' ? nextTourStep() : prevTourStep();
+            return;
+          }
+        }
 
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
           e.preventDefault();
@@ -3916,6 +4043,217 @@
       toast.classList.remove('opacity-0', 'pointer-events-none');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2400);
+    }
+
+    // =========================================================================
+    // EXTRA SIL OFL FONT CATALOG (ONE-CLICK DOWNLOAD)
+    // =========================================================================
+    let fontCatalogData = { catalog: [], external: [] };
+    let downloadingFontIds = new Set();
+
+    async function loadFontCatalog(notify = false) {
+      for (const ep of [`${API_BASE}/api/fonts/catalog`, '/api/fonts/catalog']) {
+        try {
+          const r = await fetch(ep, { cache: 'no-store' });
+          if (r.ok) {
+            fontCatalogData = await r.json();
+            renderFontCatalogUI();
+            if (notify) showToast('تم تحديث قائمة الخطوط الإضافية', '🔤');
+            return;
+          }
+        } catch (e) {}
+      }
+      renderFontCatalogUI();
+    }
+
+    function renderFontCatalogUI() {
+      const list = document.getElementById('fontCatalogList');
+      const extBox = document.getElementById('fontCatalogExternal');
+      if (!list) return;
+      const items = fontCatalogData.catalog || [];
+      if (!items.length) {
+        list.innerHTML = `<div class="text-[10px] text-slate-500 px-2 py-2 rounded-lg bg-surface2/40">${escapeHtml(isBridgeOnline ? '...' : t('offline'))}</div>`;
+      } else {
+        list.innerHTML = items.map(item => {
+          const busy = downloadingFontIds.has(item.id);
+          const btnLbl = item.installed ? t('fontInstalled') : (busy ? t('fontDownloading') : `↓ ${t('fontDownload')}`);
+          const btnCls = item.installed
+            ? 'bg-accent-muted text-accent cursor-default'
+            : 'bg-surface0 hover:bg-accent hover:text-[#04110c] text-slate-200 cursor-pointer';
+          return `
+            <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-surface2/40 hover:bg-surface2/70 transition">
+              <div class="min-w-0">
+                <div class="text-[11px] font-semibold text-white truncate">${escapeHtml(item.label)}</div>
+                <div class="text-[9px] text-slate-400 font-mono">${escapeHtml(item.style)} • ${escapeHtml(item.license)}</div>
+              </div>
+              <button type="button" ${item.installed || busy ? 'disabled' : ''} onclick="downloadCatalogFont('${escapeAttrJs(item.id)}')" class="shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold transition ${btnCls}">${escapeHtml(btnLbl)}</button>
+            </div>
+          `;
+        }).join('');
+      }
+      if (extBox) {
+        const ext = fontCatalogData.external || [];
+        extBox.innerHTML = ext.map(x => `
+          <a href="${escapeHtml(x.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-surface0/70 hover:bg-surface2/60 text-[10px] text-slate-300 transition">
+            <span class="truncate">↗ ${escapeHtml(x.label)}</span>
+            <span class="text-slate-500 shrink-0">External</span>
+          </a>
+        `).join('');
+      }
+    }
+
+    async function downloadCatalogFont(fontId) {
+      if (downloadingFontIds.has(fontId)) return;
+      downloadingFontIds.add(fontId);
+      renderFontCatalogUI();
+      try {
+        let okData = null;
+        for (const ep of [`${API_BASE}/api/fonts/download`, '/api/fonts/download']) {
+          try {
+            const r = await fetch(ep, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: fontId })
+            });
+            if (r.ok) { okData = await r.json(); break; }
+          } catch (e) {}
+        }
+        if (okData && okData.status === 'ok') {
+          await refreshFonts(true);
+          await loadFontCatalog(false);
+          if (okData.font && okData.font.font_family) {
+            selectFontAndApply(okData.font.font_family, currentConfig.typography.font_size, currentConfig.typography.font_weight);
+          }
+          showToast(`تم تثبيت الخط: ${okData.filename}`, '✅');
+        } else {
+          showToast('تعذر تنزيل الخط حالياً', '⚠️');
+        }
+      } finally {
+        downloadingFontIds.delete(fontId);
+        renderFontCatalogUI();
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE GUIDED TOUR (MULTI-LANGUAGE)
+    // =========================================================================
+    let tourActive = false;
+    let tourStepIndex = 0;
+    const TOUR_TARGETS = [
+      { sel: '#studioIconRail', setup: null },
+      { sel: '#resourceDrawer', setup: () => toggleResourceDrawer('text', true) },
+      { sel: '#resourceDrawer', setup: () => toggleResourceDrawer('fonts', true) },
+      { sel: '#resourceDrawer', setup: () => toggleResourceDrawer('videos', true) },
+      { sel: '#phoneScaleBox', setup: null },
+      { sel: '#miniTimelineSection', setup: null },
+      { sel: '#inspectorPanel', setup: () => { setInspectorContext('text'); setTextSubTab('style'); } }
+    ];
+
+    function startGuidedTour(step = 0) {
+      const steps = t('tourSteps');
+      if (!Array.isArray(steps) || !steps.length) return;
+      tourActive = true;
+      tourStepIndex = Math.max(0, Math.min(steps.length - 1, step));
+      document.getElementById('tourOverlay')?.classList.remove('hidden');
+      window.addEventListener('resize', positionTourSpotlight);
+      renderTourStep();
+    }
+
+    function endGuidedTour(markSeen = true) {
+      tourActive = false;
+      document.getElementById('tourOverlay')?.classList.add('hidden');
+      window.removeEventListener('resize', positionTourSpotlight);
+      if (markSeen) localStorage.setItem('quran_tour_seen', '1');
+    }
+
+    function nextTourStep() {
+      const steps = t('tourSteps');
+      if (tourStepIndex >= steps.length - 1) { endGuidedTour(true); return; }
+      tourStepIndex++;
+      renderTourStep();
+    }
+
+    function prevTourStep() {
+      if (tourStepIndex <= 0) return;
+      tourStepIndex--;
+      renderTourStep();
+    }
+
+    function renderTourStep() {
+      const steps = t('tourSteps');
+      const total = steps.length;
+      const meta = TOUR_TARGETS[tourStepIndex] || TOUR_TARGETS[0];
+      const info = steps[tourStepIndex] || steps[0];
+
+      if (meta.setup) meta.setup();
+
+      const badge = document.getElementById('tourStepBadge');
+      const title = document.getElementById('tourTitle');
+      const body = document.getElementById('tourBody');
+      const prevBtn = document.getElementById('tourPrevBtn');
+      const nextBtn = document.getElementById('tourNextBtn');
+      const skipBtn = document.getElementById('tourSkipBtn');
+      const dots = document.getElementById('tourDots');
+
+      if (badge) badge.innerText = `${tourStepIndex + 1} / ${total}`;
+      if (title) title.innerText = info.title;
+      if (body) body.innerText = info.body;
+      if (prevBtn) { prevBtn.innerText = t('tourPrev'); prevBtn.disabled = tourStepIndex === 0; }
+      if (nextBtn) nextBtn.innerText = (tourStepIndex === total - 1) ? t('tourFinish') : t('tourNext');
+      if (skipBtn) skipBtn.innerText = t('tourSkip');
+      if (dots) {
+        dots.innerHTML = steps.map((_, i) =>
+          `<button type="button" onclick="tourStepIndex=${i};renderTourStep();" class="h-1.5 rounded-full transition-all cursor-pointer ${i === tourStepIndex ? 'w-5 bg-accent' : 'w-1.5 bg-white/20 hover:bg-white/40'}"></button>`
+        ).join('');
+      }
+
+      requestAnimationFrame(() => setTimeout(positionTourSpotlight, 40));
+    }
+
+    function positionTourSpotlight() {
+      if (!tourActive) return;
+      const meta = TOUR_TARGETS[tourStepIndex] || TOUR_TARGETS[0];
+      const el = document.querySelector(meta.sel);
+      const spot = document.getElementById('tourSpotlight');
+      const card = document.getElementById('tourCard');
+      if (!spot || !card || !el) return;
+
+      const r = el.getBoundingClientRect();
+      const pad = 6;
+      const sx = Math.max(4, r.left - pad);
+      const sy = Math.max(4, r.top - pad);
+      const sw = Math.min(window.innerWidth - sx - 4, r.width + pad * 2);
+      const sh = Math.min(window.innerHeight - sy - 4, r.height + pad * 2);
+
+      spot.style.left = `${sx}px`;
+      spot.style.top = `${sy}px`;
+      spot.style.width = `${Math.max(24, sw)}px`;
+      spot.style.height = `${Math.max(24, sh)}px`;
+
+      const cw = card.offsetWidth || 320;
+      const ch = card.offsetHeight || 190;
+      const gap = 16;
+
+      // Pick best side with enough room
+      let cx = r.left + r.width / 2 - cw / 2;
+      let cy = r.bottom + gap;
+
+      if (window.innerWidth - r.right >= cw + gap + 12) {
+        cx = r.right + gap;
+        cy = r.top + 24;
+      } else if (r.left >= cw + gap + 12) {
+        cx = r.left - cw - gap;
+        cy = r.top + 24;
+      } else if (r.top >= ch + gap + 12) {
+        cx = r.left + r.width / 2 - cw / 2;
+        cy = r.top - ch - gap;
+      }
+
+      cx = Math.max(12, Math.min(window.innerWidth - cw - 12, cx));
+      cy = Math.max(12, Math.min(window.innerHeight - ch - 12, cy));
+
+      card.style.left = `${Math.round(cx)}px`;
+      card.style.top = `${Math.round(cy)}px`;
     }
   </script>
 </body>

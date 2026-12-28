@@ -47,14 +47,26 @@ FONT_NAME_MAP = {
     "خط ثلث": "GE Thuluth",
     "ثلث": "GE Thuluth",
     "ثلث رفيع": "GE Thuluth",
-    # Standard Arabic Fonts
+    # Standard & Curated SIL OFL Arabic Fonts
     "Amiri": "Amiri",
     "Amiri Quran": "Amiri Quran",
+    "Scheherazade New": "Scheherazade New",
+    "Lateef": "Lateef",
+    "Harmattan": "Harmattan",
+    "Gulzar": "Gulzar",
+    "Mirza": "Mirza",
+    "Katibeh": "Katibeh",
+    "Rakkas": "Rakkas",
+    "Alkalami": "Alkalami",
+    "Aref Ruqaa Ink": "Aref Ruqaa Ink",
+    "Lalezar": "Lalezar",
+    "IBM Plex Sans Arabic": "IBM Plex Sans Arabic",
+    "Tajawal": "Tajawal",
+    "Almarai": "Almarai",
     "Othmani": "Othmani",
     "خط عثماني": "Othmani",
     "Cairo": "Cairo",
     "Reem Kufi": "Reem Kufi",
-    "Scheherazade New": "Scheherazade New",
     "Marhey": "Marhey"
 }
 

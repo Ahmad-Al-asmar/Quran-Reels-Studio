@@ -21,8 +21,10 @@
 - **مزامنة قرآنية ذكية وتقسيم متوازن للعبارات:**
   - جلب نص الآيات بالرسم العثماني وتوقيتاتها من `api.quran.com` وتوزيعها بعبارات متوازنة دون كلمات يتيمة أو فصل لحروف الجر.
   - دعم عدة قرّاء عبر `everyayah.com` و`mp3quran.net`، بالإضافة إلى دعم **التسجيلات الصوتية الخاصة** مع إزاحة التوقيت.
-- **اكتشاف تلقائي للموارد:**
-  - فحص تلقائي لمجلد الخطوط `fonts/` مع **معرض خطوط حيّ** يعرض الآية الفعلية أثناء تمرير المؤشر.
+- **اكتشاف تلقائي ومكتبة خطوط موسّعة (15+ خط SIL OFL):**
+  - يضم المستودع **15 ملف خط عربي مفتوح المصدر** جاهزاً للاستخدام، مع **معرض خطوط حيّ** يعرض الآية الفعلية أثناء تمرير المؤشر.
+  - قسم **«خطوط إضافية للتنزيل (SIL OFL)»** داخل درج الخطوط لتنزيل خطوط إضافية بنقرة واحدة مباشرة إلى `fonts/`.
+  - **جولة تعريفية تفاعلية (Guided Tour):** تشرح جميع مناطق الاستوديو خطوة بخطوة بـ 4 لغات، وتعمل تلقائياً عند أول زيارة أو عبر زر **«? جولة»** في الشريط العلوي.
   - مكتبة فيديو ببحث وفلاتر ذكية وتشغيل تلقائي عند التمرير (`Hover Auto-Play`) ومونتاج متعدد المقاطع بانتقالات ناعمة (`Fade` / `Crossfade`).
 - **تسريع الرندرة تلقائياً:** يستخدم `h264_nvenc` (NVIDIA GPU) إن توفر، وينتقل تلقائياً إلى `libx264` على المعالج (CPU).
 - **متوافق مع الأنظمة الثلاثة:** Windows / macOS / Linux.
@@ -88,12 +90,21 @@ Quran-Reels-Studio/
 
 ## ملاحظة حول الخطوط (Font Licenses)
 
-يضم المستودع فقط الخطوط مفتوحة المصدر المرخصة تحت **SIL Open Font License (OFL)**:
-- **Aref Ruqaa** (`ArefRuqaa-Regular.ttf`, `ArefRuqaa-Bold.ttf`)
-- **Amiri** (`Amiri-Regular.ttf`, `Amiri-Bold.ttf`)
-- **Amiri Quran** (`AmiriQuran-Regular.ttf`)
+يضم المستودع فقط الخطوط مفتوحة المصدر المرخصة تحت **SIL Open Font License (OFL)** (15 ملف خط):
+- **Aref Ruqaa** (`ArefRuqaa-Regular.ttf`, `ArefRuqaa-Bold.ttf`) — رقعة
+- **Amiri & Amiri Quran** (`Amiri-Regular.ttf`, `Amiri-Bold.ttf`, `AmiriQuran-Regular.ttf`) — نسخ ورسم مصحف
+- **Scheherazade New** (`ScheherazadeNew-Regular.ttf`, `ScheherazadeNew-Bold.ttf`) — نسخ قرآني واضح
+- **Lateef** (`Lateef-Regular.ttf`) — نسخ انسيابي هادئ
+- **Harmattan** (`Harmattan-Regular.ttf`) — نسخ واسع مريح
+- **Gulzar** (`Gulzar-Regular.ttf`) — نسخ مخطوطات فاخر
+- **Mirza** (`Mirza-Regular.ttf`, `Mirza-Bold.ttf`) — خط يدوي دافئ
+- **Katibeh** (`Katibeh-Regular.ttf`) — مخطوطة شرقية
+- **Rakkas** (`Rakkas-Regular.ttf`) — عريض سينمائي
+- **Alkalami** (`Alkalami-Regular.ttf`) — خط قصب تراثي
 
-يمكنك إضافة أي خطوط عربية أخرى تملك رخصة استخدامها بوضعها مباشرة في مجلد `fonts/` وستظهر تلقائياً في الاستوديو.
+كما يمكنك تنزيل خطوط **SIL OFL** إضافية بنقرة واحدة من داخل درج الخطوط (`Aref Ruqaa Ink`، `Lateef Bold`، `Harmattan Bold`، `Lalezar`، `IBM Plex Sans Arabic`، `Tajawal`، `Almarai`)، أو وضع أي خطوط عربية تملك رخصتها داخل `fonts/` لتظهر تلقائياً.
+
+*(ملاحظة: خط **KFGQPC Uthmanic Script Hafs** غير مُدمج داخل المستودع لاختلاف شروط ترخيصه عن MIT/OFL؛ يوفّر الاستوديو رابطاً مباشراً لتحميله من [مجمع الملك فهد](https://qurancomplex.gov.sa/) عند الحاجة.)*
 
 ---
 
