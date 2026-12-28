@@ -558,30 +558,30 @@
           <!-- Surah Selector -->
           <div class="space-y-3">
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1.5">السورة الكريمة</label>
+              <label data-i18n="surahLabel" class="block text-[11px] font-medium text-slate-400 mb-1.5">السورة الكريمة</label>
               <select id="ctrlSurahSelect" onchange="onSurahSelectChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
               </select>
             </div>
 
             <!-- Quick Surah Pills -->
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="pickQuickSurah(18)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الكهف</button>
-              <button type="button" onclick="pickQuickSurah(67)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الملك</button>
-              <button type="button" onclick="pickQuickSurah(55)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الرحمن</button>
-              <button type="button" onclick="pickQuickSurah(56)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الواقعة</button>
-              <button type="button" onclick="pickQuickSurah(92)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الليل</button>
-              <button type="button" onclick="pickQuickSurah(93)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الضحى</button>
-              <button type="button" onclick="pickQuickSurah(1)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الفاتحة</button>
+              <button type="button" onclick="pickQuickSurah(18)" data-qsurah="18" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الكهف</button>
+              <button type="button" onclick="pickQuickSurah(67)" data-qsurah="67" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الملك</button>
+              <button type="button" onclick="pickQuickSurah(55)" data-qsurah="55" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الرحمن</button>
+              <button type="button" onclick="pickQuickSurah(56)" data-qsurah="56" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الواقعة</button>
+              <button type="button" onclick="pickQuickSurah(92)" data-qsurah="92" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الليل</button>
+              <button type="button" onclick="pickQuickSurah(93)" data-qsurah="93" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الضحى</button>
+              <button type="button" onclick="pickQuickSurah(1)" data-qsurah="1" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الفاتحة</button>
             </div>
 
             <!-- Ayah Range -->
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">من الآية</label>
+                <label data-i18n="fromAyah" class="block text-[11px] text-slate-400 mb-1">من الآية</label>
                 <input id="ctrlFromAyah" type="number" value="1" min="1" max="110" onchange="onAyahRangeChange()" class="w-full bg-surface2 rounded-xl px-3 py-1.5 text-center text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-accent">
               </div>
               <div>
-                <label class="block text-[11px] text-slate-400 mb-1">إلى الآية</label>
+                <label data-i18n="toAyah" class="block text-[11px] text-slate-400 mb-1">إلى الآية</label>
                 <input id="ctrlToAyah" type="number" value="2" min="1" max="110" onchange="onAyahRangeChange()" class="w-full bg-surface2 rounded-xl px-3 py-1.5 text-center text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-accent">
               </div>
             </div>
@@ -592,7 +592,7 @@
           <!-- Visual Script Cards (Drag & Drop Reorder) -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-white">بطاقات المشاهد</span>
+              <span data-i18n="scriptCards" class="text-xs font-bold text-white">بطاقات المشاهد</span>
               <div class="flex items-center gap-1.5">
                 <button type="button" id="syncVersesBtn" onclick="syncVersesFromCurrentRange(false)" class="px-2 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 hover:text-white text-[10px] font-medium transition cursor-pointer" title="جلب نص الآيات الفعلي للسورة المختارة">
                   ↻ جلب الآيات
@@ -611,12 +611,12 @@
 
           <!-- Subtle Quick Style Presets -->
           <div class="space-y-2">
-            <div class="text-[11px] font-medium text-slate-400">قوالب سريعة للتنسيق</div>
+            <div data-i18n="presetsLabel" class="text-[11px] font-medium text-slate-400">قوالب سريعة للتنسيق</div>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="applyPreset('candle_ruqaa')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">رقعة • هادئ</button>
-              <button type="button" onclick="applyPreset('rain_amiri')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">نسخ • أميري</button>
-              <button type="button" onclick="applyPreset('gold_mushaf')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">مصحف • عثماني</button>
-              <button type="button" onclick="applyPreset('minimal_cairo')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">مينيمال • أبيض</button>
+              <button type="button" onclick="applyPreset('candle_ruqaa')" data-i18n="presetRuqaa" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-start transition cursor-pointer">رقعة • هادئ</button>
+              <button type="button" onclick="applyPreset('rain_amiri')" data-i18n="presetAmiri" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-start transition cursor-pointer">نسخ • أميري</button>
+              <button type="button" onclick="applyPreset('gold_mushaf')" data-i18n="presetMushaf" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-start transition cursor-pointer">مصحف • عثماني</button>
+              <button type="button" onclick="applyPreset('minimal_cairo')" data-i18n="presetMinimal" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-start transition cursor-pointer">مينيمال • أبيض</button>
             </div>
           </div>
         </div>
@@ -645,13 +645,13 @@
 
           <!-- Smart Category Filters (Wrapped so nothing clips) -->
           <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <button type="button" onclick="setVideoFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-lg bg-accent text-[#04110c] font-bold transition cursor-pointer">الكل</button>
-            <button type="button" onclick="setVideoFilter('favorites')" data-vfilter="favorites" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">★ مفضلة</button>
-            <button type="button" onclick="setVideoFilter('vertical')" data-vfilter="vertical" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">عمودي</button>
-            <button type="button" onclick="setVideoFilter('nature')" data-vfilter="nature" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">طبيعة</button>
-            <button type="button" onclick="setVideoFilter('night')" data-vfilter="night" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">ليل</button>
-            <button type="button" onclick="setVideoFilter('clouds')" data-vfilter="clouds" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">غيوم</button>
-            <button type="button" onclick="setVideoFilter('rain')" data-vfilter="rain" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">مطر</button>
+            <button type="button" onclick="setVideoFilter('all')" data-vfilter="all" data-i18n="vfAll" class="vfilter-btn px-2.5 py-1 rounded-lg bg-accent text-[#04110c] font-bold transition cursor-pointer">الكل</button>
+            <button type="button" onclick="setVideoFilter('favorites')" data-vfilter="favorites" data-i18n="vfFav" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">★ مفضلة</button>
+            <button type="button" onclick="setVideoFilter('vertical')" data-vfilter="vertical" data-i18n="vfVert" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">عمودي</button>
+            <button type="button" onclick="setVideoFilter('nature')" data-vfilter="nature" data-i18n="vfNature" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">طبيعة</button>
+            <button type="button" onclick="setVideoFilter('night')" data-vfilter="night" data-i18n="vfNight" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">ليل</button>
+            <button type="button" onclick="setVideoFilter('clouds')" data-vfilter="clouds" data-i18n="vfClouds" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">غيوم</button>
+            <button type="button" onclick="setVideoFilter('rain')" data-vfilter="rain" data-i18n="vfRain" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">مطر</button>
           </div>
         </div>
 
@@ -678,7 +678,7 @@
               </div>
             </div>
             <div class="flex items-center gap-1">
-              <button type="button" onclick="triggerFontFilePicker()" title="تثبيت خط جديد (.ttf/.otf)" class="px-2 py-1 rounded-lg bg-accent-muted hover:bg-accent text-accent hover:text-[#04110c] text-[10px] font-bold transition cursor-pointer">+ خط</button>
+              <button type="button" onclick="triggerFontFilePicker()" data-i18n="addFontBtn" title="تثبيت خط جديد (.ttf/.otf)" class="px-2 py-1 rounded-lg bg-accent-muted hover:bg-accent text-accent hover:text-[#04110c] text-[10px] font-bold transition cursor-pointer">+ خط</button>
               <button type="button" onclick="openSystemFolder('fonts')" title="فتح مجلد الخطوط" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">📂</button>
               <button type="button" onclick="refreshFonts(false)" title="فحص الخطوط" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">↻</button>
             </div>
@@ -749,8 +749,8 @@
             <!-- Custom User Recording Panel -->
             <div id="customRecordingPanel" class="hidden pt-2 border-t border-white/10 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold text-white">تسجيلك الخاص</span>
-                <button type="button" onclick="document.getElementById('ctrlCustomRecFilePicker').click()" class="px-2 py-1 rounded-lg bg-accent-muted text-accent text-[10px] font-semibold cursor-pointer">+ رفع ملف</button>
+                <span data-i18n="customRecTitle" class="text-[11px] font-semibold text-white">تسجيلك الخاص</span>
+                <button type="button" onclick="document.getElementById('ctrlCustomRecFilePicker').click()" data-i18n="uploadRecBtn" class="px-2 py-1 rounded-lg bg-accent-muted text-accent text-[10px] font-semibold cursor-pointer">+ رفع ملف</button>
               </div>
               <div class="flex items-center gap-1.5">
                 <select id="ctrlCustomRecSelect" onchange="onCustomRecSelectChanged(this.value)" class="flex-1 min-w-0 bg-surface0 rounded-lg px-2 py-1.5 text-[11px] text-white">
@@ -815,7 +815,7 @@
       <div class="h-11 shrink-0 px-4 flex items-center justify-between z-10">
         <div class="flex items-center gap-2 text-[11px] text-slate-400">
           <span class="px-2 py-0.5 rounded-md bg-surface1/80 hairline font-mono text-slate-300">9:16 • 1080×1920</span>
-          <span class="hidden sm:inline text-slate-500">انقر على أي عنصر في الشاشة لتخصيصه</span>
+          <span data-i18n="canvasHint" class="hidden sm:inline text-slate-500">انقر على أي عنصر في الشاشة لتخصيصه</span>
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="toggleMockupChrome()" id="toggleMockupChromeBtn" class="px-2.5 py-1 rounded-lg bg-surface1/90 hover:bg-surface2 text-[11px] text-slate-300 hairline transition cursor-pointer flex items-center gap-1" title="إخفاء أو إظهار عناصر Reels الوهمية لرؤية صافية للفيديو النهائي">
@@ -927,7 +927,7 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <span class="hidden sm:inline text-[10px] text-slate-500">انقر أو اسحب على الشريط للقفز لأي ثانية</span>
+            <span data-i18n="tlHint" class="hidden sm:inline text-[10px] text-slate-500">انقر أو اسحب على الشريط للقفز لأي ثانية</span>
             <button type="button" onclick="clearVideoSequence()" class="text-[10px] text-rose-400/80 hover:text-rose-300 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition cursor-pointer">
               تفريغ المقاطع
             </button>
@@ -1009,7 +1009,7 @@
           <!-- Sub-panel: STYLE -->
           <div id="tsub-style" class="tsub-panel space-y-4">
             <div>
-              <label class="block text-[11px] font-medium text-slate-400 mb-1.5">الخط</label>
+              <label data-i18n="fontLabel" class="block text-[11px] font-medium text-slate-400 mb-1.5">الخط</label>
               <button type="button" id="activeFontCardBtn" onclick="toggleResourceDrawer('fonts', true)" class="w-full p-3 rounded-xl bg-surface2/70 hover:bg-surface2 ring-1 ring-white/5 hover:ring-accent/50 transition flex items-center justify-between gap-2 text-start cursor-pointer">
                 <div class="min-w-0">
                   <div id="activeFontCardName" class="text-sm text-white truncate leading-snug" style="font-family: 'Aref Ruqaa', serif;">Aref Ruqaa</div>
@@ -1034,7 +1034,7 @@
             <!-- Font Size -->
             <div>
               <div class="flex justify-between text-[11px] mb-1.5">
-                <span class="text-slate-400">حجم الخط</span>
+                <span data-i18n="fontSizeLabel" class="text-slate-400">حجم الخط</span>
                 <span id="ctrlSizeVal" class="text-white font-mono font-semibold">74</span>
               </div>
               <input id="ctrlSize" type="range" min="50" max="130" value="74" oninput="onControlChange()" class="w-full cursor-pointer">
@@ -1042,16 +1042,16 @@
 
             <!-- Font Weight -->
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1.5">وزن الخط</label>
+              <label data-i18n="fontWeightLabel" class="block text-[11px] text-slate-400 mb-1.5">وزن الخط</label>
               <div class="grid grid-cols-2 gap-2 text-xs">
-                <button type="button" id="weightNormalBtn" onclick="setFontWeight(400)" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer">عادي (400)</button>
-                <button type="button" id="weightBoldBtn" onclick="setFontWeight(700)" class="py-1.5 rounded-xl bg-accent-muted text-accent font-semibold transition cursor-pointer">عريض (700)</button>
+                <button type="button" id="weightNormalBtn" onclick="setFontWeight(400)" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer" data-i18n="weightNormal">عادي (400)</button>
+                <button type="button" id="weightBoldBtn" onclick="setFontWeight(700)" data-i18n="weightBold" class="py-1.5 rounded-xl bg-accent-muted text-accent font-semibold transition cursor-pointer">عريض (700)</button>
               </div>
             </div>
 
             <!-- Text Color -->
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1.5">لون النص</label>
+              <label data-i18n="textColorLabel" class="block text-[11px] text-slate-400 mb-1.5">لون النص</label>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="setTextColor('#FFFFFF')" class="w-7 h-7 rounded-lg bg-white ring-1 ring-slate-400/50 cursor-pointer" title="أبيض"></button>
                 <button type="button" onclick="setTextColor('#FDE68A')" class="w-7 h-7 rounded-lg bg-[#FDE68A] ring-1 ring-slate-400/40 cursor-pointer" title="ذهبي ناعم"></button>
@@ -1063,7 +1063,7 @@
 
             <!-- Vertical Position -->
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1.5">موضع النص رأسياً</label>
+              <label data-i18n="positionLabel" class="block text-[11px] text-slate-400 mb-1.5">موضع النص رأسياً</label>
               <div class="grid grid-cols-3 gap-1.5 text-[11px]">
                 <button type="button" onclick="setPosition('top')" id="posTopBtn" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer">علوي</button>
                 <button type="button" onclick="setPosition('center')" id="posCenterBtn" class="py-1.5 rounded-xl bg-accent-muted text-accent font-bold transition cursor-pointer">المنتصف</button>
@@ -1105,7 +1105,7 @@
           <div id="tsub-motion" class="tsub-panel hidden space-y-4">
             <div>
               <div class="flex justify-between text-[11px] mb-1.5">
-                <span class="text-slate-400">مدة التلاشي للدخول (Fade In)</span>
+                <span data-i18n="fadeInLabel" class="text-slate-400">مدة التلاشي للدخول (Fade In)</span>
                 <span id="ctrlFadeInVal" class="text-white font-mono">300ms</span>
               </div>
               <input id="ctrlFadeIn" type="range" min="0" max="1000" step="50" value="300" oninput="onMotionChange()" class="w-full cursor-pointer">
@@ -1113,14 +1113,14 @@
 
             <div>
               <div class="flex justify-between text-[11px] mb-1.5">
-                <span class="text-slate-400">مدة التلاشي للخروج (Fade Out)</span>
+                <span data-i18n="fadeOutLabel" class="text-slate-400">مدة التلاشي للخروج (Fade Out)</span>
                 <span id="ctrlFadeOutVal" class="text-white font-mono">300ms</span>
               </div>
               <input id="ctrlFadeOut" type="range" min="0" max="1000" step="50" value="300" oninput="onMotionChange()" class="w-full cursor-pointer">
             </div>
 
             <button type="button" onclick="toggleVerseAnimation()" class="w-full py-2 rounded-xl bg-surface2 hover:bg-surface2/80 text-xs text-slate-200 font-medium transition cursor-pointer">
-              تشغيل / تجميد حركة التلاشي في المعاينة
+              <span data-i18n="toggleFadeBtn">تشغيل / تجميد حركة التلاشي في المعاينة</span>
             </button>
           </div>
 
@@ -1128,19 +1128,19 @@
           <div id="tsub-effects" class="tsub-panel hidden space-y-4">
             <div>
               <div class="flex justify-between text-[11px] mb-1.5">
-                <span class="text-slate-400">شدة التوهج (Glow Blur)</span>
+                <span data-i18n="glowBlurLabel" class="text-slate-400">شدة التوهج (Glow Blur)</span>
                 <span id="ctrlGlowVal" class="text-white font-mono font-semibold">1.6</span>
               </div>
               <input id="ctrlGlow" type="range" min="0" max="4.0" step="0.2" value="1.6" oninput="onControlChange()" class="w-full cursor-pointer">
             </div>
 
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1.5">لون التوهج الخلفي</label>
+              <label data-i18n="glowColorLabel" class="block text-[11px] text-slate-400 mb-1.5">لون التوهج الخلفي</label>
               <div class="grid grid-cols-2 gap-2 text-[11px]">
-                <button type="button" onclick="setGlowPreset('white')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">أبيض ناعم</button>
-                <button type="button" onclick="setGlowPreset('gold')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">ذهبي دافئ</button>
-                <button type="button" onclick="setGlowPreset('emerald')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">زمردي هادئ</button>
-                <button type="button" onclick="setGlowPreset('none')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-400 transition cursor-pointer">بدون توهج</button>
+                <button type="button" onclick="setGlowPreset('white')" data-i18n="glowWhite" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">أبيض ناعم</button>
+                <button type="button" onclick="setGlowPreset('gold')" data-i18n="glowGold" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">ذهبي دافئ</button>
+                <button type="button" onclick="setGlowPreset('emerald')" data-i18n="glowEmerald" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">زمردي هادئ</button>
+                <button type="button" onclick="setGlowPreset('none')" data-i18n="glowNone" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-400 transition cursor-pointer">بدون توهج</button>
               </div>
             </div>
           </div>
@@ -1149,8 +1149,8 @@
         <!-- CONTEXT 2: BACKGROUND INSPECTOR -->
         <div id="inspector-background" class="inspector-panel hidden space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold text-white">إعدادات الخلفية والانتقالات</h3>
-            <button type="button" onclick="toggleResourceDrawer('videos', true)" class="text-[10px] text-accent hover:underline cursor-pointer">تغيير المقطع</button>
+            <h3 data-i18n="bgTitle" class="text-xs font-bold text-white">إعدادات الخلفية والانتقالات</h3>
+            <button type="button" onclick="toggleResourceDrawer('videos', true)" data-i18n="changeClip" class="text-[10px] text-accent hover:underline cursor-pointer">تغيير المقطع</button>
           </div>
 
           <!-- Hidden compatibility select -->
@@ -1158,7 +1158,7 @@
 
           <div class="p-3 rounded-xl bg-surface2/50 space-y-2">
             <div class="flex items-center justify-between text-[10px] text-slate-400">
-              <span>التسلسل النشط</span>
+              <span data-i18n="activeSeqLabel">التسلسل النشط</span>
               <span id="activeSeqCountBadge" class="font-mono text-accent"></span>
             </div>
             <div id="activeDownloadedFileName" class="flex flex-wrap items-center gap-1.5 text-[10.5px]"></div>
@@ -1166,18 +1166,18 @@
 
           <!-- Transition Type -->
           <div>
-            <label class="block text-[11px] text-slate-400 mb-1.5">نوع الانتقال بين المقاطع</label>
+            <label data-i18n="transTypeLabel" class="block text-[11px] text-slate-400 mb-1.5">نوع الانتقال بين المقاطع</label>
             <select id="ctrlVideoTransition" onchange="onTransitionChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
-              <option value="fade">تلاشي ناعم للظلام (Fade)</option>
-              <option value="crossfade">تداخل سينمائي (Crossfade)</option>
-              <option value="none">قطع مباشر (Direct Cut)</option>
+              <option value="fade" data-i18n="transFade">تلاشي ناعم للظلام (Fade)</option>
+              <option value="crossfade" data-i18n="transCrossfade">تداخل سينمائي (Crossfade)</option>
+              <option value="none" data-i18n="transNone">قطع مباشر (Direct Cut)</option>
             </select>
           </div>
 
           <!-- Transition Duration -->
           <div>
             <div class="flex justify-between text-[11px] mb-1.5">
-              <span class="text-slate-400">مدة الانتقال</span>
+              <span data-i18n="transDurLabel" class="text-slate-400">مدة الانتقال</span>
               <span id="ctrlTransitionDurVal" class="text-white font-mono">0.6s</span>
             </div>
             <input type="range" id="ctrlTransitionDur" min="0.2" max="1.5" step="0.1" value="0.6" oninput="onTransitionChange()" class="w-full cursor-pointer">
@@ -1188,7 +1188,7 @@
           <!-- Overlay Darkness -->
           <div>
             <div class="flex justify-between text-[11px] mb-1.5">
-              <span class="text-slate-400">تعتيم الخلفية لوضوح النص</span>
+              <span data-i18n="overlayLabel" class="text-slate-400">تعتيم الخلفية لوضوح النص</span>
               <span id="ctrlOverlayVal" class="text-white font-mono">45%</span>
             </div>
             <input type="range" id="ctrlOverlayOpacity" min="0.1" max="0.85" step="0.05" value="0.45" oninput="onBgVisualChange()" class="w-full cursor-pointer">
@@ -1196,14 +1196,14 @@
 
           <!-- Vignette Toggle -->
           <label class="flex items-center justify-between py-2 px-3 rounded-xl bg-surface2/50 cursor-pointer">
-            <span class="text-xs text-slate-200">إطار مظلم محيطي (Vignette)</span>
+            <span data-i18n="vignetteLabel" class="text-xs text-slate-200">إطار مظلم محيطي (Vignette)</span>
             <input type="checkbox" id="ctrlVignette" checked onchange="onBgVisualChange()" class="accent-accent w-4 h-4 cursor-pointer">
           </label>
         </div>
 
         <!-- CONTEXT 3: AUDIO INSPECTOR (TUNING ONLY — SELECTION IN RIGHT DRAWER) -->
         <div id="inspector-audio" class="inspector-panel hidden space-y-4">
-          <h3 class="text-xs font-bold text-white">ضبط الصوت والتوقيت</h3>
+          <h3 data-i18n="audioInspTitle" class="text-xs font-bold text-white">ضبط الصوت والتوقيت</h3>
 
           <!-- Active Audio Summary Card (opens unified Audio drawer) -->
           <button type="button" id="activeAudioCardBtn" onclick="toggleResourceDrawer('audio', true)" class="w-full p-3 rounded-xl bg-surface2/70 hover:bg-surface2 ring-1 ring-white/5 hover:ring-accent/50 transition flex items-center justify-between gap-2 text-start cursor-pointer">
@@ -1225,14 +1225,14 @@
           <!-- Smart Timing Offset (Single Unified Control) -->
           <div class="p-3 rounded-xl bg-surface2/50 space-y-2">
             <div class="flex items-center justify-between text-[11px]">
-              <span class="text-slate-300">إزاحة توقيت الكلمات</span>
-              <span id="ctrlTimingOffsetVal" class="font-mono text-accent font-bold">0.0 ث</span>
+              <span data-i18n="timingOffsetLabel" class="text-slate-300">إزاحة توقيت الكلمات</span>
+              <span id="ctrlTimingOffsetVal" class="font-mono text-accent font-bold">0.0s</span>
             </div>
             <input id="ctrlTimingOffset" type="range" min="-1.5" max="1.5" step="0.1" value="0.0" oninput="onTimingOffsetChanged(this.value)" class="w-full cursor-pointer">
             <div class="flex items-center justify-between gap-1 text-[10px]">
-              <button type="button" onclick="nudgeOffset(-0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">-0.2 ث</button>
-              <button type="button" onclick="nudgeOffset(0, true)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-400 cursor-pointer">تصفير</button>
-              <button type="button" onclick="nudgeOffset(0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">+0.2 ث</button>
+              <button type="button" onclick="nudgeOffset(-0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">-0.2<span data-i18n="secUnitShort"> ث</span></button>
+              <button type="button" onclick="nudgeOffset(0, true)" data-i18n="resetOffset" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-400 cursor-pointer">تصفير</button>
+              <button type="button" onclick="nudgeOffset(0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">+0.2<span data-i18n="secUnitShort"> ث</span></button>
             </div>
           </div>
 
@@ -1240,8 +1240,8 @@
           <div id="ambientVolumeGroup" class="transition-opacity duration-200">
             <div class="flex justify-between items-center text-[11px] mb-1.5">
               <span class="text-slate-400">
-                مستوى صوت الخلفية
-                <span id="ambientVolDisabledTag" class="hidden text-[9.5px] text-slate-500 mr-1">(معطّل)</span>
+                <span data-i18n="ambientVolLabel">مستوى صوت الخلفية</span>
+                <span id="ambientVolDisabledTag" data-i18n="disabledTag" class="hidden text-[9.5px] text-slate-500 mr-1">(معطّل)</span>
               </span>
               <span id="ctrlAmbientVolVal" class="text-white font-mono">15%</span>
             </div>
@@ -1272,14 +1272,14 @@
       <div class="px-5 py-2.5 hairline-b bg-surface0/50 flex flex-wrap items-center justify-between gap-2 text-xs">
         <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
           <input type="checkbox" id="autoSaveToggle" checked onchange="toggleAutoSaveState()" class="accent-accent cursor-pointer">
-          <span>حفظ تلقائي عند كل تعديل</span>
+          <span data-i18n="autoSaveToggleLabel">حفظ تلقائي عند كل تعديل</span>
         </label>
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="document.getElementById('jsonFileInput').click()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">فتح JSON</button>
-          <button type="button" onclick="formatJsonText()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">تنسيق</button>
-          <button type="button" onclick="copyJsonText()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">نسخ</button>
-          <button type="button" onclick="downloadConfigFile()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">تنزيل</button>
-          <button type="button" onclick="manualSaveNow()" class="px-3 py-1 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] font-bold text-[11px] cursor-pointer">حفظ (Ctrl+S)</button>
+          <button type="button" onclick="document.getElementById('jsonFileInput').click()" data-i18n="openJsonBtn" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">فتح JSON</button>
+          <button type="button" onclick="formatJsonText()" data-i18n="formatJsonBtn" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">تنسيق</button>
+          <button type="button" onclick="copyJsonText()" data-i18n="copyJsonBtn" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">نسخ</button>
+          <button type="button" onclick="downloadConfigFile()" data-i18n="downloadJsonBtn" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">تنزيل</button>
+          <button type="button" onclick="manualSaveNow()" data-i18n="saveJsonBtn" class="px-3 py-1 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] font-bold text-[11px] cursor-pointer">حفظ (Ctrl+S)</button>
         </div>
       </div>
 
@@ -1288,7 +1288,7 @@
 
         <div class="bg-surface0 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
           <code id="cliCommandText" dir="ltr" class="text-[11px] text-slate-300 truncate">python generate_reel.py --config reel_config.json</code>
-          <button type="button" onclick="copyCliCommand()" class="shrink-0 text-[11px] text-accent hover:underline cursor-pointer">نسخ الأمر</button>
+          <button type="button" onclick="copyCliCommand()" data-i18n="copyCliBtn" class="shrink-0 text-[11px] text-accent hover:underline cursor-pointer">نسخ الأمر</button>
         </div>
       </div>
     </div>
@@ -1309,8 +1309,8 @@
       <div class="px-4 py-3 hairline-t flex items-center justify-between gap-2">
         <span id="videoPreviewMeta" class="text-[11px] font-mono text-slate-400"></span>
         <div class="flex items-center gap-2">
-          <button type="button" id="videoPreviewSingleBtn" class="px-3 py-1.5 rounded-lg bg-surface2 hover:bg-white/10 text-xs text-slate-200 cursor-pointer">اعتماد كفيديو وحيد</button>
-          <button type="button" id="videoPreviewToggleBtn" class="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] text-xs font-bold cursor-pointer">إضافة للتسلسل</button>
+          <button type="button" id="videoPreviewSingleBtn" data-i18n="useSingleVideoBtn" class="px-3 py-1.5 rounded-lg bg-surface2 hover:bg-white/10 text-xs text-slate-200 cursor-pointer">اعتماد كفيديو وحيد</button>
+          <button type="button" id="videoPreviewToggleBtn" data-i18n="toggleSeqVideoBtn" class="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] text-xs font-bold cursor-pointer">إضافة للتسلسل</button>
         </div>
       </div>
     </div>
@@ -1569,6 +1569,87 @@
       }
     };
 
+
+    const EXTRA_I18N = {
+      ar: {
+        presetRuqaa: 'رقعة • هادئ', presetAmiri: 'نسخ • أميري', presetMushaf: 'مصحف • عثماني', presetMinimal: 'مينيمال • أبيض',
+        vfAll: 'الكل', vfFav: '★ مفضلة', vfVert: 'عمودي', vfNature: 'طبيعة', vfNight: 'ليل', vfClouds: 'غيوم', vfRain: 'مطر',
+        addFontBtn: '+ خط', customRecTitle: 'تسجيلك الخاص', uploadRecBtn: '+ رفع ملف',
+        canvasHint: 'انقر على أي عنصر في الشاشة لتخصيصه',
+        fontLabel: 'الخط', fontSizeLabel: 'حجم الخط', fontWeightLabel: 'وزن الخط', weightNormal: 'عادي (400)', weightBold: 'عريض (700)',
+        textColorLabel: 'لون النص', positionLabel: 'موضع النص رأسياً',
+        fadeInLabel: 'مدة التلاشي للدخول (Fade In)', fadeOutLabel: 'مدة التلاشي للخروج (Fade Out)', toggleFadeBtn: 'تشغيل / تجميد حركة التلاشي في المعاينة',
+        glowBlurLabel: 'شدة التوهج (Glow Blur)', glowColorLabel: 'لون التوهج الخلفي', glowWhite: 'أبيض ناعم', glowGold: 'ذهبي دافئ', glowEmerald: 'زمردي هادئ', glowNone: 'بدون توهج',
+        bgTitle: 'إعدادات الخلفية والانتقالات', changeClip: 'تغيير المقطع', activeSeqLabel: 'التسلسل النشط',
+        transTypeLabel: 'نوع الانتقال بين المقاطع', transDurLabel: 'مدة الانتقال', overlayLabel: 'تعتيم الخلفية لوضوح النص', vignetteLabel: 'إطار مظلم محيطي (Vignette)',
+        audioInspTitle: 'ضبط الصوت والتوقيت', timingOffsetLabel: 'إزاحة توقيت الكلمات', resetOffset: 'تصفير',
+        ambientVolLabel: 'مستوى صوت الخلفية', disabledTag: '(معطّل)',
+        autoSaveToggleLabel: 'حفظ تلقائي عند كل تعديل', openJsonBtn: 'فتح JSON', formatJsonBtn: 'تنسيق', copyJsonBtn: 'نسخ', downloadJsonBtn: 'تنزيل', saveJsonBtn: 'حفظ (Ctrl+S)', copyCliBtn: 'نسخ الأمر',
+        useSingleVideoBtn: 'اعتماد كفيديو وحيد', toggleSeqVideoBtn: 'إضافة للتسلسل',
+        sceneWord: 'مشهد', phraseWord: 'عبارة', fontsAvailSuffix: 'خط متاح • مرر للمعاينة الفورية',
+        transFade: 'تلاشي ناعم للظلام (Fade)', transCrossfade: 'تداخل سينمائي (Crossfade)', transNone: 'قطع مباشر (Direct Cut)',
+        secUnit: ' ث', secUnitShort: ' ث', noClipsText: 'بدون مقاطع', clipsPlural: 'مقاطع', clipSingular: 'مقطع'
+      },
+      en: {
+        presetRuqaa: 'Ruqaa • Calm', presetAmiri: 'Naskh • Amiri', presetMushaf: 'Mushaf • Uthmani', presetMinimal: 'Minimal • White',
+        vfAll: 'All', vfFav: '★ Favorites', vfVert: 'Vertical', vfNature: 'Nature', vfNight: 'Night', vfClouds: 'Clouds', vfRain: 'Rain',
+        addFontBtn: '+ Font', customRecTitle: 'Custom Recording', uploadRecBtn: '+ Upload',
+        canvasHint: 'Click any layer on the phone to edit',
+        fontLabel: 'Font', fontSizeLabel: 'Font Size', fontWeightLabel: 'Font Weight', weightNormal: 'Regular (400)', weightBold: 'Bold (700)',
+        textColorLabel: 'Text Color', positionLabel: 'Vertical Position',
+        fadeInLabel: 'Fade In Duration', fadeOutLabel: 'Fade Out Duration', toggleFadeBtn: 'Play / Pause Fade Animation',
+        glowBlurLabel: 'Glow Blur Intensity', glowColorLabel: 'Glow Color', glowWhite: 'Soft White', glowGold: 'Warm Gold', glowEmerald: 'Calm Teal', glowNone: 'No Glow',
+        bgTitle: 'Background & Transitions', changeClip: 'Change Clip', activeSeqLabel: 'Active Sequence',
+        transTypeLabel: 'Clip Transition', transDurLabel: 'Transition Duration', overlayLabel: 'Overlay Darkness', vignetteLabel: 'Vignette Frame',
+        audioInspTitle: 'Audio & Timing', timingOffsetLabel: 'Word Timing Offset', resetOffset: 'Reset',
+        ambientVolLabel: 'Ambient Volume', disabledTag: '(Disabled)',
+        autoSaveToggleLabel: 'Auto-save on every edit', openJsonBtn: 'Open JSON', formatJsonBtn: 'Format', copyJsonBtn: 'Copy', downloadJsonBtn: 'Download', saveJsonBtn: 'Save (Ctrl+S)', copyCliBtn: 'Copy CLI',
+        useSingleVideoBtn: 'Use as Single BG', toggleSeqVideoBtn: 'Add to Sequence',
+        sceneWord: 'Scene', phraseWord: 'Phrase', fontsAvailSuffix: 'fonts • hover to preview live',
+        transFade: 'Fade to Black', transCrossfade: 'Crossfade', transNone: 'Direct Cut',
+        secUnit: 's', secUnitShort: 's', noClipsText: 'No clips', clipsPlural: 'clips', clipSingular: 'clip'
+      },
+      fr: {
+        presetRuqaa: 'Ruqaa • Calme', presetAmiri: 'Naskh • Amiri', presetMushaf: 'Mushaf • Othmani', presetMinimal: 'Minimal • Blanc',
+        vfAll: 'Tous', vfFav: '★ Favoris', vfVert: 'Vertical', vfNature: 'Nature', vfNight: 'Nuit', vfClouds: 'Nuages', vfRain: 'Pluie',
+        addFontBtn: '+ Police', customRecTitle: 'Enregistrement', uploadRecBtn: '+ Importer',
+        canvasHint: 'Cliquez sur un élément pour l’éditer',
+        fontLabel: 'Police', fontSizeLabel: 'Taille', fontWeightLabel: 'Graisse', weightNormal: 'Normal (400)', weightBold: 'Gras (700)',
+        textColorLabel: 'Couleur du texte', positionLabel: 'Position verticale',
+        fadeInLabel: 'Durée fondu entrée', fadeOutLabel: 'Durée fondu sortie', toggleFadeBtn: 'Lire / Figer l’animation',
+        glowBlurLabel: 'Intensité lueur', glowColorLabel: 'Couleur de lueur', glowWhite: 'Blanc doux', glowGold: 'Or chaud', glowEmerald: 'Turquoise doux', glowNone: 'Aucune',
+        bgTitle: 'Arrière-plan & Transitions', changeClip: 'Changer', activeSeqLabel: 'Séquence active',
+        transTypeLabel: 'Type de transition', transDurLabel: 'Durée transition', overlayLabel: 'Assombrissement', vignetteLabel: 'Vignette',
+        audioInspTitle: 'Audio & Synchronisation', timingOffsetLabel: 'Décalage timing', resetOffset: 'Réinit.',
+        ambientVolLabel: 'Volume ambiance', disabledTag: '(Désactivé)',
+        autoSaveToggleLabel: 'Sauvegarde auto', openJsonBtn: 'Ouvrir JSON', formatJsonBtn: 'Formater', copyJsonBtn: 'Copier', downloadJsonBtn: 'Télécharger', saveJsonBtn: 'Enregistrer', copyCliBtn: 'Copier CLI',
+        useSingleVideoBtn: 'Fond unique', toggleSeqVideoBtn: 'Ajouter',
+        sceneWord: 'Scène', phraseWord: 'Phrase', fontsAvailSuffix: 'polices • survoler pour tester',
+        transFade: 'Fondu au noir', transCrossfade: 'Fondu enchaîné', transNone: 'Coupe directe',
+        secUnit: 's', secUnitShort: 's', noClipsText: 'Aucun clip', clipsPlural: 'clips', clipSingular: 'clip'
+      },
+      tr: {
+        presetRuqaa: 'Rika • Sakin', presetAmiri: 'Nesih • Amiri', presetMushaf: 'Mushaf • Osmani', presetMinimal: 'Minimal • Beyaz',
+        vfAll: 'Tümü', vfFav: '★ Favori', vfVert: 'Dikey', vfNature: 'Doğa', vfNight: 'Gece', vfClouds: 'Bulut', vfRain: 'Yağmur',
+        addFontBtn: '+ Font', customRecTitle: 'Özel Kayıt', uploadRecBtn: '+ Yükle',
+        canvasHint: 'Düzenlemek için ekrandaki öğeye tıklayın',
+        fontLabel: 'Yazı Tipi', fontSizeLabel: 'Yazı Boyutu', fontWeightLabel: 'Kalınlık', weightNormal: 'Normal (400)', weightBold: 'Kalın (700)',
+        textColorLabel: 'Metin Rengi', positionLabel: 'Dikey Konum',
+        fadeInLabel: 'Giriş Geçişi (Fade In)', fadeOutLabel: 'Çıkış Geçişi (Fade Out)', toggleFadeBtn: 'Geçiş Animasyonunu Oynat / Durdur',
+        glowBlurLabel: 'Parlama Şiddeti', glowColorLabel: 'Parlama Rengi', glowWhite: 'Yumuşak Beyaz', glowGold: 'Sıcak Altın', glowEmerald: 'Sakin Turkuaz', glowNone: 'Yok',
+        bgTitle: 'Arka Plan & Geçişler', changeClip: 'Klip Değiştir', activeSeqLabel: 'Aktif Sıra',
+        transTypeLabel: 'Geçiş Türü', transDurLabel: 'Geçiş Süresi', overlayLabel: 'Arka Plan Karartma', vignetteLabel: 'Vinyet Çerçeve',
+        audioInspTitle: 'Ses & Zamanlama', timingOffsetLabel: 'Kelime Zaman Kayması', resetOffset: 'Sıfırla',
+        ambientVolLabel: 'Ortam Sesi Seviyesi', disabledTag: '(Kapalı)',
+        autoSaveToggleLabel: 'Otomatik kayıt', openJsonBtn: 'JSON Aç', formatJsonBtn: 'Düzenle', copyJsonBtn: 'Kopyala', downloadJsonBtn: 'İndir', saveJsonBtn: 'Kaydet', copyCliBtn: 'CLI Kopyala',
+        useSingleVideoBtn: 'Tek Arka Plan', toggleSeqVideoBtn: 'Sıraya Ekle',
+        sceneWord: 'Sahne', phraseWord: 'Cümle', fontsAvailSuffix: 'font • önizleme için üzerine gelin',
+        transFade: 'Siyaha Geçiş (Fade)', transCrossfade: 'Çapraz Geçiş (Crossfade)', transNone: 'Doğrudan Kesim',
+        secUnit: ' sn', secUnitShort: 's', noClipsText: 'Klip yok', clipsPlural: 'klip', clipSingular: 'klip'
+      }
+    };
+    Object.keys(EXTRA_I18N).forEach(l => { if (UI_I18N[l]) Object.assign(UI_I18N[l], EXTRA_I18N[l]); });
+
     function t(key) {
       return (UI_I18N[currentUiLang] && UI_I18N[currentUiLang][key]) || UI_I18N.ar[key] || key;
     }
@@ -1588,6 +1669,7 @@
             const arr = await r.json();
             arr.forEach(x => { surahEnglishNames[x.id] = x.name_simple; });
             populateSurahsDropdown();
+            applyUiTranslations();
             updateMockupPreview();
             syncConfigToControls();
             return;
@@ -1679,6 +1761,19 @@
       setTxt('#tourStartLabel', t('tourBtn'));
       setTxt('#fontCatalogTitle', t('fontCatalogTitle'));
       renderFontCatalogUI();
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k && UI_I18N[currentUiLang] && UI_I18N[currentUiLang][k]) {
+          el.innerText = UI_I18N[currentUiLang][k];
+        }
+      });
+      document.querySelectorAll('[data-qsurah]').forEach(el => {
+        const sid = parseInt(el.getAttribute('data-qsurah'), 10);
+        if (sid && SURAH_MAP[sid]) el.innerText = getSurahDisplayName(sid) || SURAH_MAP[sid].name;
+      });
+      if (typeof renderScriptCards === 'function') renderScriptCards();
+      if (typeof populateFontsUI === 'function') populateFontsUI();
+      if (typeof populateDownloadedVideosUI === 'function') populateDownloadedVideosUI();
       if (tourActive) renderTourStep();
     }
 
@@ -2101,14 +2196,14 @@
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-1.5 cursor-grab text-[10px] text-slate-400">
                 <span>⋮⋮</span>
-                <span class="${isAct ? 'text-accent font-bold' : 'text-slate-300'}">مشهد ${idx + 1}</span>
+                <span class="${isAct ? 'text-accent font-bold' : 'text-slate-300'}">${t('sceneWord')} ${idx + 1}</span>
               </div>
               <div class="flex items-center gap-1">
                 <input type="number" step="0.1" min="0.5" max="30" value="${durVal}"
                   onchange="updatePhraseDuration(${idx}, this.value)"
                   onclick="event.stopPropagation()"
-                  class="w-12 bg-surface0 rounded px-1 py-0.5 text-[10px] font-mono text-center text-slate-200 focus:outline-none focus:ring-1 focus:ring-accent" title="المدة بالثواني">
-                <span class="text-[9px] text-slate-500">ث</span>
+                  class="w-12 bg-surface0 rounded px-1 py-0.5 text-[10px] font-mono text-center text-slate-200 focus:outline-none focus:ring-1 focus:ring-accent" title="Duration (s)">
+                <span class="text-[9px] text-slate-500">${escapeHtml(t('secUnitShort').trim())}</span>
                 ${currentConfig.phrases.length > 1 ? `<button type="button" onclick="event.stopPropagation(); removeScriptPhrase(${idx})" class="text-slate-500 hover:text-rose-400 text-xs px-1 cursor-pointer" title="حذف">×</button>` : ''}
               </div>
             </div>
@@ -2150,7 +2245,7 @@
           btn.className = idx === activePhraseIndex
             ? "px-2.5 py-0.5 rounded-full bg-accent text-[#04110c] text-[10px] font-bold transition cursor-pointer"
             : "px-2.5 py-0.5 rounded-full bg-surface1 hover:bg-surface2 text-slate-300 text-[10px] hairline transition cursor-pointer";
-          btn.innerText = `عبارة ${idx + 1}`;
+          btn.innerText = `${t('phraseWord')} ${idx + 1}`;
           pillsWrap.appendChild(btn);
         });
       }
@@ -2542,7 +2637,7 @@
       }
 
       const countBadge = document.getElementById('downloadedCountBadge');
-      if (countBadge) countBadge.innerText = `${downloadedVideosList.length} مقطع`;
+      if (countBadge) countBadge.innerText = `${downloadedVideosList.length} ${t('clipWord')}`;
       const seqModeText = document.getElementById('sequenceModeText');
       if (seqModeText) seqModeText.innerText = selectedVideosSequence.length > 0 ? `${selectedVideosSequence.length} محدد` : 'لا يوجد';
 
@@ -2551,8 +2646,8 @@
       const timelineStats = document.getElementById('timelineStatsBadge');
       if (timelineStats) {
         timelineStats.innerText = selectedVideosSequence.length > 0
-          ? `${selectedVideosSequence.length} ${selectedVideosSequence.length === 1 ? 'مقطع' : 'مقاطع'}`
-          : 'بدون مقاطع';
+          ? `${selectedVideosSequence.length} ${selectedVideosSequence.length === 1 ? t('clipSingular') : t('clipsPlural')}`
+          : t('noClipsText');
       }
       if (timelineTray) {
         timelineTray.innerHTML = '';
@@ -2584,7 +2679,7 @@
       const dispName = document.getElementById('activeDownloadedFileName');
       const activeSeqCount = document.getElementById('activeSeqCountBadge');
       if (activeSeqCount) {
-        activeSeqCount.innerText = selectedVideosSequence.length > 0 ? `${selectedVideosSequence.length} مقاطع` : '0';
+        activeSeqCount.innerText = selectedVideosSequence.length > 0 ? `${selectedVideosSequence.length} ${selectedVideosSequence.length === 1 ? t('clipSingular') : t('clipsPlural')}` : '0';
       }
       if (dispName) {
         if (selectedVideosSequence.length === 0) {
@@ -2879,7 +2974,7 @@
       }
 
       const countDisp = document.getElementById('fontCountDisplay');
-      if (countDisp) countDisp.innerText = `${uniqueFonts.length} خط متاح • مرر للمعاينة الفورية`;
+      if (countDisp) countDisp.innerText = `${uniqueFonts.length} ${t('fontsAvailSuffix')}`;
 
       const activeFile = document.getElementById('activeFontFileName');
       const activeCardName = document.getElementById('activeFontCardName');
@@ -3197,7 +3292,7 @@
 
     function onTimingOffsetChanged(val) {
       const off = parseFloat(val) || 0.0;
-      const formatted = (off >= 0 ? '+' : '') + off.toFixed(1) + ' ث';
+      const formatted = (off >= 0 ? '+' : '') + off.toFixed(1) + t('secUnit');
       const v1 = document.getElementById('ctrlTimingOffsetVal');
       if (v1) v1.innerText = formatted;
       currentConfig.timing_offset = off;
@@ -3270,6 +3365,9 @@
     // =========================================================================
     function formatAyahCount(count) {
       const n = parseInt(count, 10) || 0;
+      if (currentUiLang === 'en') return n === 1 ? '1 verse' : `${n} verses`;
+      if (currentUiLang === 'fr') return n === 1 ? '1 verset' : `${n} versets`;
+      if (currentUiLang === 'tr') return `${n} ayet`;
       if (n === 1) return 'آية واحدة';
       if (n === 2) return 'آيتان';
       const mod100 = n % 100;
@@ -3581,7 +3679,7 @@
 
       // Offset
       const off = parseFloat(currentConfig.timing_offset) || 0.0;
-      const offStr = (off >= 0 ? '+' : '') + off.toFixed(1) + ' ث';
+      const offStr = (off >= 0 ? '+' : '') + off.toFixed(1) + t('secUnit');
       document.getElementById('ctrlTimingOffset').value = off;
       document.getElementById('ctrlTimingOffsetVal').innerText = offStr;
 
