@@ -59,7 +59,18 @@ cp reel_config.example.json reel_config.json
 - ضع أي خطوط عربية إضافية (`.ttf` / `.otf`) داخل `fonts/`
 
 ### 3. تشغيل الاستوديو
-- **Windows:** شغّل `Start_Studio.bat` (أو أنشئ له اختصاراً على سطح المكتب).
+
+#### أ) كـ تطبيق سطح مكتب مستقل (موصى به — بلا تبويبات متصفح)
+يُشغّل السيرفر المحلي تلقائياً ويغلقه عند إغلاق النافذة (يدعم `pywebview` إن كان مثبّتاً، أو وضع `--app` عبر Brave / Edge / Chrome / Chromium تلقائياً دون أي مكتبات إضافية):
+- **Windows:** شغّل `Start_Desktop_App.bat` (أو أنشئ له اختصاراً على سطح المكتب).
+- **macOS / Linux:**
+  ```bash
+  chmod +x start_desktop_app.sh && ./start_desktop_app.sh
+  ```
+- *(اختياري لنافذة أصلية عبر WebView2/WebKit):* `pip install pywebview` ثم `python desktop_app.py`
+
+#### ب) داخل المتصفح العادي
+- **Windows:** شغّل `Start_Studio.bat`.
 - **macOS / Linux:**
   ```bash
   chmod +x start_studio.sh && ./start_studio.sh
@@ -76,15 +87,18 @@ cp reel_config.example.json reel_config.json
 
 ```text
 Quran-Reels-Studio/
-├── Start_Studio.bat          # Windows launcher
-├── start_studio.sh           # macOS / Linux launcher
-├── system_design.html        # 100vh Studio Workspace UI
+├── desktop_app.py            # Standalone desktop app wrapper (pywebview / Chromium --app)
+├── Start_Desktop_App.bat     # Windows desktop app launcher (no console)
+├── start_desktop_app.sh      # macOS / Linux desktop app launcher
+├── Start_Studio.bat          # Windows browser launcher
+├── start_studio.sh           # macOS / Linux browser launcher
+├── system_design.html        # 100vh Studio Workspace UI (Awwab Dark/Light, AR/EN/FR/TR)
 ├── local_bridge.py           # Local HTTP API & async render server
 ├── generate_reel.py          # FFmpeg reel generation pipeline (CLI)
 ├── reel_config.example.json  # Clean starter config template
 ├── core/                     # Quran API, segmenter, ASS subtitles, video engine
 ├── scanners/                 # Auto-discovery scanners (fonts, videos, audio, recordings)
-└── fonts/                    # Bundled SIL OFL Arabic fonts (Aref Ruqaa, Amiri, Amiri Quran)
+└── fonts/                    # 15 bundled SIL OFL Arabic fonts
 ```
 
 ---
