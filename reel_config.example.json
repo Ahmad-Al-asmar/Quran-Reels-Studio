@@ -32,6 +32,11 @@
     "flame_glow": false,
     "vignette": true
   },
+  "translation": {
+    "enabled": false,
+    "language": "en",
+    "font_size": 42
+  },
   "phrases": [
     {
       "text": "الٓر ۚ تِلْكَ ءَايَـٰتُ ٱلْكِتَـٰبِ ٱلْمُبِينِ",

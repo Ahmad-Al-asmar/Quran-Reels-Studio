@@ -103,8 +103,8 @@
 
     .hairline-b { border-bottom: 1px solid var(--hairline); }
     .hairline-t { border-top: 1px solid var(--hairline); }
-    .hairline-l { border-left: 1px solid var(--hairline); }
-    .hairline-r { border-right: 1px solid var(--hairline); }
+    .hairline-l { border-inline-end: 1px solid var(--hairline); }
+    .hairline-r { border-inline-start: 1px solid var(--hairline); }
     .hairline { border: 1px solid var(--hairline); }
 
     /* Quranic Font Utility Classes */
@@ -309,6 +309,13 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span id="headerLinkLabel">ربط الملف</span>
       </button>
+
+      <select id="uiLangSelect" onchange="setUiLanguage(this.value)" title="UI Language / لغة الواجهة" class="bg-surface2/80 hover:bg-surface2 text-slate-200 text-[11px] font-semibold px-2 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
+        <option value="ar">العربية</option>
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="tr">TR</option>
+      </select>
 
       <button type="button" onclick="openJsonModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-200 text-xs font-medium transition cursor-pointer" title="فتح محرر JSON المتقدم (وضع المطور)">
         <span class="font-mono text-[11px] text-slate-400">&lt;/&gt;</span>
@@ -630,6 +637,7 @@
                      style="text-shadow: 0 2px 14px rgba(255,255,255,0.4), 0 0 26px rgba(212,175,55,0.25);">
                   وَٱلَّيْلِ إِذَا يَغْشَىٰ
                 </div>
+                <div id="mockupTransText" dir="ltr" class="hidden mt-2 px-1 text-[10.5px] leading-snug text-slate-200/90 font-sans text-center max-w-[92%]" style="text-shadow: 0 1px 6px rgba(0,0,0,0.85);"></div>
                 <div id="mockupSurahBadge" class="mt-2.5 text-[10px] font-ui text-white/60 tracking-wide pointer-events-none">
                   سورة الليل • آية 14-21
                 </div>
@@ -819,6 +827,35 @@
                 <button type="button" onclick="setPosition('top')" id="posTopBtn" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer">علوي</button>
                 <button type="button" onclick="setPosition('center')" id="posCenterBtn" class="py-1.5 rounded-xl bg-accent-muted text-accent font-bold transition cursor-pointer">المنتصف</button>
                 <button type="button" onclick="setPosition('bottom')" id="posBottomBtn" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer">سفلي</button>
+              </div>
+            </div>
+
+            <div class="h-px bg-white/5"></div>
+
+            <!-- In-Video Subtitle Translation -->
+            <div class="p-3 rounded-xl bg-surface2/50 space-y-2.5">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span id="lblTransToggle" class="text-[11px] font-semibold text-white">ترجمة الآية داخل الفيديو</span>
+                <input type="checkbox" id="ctrlTransEnabled" onchange="onTranslationSettingChange()" class="accent-accent w-4 h-4 cursor-pointer">
+              </label>
+              <div id="transControlsBody" class="hidden space-y-2">
+                <select id="ctrlTransLang" onchange="onTranslationSettingChange()" class="w-full bg-surface0 rounded-lg px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:ring-1 focus:ring-accent">
+                  <option value="en">English (Abdel Haleem)</option>
+                  <option value="fr">Français (Hamidullah)</option>
+                  <option value="tr">Türkçe (Diyanet)</option>
+                  <option value="ur">اردو (Jalandhari)</option>
+                  <option value="id">Bahasa Indonesia (Kemenag)</option>
+                  <option value="es">Español (Isa Garcia)</option>
+                  <option value="de">Deutsch (Bubenheim)</option>
+                  <option value="ru">Русский (Elmir Kuliev)</option>
+                </select>
+                <div>
+                  <div class="flex justify-between text-[10px] mb-1">
+                    <span id="lblTransSize" class="text-slate-400">حجم خط الترجمة</span>
+                    <span id="ctrlTransSizeVal" class="text-white font-mono">42</span>
+                  </div>
+                  <input id="ctrlTransSize" type="range" min="28" max="64" step="2" value="42" oninput="onTranslationSettingChange(false)" class="w-full cursor-pointer">
+                </div>
               </div>
             </div>
           </div>
@@ -1151,6 +1188,202 @@
     }
 
     // Master State
+    // Multi-language UI (i18n) & Verse Translation state
+    let currentUiLang = localStorage.getItem('quran_ui_lang') || 'ar';
+    let surahEnglishNames = {};
+    let translationsCache = {};
+    const TRANS_EDITIONS = {
+      en: { id: 85, dir: 'ltr' }, fr: { id: 31, dir: 'ltr' }, tr: { id: 77, dir: 'ltr' },
+      ur: { id: 234, dir: 'rtl' }, id: { id: 33, dir: 'ltr' }, es: { id: 83, dir: 'ltr' },
+      de: { id: 27, dir: 'ltr' }, ru: { id: 45, dir: 'ltr' }
+    };
+
+    const UI_I18N = {
+      ar: {
+        dir: 'rtl', brand: 'استوديو ريلز القرآن', saved: 'متصل • محفوظ تلقائياً', offline: 'وضع غير متصل (محلي)',
+        linkFile: 'ربط الملف', devMode: 'وضع المطور', exportBtn: 'تصدير الريلز', exporting: 'جاري التصدير...',
+        railText: 'النصوص', railVideos: 'الفيديو', railFonts: 'الخطوط', railAudio: 'الصوتيات', railExports: 'التصديرات',
+        textTitle: 'النصوص والآيات', textSub: 'اختر السورة وحرر المشاهد مباشرة', surahLabel: 'السورة الكريمة',
+        fromAyah: 'من الآية', toAyah: 'إلى الآية', scriptCards: 'بطاقات المشاهد', fetchVerses: '↻ جلب الآيات', addPhrase: '+ عبارة',
+        presetsLabel: 'قوالب سريعة للتنسيق',
+        videosTitle: 'مكتبة الفيديو', videoSearch: 'ابحث عن فيديو (مثال: rain, sky, night)...',
+        fontsTitle: 'معرض الخطوط الحي', fontSearch: 'ابحث عن اسم الخط...',
+        audioTitle: 'الأصوات المحيطية', audioNoneTitle: 'بدون صوت محيطي', audioNoneSub: 'تلاوة قرآنية نقية فقط',
+        exportsTitle: 'التصديرات النهائية',
+        cleanPreview: 'معاينة صافية', showChrome: 'إظهار العناصر', fadeOn: 'تلاشي: تشغيل', fadeOff: 'تلاشي: متوقف', editText: '✎ تعديل النص',
+        tlHint: 'انقر أو اسحب على الشريط للقفز لأي ثانية', tlClear: 'تفريغ المقاطع',
+        tlVideo: 'الفيديو', tlText: 'النص', tlAudio: 'الصوت',
+        ctxText: 'النص', ctxBg: 'الخلفية', ctxAudio: 'الصوت',
+        subStyle: 'التنسيق', subMotion: 'الحركة', subEffects: 'التأثيرات',
+        posTop: 'علوي', posCenter: 'المنتصف', posBottom: 'سفلي',
+        transToggle: 'ترجمة الآية داخل الفيديو', transSize: 'حجم خط الترجمة',
+        surahWord: 'سورة', ayahWord: 'آية', clipWord: 'مقطع', reciterPrefix: 'القارئ:', noAmbient: 'بدون صوت محيطي'
+      },
+      en: {
+        dir: 'ltr', brand: 'Quran Reels Studio', saved: 'Connected • Auto-saved', offline: 'Offline mode (local)',
+        linkFile: 'Link File', devMode: 'Dev JSON', exportBtn: 'Export Reel', exporting: 'Exporting...',
+        railText: 'Text', railVideos: 'Videos', railFonts: 'Fonts', railAudio: 'Audio', railExports: 'Exports',
+        textTitle: 'Text & Verses', textSub: 'Pick a surah and edit scenes live', surahLabel: 'Surah',
+        fromAyah: 'From Ayah', toAyah: 'To Ayah', scriptCards: 'Scene Cards', fetchVerses: '↻ Sync Verses', addPhrase: '+ Phrase',
+        presetsLabel: 'Quick Style Presets',
+        videosTitle: 'Video Library', videoSearch: 'Search videos (e.g. rain, sky, night)...',
+        fontsTitle: 'Live Font Gallery', fontSearch: 'Search font name...',
+        audioTitle: 'Ambient Audio', audioNoneTitle: 'No Ambient Sound', audioNoneSub: 'Pure Quran recitation only',
+        exportsTitle: 'Final Exports',
+        cleanPreview: 'Clean View', showChrome: 'Show UI', fadeOn: 'Fade: On', fadeOff: 'Fade: Off', editText: '✎ Edit Text',
+        tlHint: 'Click or drag timeline to scrub', tlClear: 'Clear Clips',
+        tlVideo: 'Video', tlText: 'Text', tlAudio: 'Audio',
+        ctxText: 'Text', ctxBg: 'Background', ctxAudio: 'Audio',
+        subStyle: 'Style', subMotion: 'Motion', subEffects: 'Effects',
+        posTop: 'Top', posCenter: 'Center', posBottom: 'Bottom',
+        transToggle: 'Show verse translation', transSize: 'Translation font size',
+        surahWord: 'Surah', ayahWord: 'Ayah', clipWord: 'clips', reciterPrefix: 'Reciter:', noAmbient: 'No ambient sound'
+      },
+      fr: {
+        dir: 'ltr', brand: 'Quran Reels Studio', saved: 'Connecté • Sauvegardé', offline: 'Hors ligne (local)',
+        linkFile: 'Lier JSON', devMode: 'JSON Dev', exportBtn: 'Exporter', exporting: 'Export...',
+        railText: 'Texte', railVideos: 'Vidéos', railFonts: 'Polices', railAudio: 'Audio', railExports: 'Exports',
+        textTitle: 'Texte & Versets', textSub: 'Choisissez une sourate et éditez', surahLabel: 'Sourate',
+        fromAyah: 'Du verset', toAyah: 'Au verset', scriptCards: 'Scènes', fetchVerses: '↻ Synchroniser', addPhrase: '+ Phrase',
+        presetsLabel: 'Styles rapides',
+        videosTitle: 'Vidéothèque', videoSearch: 'Rechercher (rain, sky, night)...',
+        fontsTitle: 'Galerie de polices', fontSearch: 'Rechercher une police...',
+        audioTitle: 'Audio d’ambiance', audioNoneTitle: 'Sans ambiance', audioNoneSub: 'Récitation pure uniquement',
+        exportsTitle: 'Exports finaux',
+        cleanPreview: 'Vue pure', showChrome: 'Afficher UI', fadeOn: 'Fondu: Oui', fadeOff: 'Fondu: Non', editText: '✎ Éditer',
+        tlHint: 'Cliquez ou glissez pour naviguer', tlClear: 'Vider',
+        tlVideo: 'Vidéo', tlText: 'Texte', tlAudio: 'Audio',
+        ctxText: 'Texte', ctxBg: 'Arrière-plan', ctxAudio: 'Audio',
+        subStyle: 'Style', subMotion: 'Mouvement', subEffects: 'Effets',
+        posTop: 'Haut', posCenter: 'Centre', posBottom: 'Bas',
+        transToggle: 'Afficher la traduction', transSize: 'Taille de la traduction',
+        surahWord: 'Sourate', ayahWord: 'Verset', clipWord: 'clips', reciterPrefix: 'Récitateur :', noAmbient: 'Sans ambiance'
+      },
+      tr: {
+        dir: 'ltr', brand: 'Quran Reels Studio', saved: 'Bağlı • Otomatik kayıt', offline: 'Çevrimdışı (yerel)',
+        linkFile: 'Dosya Bağla', devMode: 'Geliştirici', exportBtn: 'Dışa Aktar', exporting: 'Aktarılıyor...',
+        railText: 'Metin', railVideos: 'Video', railFonts: 'Yazı Tipi', railAudio: 'Ses', railExports: 'Çıktılar',
+        textTitle: 'Metin ve Ayetler', textSub: 'Sure seçin ve sahneleri düzenleyin', surahLabel: 'Sure',
+        fromAyah: 'Başlangıç Ayeti', toAyah: 'Bitiş Ayeti', scriptCards: 'Sahne Kartları', fetchVerses: '↻ Ayetleri Al', addPhrase: '+ Cümle',
+        presetsLabel: 'Hızlı Şablonlar',
+        videosTitle: 'Video Kütüphanesi', videoSearch: 'Video ara (rain, sky, night)...',
+        fontsTitle: 'Canlı Font Galerisi', fontSearch: 'Font adı ara...',
+        audioTitle: 'Ortam Sesleri', audioNoneTitle: 'Ortam Sesi Yok', audioNoneSub: 'Sadece Kur’an tilaveti',
+        exportsTitle: 'Son Çıktılar',
+        cleanPreview: 'Temiz Görünüm', showChrome: 'UI Göster', fadeOn: 'Geçiş: Açık', fadeOff: 'Geçiş: Kapalı', editText: '✎ Düzenle',
+        tlHint: 'Zaman çizelgesinde sürükleyin', tlClear: 'Temizle',
+        tlVideo: 'Video', tlText: 'Metin', tlAudio: 'Ses',
+        ctxText: 'Metin', ctxBg: 'Arka Plan', ctxAudio: 'Ses',
+        subStyle: 'Stil', subMotion: 'Hareket', subEffects: 'Efektler',
+        posTop: 'Üst', posCenter: 'Orta', posBottom: 'Alt',
+        transToggle: 'Ayet çevirisini göster', transSize: 'Çeviri yazı boyutu',
+        surahWord: 'Sure', ayahWord: 'Ayet', clipWord: 'klip', reciterPrefix: 'Kari:', noAmbient: 'Ortam sesi yok'
+      }
+    };
+
+    function t(key) {
+      return (UI_I18N[currentUiLang] && UI_I18N[currentUiLang][key]) || UI_I18N.ar[key] || key;
+    }
+
+    function getSurahDisplayName(sid) {
+      const s = SURAH_MAP[sid];
+      if (!s) return '';
+      if (currentUiLang === 'ar') return s.name;
+      return surahEnglishNames[sid] || s.name;
+    }
+
+    async function loadSurahEnglishNames() {
+      for (const ep of ['core/surahs_data.json', `${API_BASE}/core/surahs_data.json`]) {
+        try {
+          const r = await fetch(ep);
+          if (r.ok) {
+            const arr = await r.json();
+            arr.forEach(x => { surahEnglishNames[x.id] = x.name_simple; });
+            populateSurahsDropdown();
+            updateMockupPreview();
+            syncConfigToControls();
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    function setUiLanguage(lang) {
+      if (!UI_I18N[lang]) lang = 'ar';
+      currentUiLang = lang;
+      localStorage.setItem('quran_ui_lang', lang);
+      const sel = document.getElementById('uiLangSelect');
+      if (sel) sel.value = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t('dir');
+      applyUiTranslations();
+      populateSurahsDropdown();
+      syncConfigToControls();
+      updateMockupPreview();
+      positionTimelinePlayhead(timelineElapsed);
+      renderFinalReelsUI();
+    }
+
+    let isBridgeOnline = false;
+
+    function applyUiTranslations() {
+      const setTxt = (sel, txt) => { const el = document.querySelector(sel); if (el) el.innerText = txt; };
+      setTxt('#headerLinkLabel', t('linkFile'));
+      setTxt('#renderBtnText', document.getElementById('headerRenderBtn')?.disabled ? t('exporting') : t('exportBtn'));
+      setTxt('#autoSaveLabel', isBridgeOnline ? t('saved') : t('offline'));
+      const devBtnSpan = document.querySelector('button[onclick="openJsonModal()"] span.hidden');
+      if (devBtnSpan) devBtnSpan.innerText = t('devMode');
+      const brandEl = document.querySelector('header .text-\\[13px\\]');
+      if (brandEl) brandEl.innerText = t('brand');
+
+      setTxt('.rail-btn[data-tab="text"] span', t('railText'));
+      setTxt('.rail-btn[data-tab="videos"] span', t('railVideos'));
+      setTxt('.rail-btn[data-tab="fonts"] span', t('railFonts'));
+      setTxt('.rail-btn[data-tab="audio"] span', t('railAudio'));
+      setTxt('.rail-btn[data-tab="exports"] span', t('railExports'));
+
+      setTxt('#drawer-text h2', t('textTitle'));
+      setTxt('#drawer-text p.text-\\[11px\\]', t('textSub'));
+      setTxt('#syncVersesBtn', t('fetchVerses'));
+      const addBtn = document.querySelector('button[onclick="addScriptPhrase()"]');
+      if (addBtn) addBtn.innerText = t('addPhrase');
+
+      setTxt('#drawer-videos h2', t('videosTitle'));
+      const vSearch = document.getElementById('videoSearchInput');
+      if (vSearch) vSearch.placeholder = t('videoSearch');
+      setTxt('#drawer-fonts h2', t('fontsTitle'));
+      const fSearch = document.getElementById('fontSearchInput');
+      if (fSearch) fSearch.placeholder = t('fontSearch');
+      setTxt('#drawer-audio h2', t('audioTitle'));
+      setTxt('#audioNoneCard div.text-xs', t('audioNoneTitle'));
+      setTxt('#audioNoneCard div.text-\\[10px\\]', t('audioNoneSub'));
+      setTxt('#drawer-exports h2', t('exportsTitle'));
+
+      setTxt('#chromeEyeLabel', mockupChromeHidden ? t('showChrome') : t('cleanPreview'));
+      setTxt('#animToggleBtn', isAnimating ? t('fadeOn') : t('fadeOff'));
+      const editBtn = document.querySelector('button[onclick="toggleCanvasEditHint()"]');
+      if (editBtn) editBtn.innerText = t('editText');
+
+      const tlClear = document.querySelector('button[onclick="clearVideoSequence()"]');
+      if (tlClear) tlClear.innerText = t('tlClear');
+      setTxt("button[onclick=\"setInspectorContext('background')\"].w-16", t('tlVideo'));
+      setTxt("button[onclick=\"setInspectorContext('text')\"].w-16", t('tlText'));
+      setTxt("button[onclick=\"setInspectorContext('audio')\"].w-16", t('tlAudio'));
+
+      setTxt('.ctx-tab[data-ctx="text"]', t('ctxText'));
+      setTxt('.ctx-tab[data-ctx="background"]', t('ctxBg'));
+      setTxt('.ctx-tab[data-ctx="audio"]', t('ctxAudio'));
+      setTxt('.tsub-tab[data-tsub="style"]', t('subStyle'));
+      setTxt('.tsub-tab[data-tsub="motion"]', t('subMotion'));
+      setTxt('.tsub-tab[data-tsub="effects"]', t('subEffects'));
+
+      setTxt('#posTopBtn', t('posTop'));
+      setTxt('#posCenterBtn', t('posCenter'));
+      setTxt('#posBottomBtn', t('posBottom'));
+      setTxt('#lblTransToggle', t('transToggle'));
+      setTxt('#lblTransSize', t('transSize'));
+    }
+
     let currentConfig = {
       surah: 92,
       surah_name: "الليل",
@@ -1260,6 +1493,13 @@
         try { currentConfig = JSON.parse(savedLocal); } catch (e) {}
       }
 
+      if (!UI_I18N[currentUiLang]) currentUiLang = 'ar';
+      const langSel = document.getElementById('uiLangSelect');
+      if (langSel) langSel.value = currentUiLang;
+      document.documentElement.lang = currentUiLang;
+      document.documentElement.dir = t('dir');
+      applyUiTranslations();
+
       populateSurahsDropdown();
       scalePhoneToViewport();
       window.addEventListener('resize', scalePhoneToViewport);
@@ -1273,6 +1513,7 @@
       setPageLoadingProgress(55);
 
       await Promise.allSettled([
+        loadSurahEnglishNames(),
         checkLocalBridge(),
         refreshDownloadedVideos(true),
         refreshBackgroundAudio(true),
@@ -1347,7 +1588,7 @@
       });
       if (btn) btn.classList.toggle('ring-1', mockupChromeHidden);
       if (btn) btn.classList.toggle('ring-accent/60', mockupChromeHidden);
-      if (lbl) lbl.innerText = mockupChromeHidden ? 'إظهار العناصر' : 'معاينة صافية';
+      if (lbl) lbl.innerText = mockupChromeHidden ? t('showChrome') : t('cleanPreview');
       if (icon) icon.innerText = mockupChromeHidden ? '🙈' : '👁';
     }
 
@@ -1733,7 +1974,14 @@
       if (head && container) {
         const labelOffset = 72; // width of track label column (w-16 + gap-2)
         const usableW = Math.max(10, container.clientWidth - labelOffset);
-        head.style.right = `${Math.round(labelOffset + pct * usableW)}px`;
+        const offsetPx = `${Math.round(labelOffset + pct * usableW)}px`;
+        if (document.documentElement.dir === 'ltr') {
+          head.style.right = 'auto';
+          head.style.left = offsetPx;
+        } else {
+          head.style.left = 'auto';
+          head.style.right = offsetPx;
+        }
       }
     }
 
@@ -1775,9 +2023,10 @@
         const rect = container.getBoundingClientRect();
         const labelOffset = 72;
         const usableW = Math.max(10, rect.width - labelOffset);
-        // RTL: progress starts from right edge minus labelOffset and moves left
-        const distFromRight = (rect.right - labelOffset) - clientX;
-        const frac = Math.max(0, Math.min(1, distFromRight / usableW));
+        const dist = document.documentElement.dir === 'ltr'
+          ? (clientX - (rect.left + labelOffset))
+          : ((rect.right - labelOffset) - clientX);
+        const frac = Math.max(0, Math.min(1, dist / usableW));
         applyTimelineTime(frac * getTotalTimelineDuration());
       };
 
@@ -2359,7 +2608,7 @@
       ALL_SURAHS.forEach(([id, name, count]) => {
         const opt = document.createElement('option');
         opt.value = id;
-        opt.innerText = `${id}. سورة ${name} (${count} آية)`;
+        opt.innerText = currentUiLang === 'ar' ? `${id}. سورة ${name} (${formatAyahCount(count)})` : `${id}. ${surahEnglishNames[id] || name} (${count})`;
         select.appendChild(opt);
       });
     }
@@ -2671,7 +2920,7 @@
               syncConfigToControls();
               syncConfigToJsonEditor();
               updateMockupPreview();
-              updateAutoSaveBadge(true, 'متصل • محفوظ تلقائياً');
+              updateAutoSaveBadge(true, t('saved'));
 
               // Auto-repair stale phrases if they don't match the active surah
               const expectedPrefix = `${data.surah}:`;
@@ -2685,7 +2934,7 @@
           }
         } catch (e) {}
       }
-      updateAutoSaveBadge(false, 'وضع غير متصل (محلي)');
+      updateAutoSaveBadge(false, t('offline'));
     }
 
     // =========================================================================
@@ -2795,7 +3044,7 @@
         } catch (e) {}
       }
 
-      if (btn) btn.innerText = '↻ جلب الآيات';
+      if (btn) btn.innerText = t('fetchVerses');
 
       if (phrases && phrases.length > 0) {
         // Guard against race conditions if user changed surah again while fetching
@@ -2809,10 +3058,74 @@
         populateFontsUI();
         syncConfigToJsonEditor();
         queueAutoSave();
+        if (currentConfig.translation && currentConfig.translation.enabled) {
+          fetchAndSyncTranslations(surahId, fromAyah, toAyah, currentConfig.translation.language || 'en');
+        }
         if (!silent) showToast(`تم تحديث نص الآيات (${phrases.length} عبارة)`, '📖');
       } else if (!silent) {
         showToast('تعذر جلب نص الآيات حالياً', '⚠️');
       }
+    }
+
+    async function fetchAndSyncTranslations(surahId, fromAyah, toAyah, lang) {
+      const cacheKey = `${surahId}:${fromAyah}-${toAyah}:${lang}`;
+      if (translationsCache[cacheKey]) {
+        updateMockupPreview();
+        return;
+      }
+      let map = null;
+      for (const ep of [
+        `${API_BASE}/api/translations?surah=${surahId}&from=${fromAyah}&to=${toAyah}&lang=${lang}`,
+        `/api/translations?surah=${surahId}&from=${fromAyah}&to=${toAyah}&lang=${lang}`
+      ]) {
+        try {
+          const r = await fetch(ep, { cache: 'no-store' });
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.translations) { map = d.translations; break; }
+          }
+        } catch (e) {}
+      }
+      if (!map) {
+        try {
+          const tid = (TRANS_EDITIONS[lang] && TRANS_EDITIONS[lang].id) || 85;
+          const r = await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahId}?translations=${tid}&per_page=150`);
+          if (r.ok) {
+            const d = await r.json();
+            map = {};
+            (d.verses || []).forEach(v => {
+              const num = parseInt((v.verse_key || '').split(':')[1]);
+              if (num >= fromAyah && num <= toAyah && v.translations && v.translations[0]) {
+                map[v.verse_key] = String(v.translations[0].text || '').replace(/<sup[^>]*>.*?<\/sup>/gi, '').replace(/<[^>]+>/g, '').trim();
+              }
+            });
+          }
+        } catch (e) {}
+      }
+      if (map) {
+        translationsCache[cacheKey] = map;
+        updateMockupPreview();
+      }
+    }
+
+    function onTranslationSettingChange(shouldFetch = true) {
+      const enabled = !!document.getElementById('ctrlTransEnabled')?.checked;
+      const lang = (document.getElementById('ctrlTransLang')?.value) || 'en';
+      const size = parseInt(document.getElementById('ctrlTransSize')?.value, 10) || 42;
+      const body = document.getElementById('transControlsBody');
+      if (body) body.classList.toggle('hidden', !enabled);
+      const szVal = document.getElementById('ctrlTransSizeVal');
+      if (szVal) szVal.innerText = size;
+
+      currentConfig.translation = { enabled, language: lang, font_size: size };
+      if (enabled && shouldFetch) {
+        const ar = currentConfig.ayah_range || [1, 3];
+        fetchAndSyncTranslations(currentConfig.surah || 1, ar[0], ar[1], lang);
+      }
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
     }
 
     function syncVersesFromCurrentRange(silent = false) {
@@ -2853,7 +3166,7 @@
         document.getElementById('surahInfoBadge').innerText = formatAyahCount(sInfo.count);
         document.getElementById('ctrlFromAyah').max = sInfo.count;
         document.getElementById('ctrlToAyah').max = sInfo.count;
-        document.getElementById('headerProjectName').innerText = `سورة ${sInfo.name} • ${(currentConfig.ayah_range || [1, 2]).join('-')}`;
+        document.getElementById('headerProjectName').innerText = `${t('surahWord')} ${getSurahDisplayName(surahId) || sInfo.name} • ${(currentConfig.ayah_range || [1, 2]).join('-')}`;
       }
       document.getElementById('ctrlFromAyah').value = (currentConfig.ayah_range && currentConfig.ayah_range[0]) || 1;
       document.getElementById('ctrlToAyah').value = (currentConfig.ayah_range && currentConfig.ayah_range[1]) || 2;
@@ -2921,6 +3234,23 @@
         document.getElementById('ctrlVignette').checked = bg.vignette !== false;
       }
 
+      // Translation
+      const tr = currentConfig.translation || { enabled: false, language: 'en', font_size: 42 };
+      const trEn = document.getElementById('ctrlTransEnabled');
+      const trLang = document.getElementById('ctrlTransLang');
+      const trSz = document.getElementById('ctrlTransSize');
+      const trSzVal = document.getElementById('ctrlTransSizeVal');
+      const trBody = document.getElementById('transControlsBody');
+      if (trEn) trEn.checked = !!tr.enabled;
+      if (trLang) trLang.value = tr.language || 'en';
+      if (trSz) trSz.value = tr.font_size || 42;
+      if (trSzVal) trSzVal.innerText = tr.font_size || 42;
+      if (trBody) trBody.classList.toggle('hidden', !tr.enabled);
+      if (tr.enabled) {
+        const ar = currentConfig.ayah_range || [1, 3];
+        fetchAndSyncTranslations(currentConfig.surah || 1, ar[0], ar[1], tr.language || 'en');
+      }
+
       // Offset
       const off = parseFloat(currentConfig.timing_offset) || 0.0;
       const offStr = (off >= 0 ? '+' : '') + off.toFixed(1) + ' ث';
@@ -2945,7 +3275,7 @@
       fAyah = Math.max(1, Math.min(maxA, fAyah));
       tAyah = Math.max(fAyah, Math.min(maxA, tAyah));
       currentConfig.ayah_range = [fAyah, tAyah];
-      document.getElementById('headerProjectName').innerText = `سورة ${currentConfig.surah_name} • ${fAyah}-${tAyah}`;
+      document.getElementById('headerProjectName').innerText = `${t('surahWord')} ${getSurahDisplayName(sid) || currentConfig.surah_name} • ${fAyah}-${tAyah}`;
 
       // Audio
       const recVal = document.getElementById('ctrlReciter').value;
@@ -3178,7 +3508,32 @@
       // Metadata labels
       const sName = currentConfig.surah_name || (SURAH_MAP[currentConfig.surah] && SURAH_MAP[currentConfig.surah].name) || '';
       const aRange = (currentConfig.ayah_range || [1, 2]).join('-');
-      if (surahBadge) surahBadge.innerText = `سورة ${sName} • آية ${aRange}`;
+      const displaySurah = getSurahDisplayName(currentConfig.surah) || sName;
+      if (surahBadge) surahBadge.innerText = `${t('surahWord')} ${displaySurah} • ${t('ayahWord')} ${aRange}`;
+
+      const transEl = document.getElementById('mockupTransText');
+      if (transEl) {
+        const trCfg = currentConfig.translation || {};
+        if (trCfg.enabled) {
+          const lang = trCfg.language || 'en';
+          const ar = currentConfig.ayah_range || [1, 3];
+          const cacheKey = `${currentConfig.surah || 1}:${ar[0]}-${ar[1]}:${lang}`;
+          const map = translationsCache[cacheKey];
+          const vk = (phrase && phrase.verse_key) || `${currentConfig.surah || 1}:${ar[0]}`;
+          const txt = map && (map[vk] || map[`${currentConfig.surah || 1}:${ar[0]}`]);
+          if (txt) {
+            transEl.innerText = txt;
+            transEl.dir = (TRANS_EDITIONS[lang] && TRANS_EDITIONS[lang].dir) || 'ltr';
+            transEl.style.fontSize = `${Math.max(8, Math.round((trCfg.font_size || 42) * 0.24))}px`;
+            transEl.classList.remove('hidden');
+          } else {
+            transEl.innerText = '...';
+            transEl.classList.remove('hidden');
+          }
+        } else {
+          transEl.classList.add('hidden');
+        }
+      }
 
       const rName = currentConfig.reciter === 'custom'
         ? ((currentConfig.audio && currentConfig.audio.custom_recording) || 'تسجيل خاص')
@@ -3298,6 +3653,7 @@
     }
 
     function updateAutoSaveBadge(ok, text) {
+      isBridgeOnline = !!ok;
       const lbl = document.getElementById('autoSaveLabel');
       const dot = document.getElementById('syncPulseDot');
       if (lbl) lbl.innerText = text;
@@ -3362,8 +3718,8 @@
         const sid = parseInt(m[1], 10);
         const fromA = parseInt(m[2], 10);
         const toA = parseInt(m[3], 10);
-        const sName = SURAH_MAP[sid] ? SURAH_MAP[sid].name : `رقم ${sid}`;
-        return fromA === toA ? `سورة ${sName} (${fromA})` : `سورة ${sName} (${fromA}–${toA})`;
+        const sName = SURAH_MAP[sid] ? getSurahDisplayName(sid) : `${sid}`;
+        return fromA === toA ? `${t('surahWord')} ${sName} (${fromA})` : `${t('surahWord')} ${sName} (${fromA}–${toA})`;
       }
       return String(filename || '').replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
     }

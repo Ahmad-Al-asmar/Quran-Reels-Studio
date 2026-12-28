@@ -66,6 +66,14 @@ def ms_to_ass_time(ms: int) -> str:
     seconds = total_seconds % 60
     return f"{hours}:{minutes:02d}:{seconds:05.2f}"
 
+def _hex_to_ass_color(hex_color: str, alpha_hex: str = "18") -> str:
+    """Converts #RRGGBB hex to ASS &HAABBGGRR format."""
+    c = (hex_color or "#E2E8F0").strip().lstrip("#")
+    if len(c) != 6:
+        return f"&H{alpha_hex}F0E8E2"
+    r, g, b = c[0:2], c[2:4], c[4:6]
+    return f"&H{alpha_hex}{b}{g}{r}".upper()
+
 def generate_ass_content(
     phrases: List[Dict],
     font_name: str = "Aref Ruqaa",
@@ -75,23 +83,37 @@ def generate_ass_content(
     glow_blur: float = 1.5,
     pos_x: int = 540,
     pos_y: int = 960,
+    position_y: str = "center",
+    translation_events: List[Dict] = None,
+    translation_font_size: int = 42,
+    translation_lang: str = "en",
+    translation_color: str = "#E2E8F0",
     **kwargs
 ) -> str:
     """
-    Generates ASS subtitle file string.
+    Generates ASS subtitle file string with optional secondary translation layer.
     """
     # Map user/display font names to exact libass/HarfBuzz font family names
     resolved_font_name = FONT_NAME_MAP.get(font_name.strip(), font_name.strip())
 
+    # Vertical anchor mapping
+    if position_y == "top":
+        pos_y = 540
+    elif position_y == "bottom":
+        pos_y = 1320
+    else:
+        pos_y = 900 if translation_events else 960
+
     # For a 1080x1920 vertical canvas (PlayResY: 1920):
-    # Standard UI slider sizes (typically 50-130 pt) are scaled to match the 1920 vertical resolution.
-    # Sizes <= 130 are scaled by ~2.6x (e.g. 74 -> 192, 90 -> 256) so text fills 55%-75% of the frame.
-    # Amiri Quran has large vertical diacritic margins, so it receives an extra optical boost.
     if font_size <= 130:
         multiplier = 2.85 if "Quran" in resolved_font_name else 2.6
         effective_font_size = int(font_size * multiplier)
     else:
         effective_font_size = font_size
+
+    trans_font = "Amiri" if str(translation_lang).lower() == "ur" else "Segoe UI"
+    trans_ass_color = _hex_to_ass_color(translation_color, "14")
+    trans_y = min(1720, pos_y + 230)
 
     # Spacing MUST be 0 to keep HarfBuzz Arabic OpenType ligatures connected
     header = f"""[Script Info]
@@ -106,6 +128,7 @@ PlayResY: 1920
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: QuranStyle,{resolved_font_name},{effective_font_size},&H00FFFFFF,&H000000FF,&H80000000,&H90000000,0,0,0,0,100,100,0,0,1,1.5,4,5,50,50,0,1
+Style: TransStyle,{trans_font},{int(translation_font_size)},{trans_ass_color},&H000000FF,&H90000000,&H90000000,0,0,0,0,100,100,0,0,1,1.2,2.5,8,90,90,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -115,12 +138,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         start_str = ms_to_ass_time(item['start_ms'])
         end_str = ms_to_ass_time(item['end_ms'])
         text = item['text'].strip()
-        
-        # Tags: \fad(fade_in, fade_out)\pos(x, y)
         tags = f"{{\\fad({fade_in_ms},{fade_out_ms})\\pos({pos_x},{pos_y})}}"
         line = f"Dialogue: 0,{start_str},{end_str},QuranStyle,,0,0,0,,{tags}{text}"
         events.append(line)
-        
+
+    if translation_events:
+        for titem in translation_events:
+            t_text = (titem.get('text') or '').strip()
+            if not t_text:
+                continue
+            start_str = ms_to_ass_time(titem['start_ms'])
+            end_str = ms_to_ass_time(titem['end_ms'])
+            tags = f"{{\\fad({fade_in_ms},{fade_out_ms})\\pos({pos_x},{trans_y})}}"
+            events.append(f"Dialogue: 1,{start_str},{end_str},TransStyle,,0,0,0,,{tags}{t_text}")
+
     return header + "\n".join(events) + "\n"
 
 def write_ass_file(output_path: str, phrases: List[Dict], **kwargs) -> str:

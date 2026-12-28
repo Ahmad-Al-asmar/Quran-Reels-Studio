@@ -385,6 +385,40 @@ class BridgeHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({'error': str(e)}, ensure_ascii=False).encode('utf-8'))
             return
 
+        if self.path.startswith('/api/translations'):
+            try:
+                import urllib.parse
+                from core.quran_api import fetch_verse_translations, TRANSLATION_EDITIONS
+                qs = urllib.parse.urlparse(self.path).query
+                params = urllib.parse.parse_qs(qs)
+                surah = int(params.get('surah', [1])[0])
+                from_ayah = int(params.get('from', [1])[0])
+                to_ayah = int(params.get('to', [from_ayah])[0])
+                lang = (params.get('lang', ['en'])[0] or 'en').lower()
+                if from_ayah > to_ayah:
+                    from_ayah, to_ayah = to_ayah, from_ayah
+                to_ayah = min(to_ayah, from_ayah + 20)
+                translations = fetch_verse_translations(surah, from_ayah, to_ayah, lang)
+                payload = {
+                    "status": "ok",
+                    "surah": surah,
+                    "from": from_ayah,
+                    "to": to_ayah,
+                    "lang": lang,
+                    "dir": TRANSLATION_EDITIONS.get(lang, {"dir": "ltr"})["dir"],
+                    "translations": translations
+                }
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps(payload, ensure_ascii=False).encode('utf-8'))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps({'error': str(e)}, ensure_ascii=False).encode('utf-8'))
+            return
+
         if self.path.startswith('/api/render_status'):
             with RENDER_LOCK:
                 snapshot = dict(RENDER_STATE)

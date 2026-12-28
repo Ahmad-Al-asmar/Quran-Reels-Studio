@@ -9,7 +9,7 @@ import json
 import re
 import urllib.request
 from typing import List, Dict, Tuple, Optional
-from core.quran_api import fetch_verse_words, fetch_chapter_audio_timestamps, download_audio_file
+from core.quran_api import fetch_verse_words, fetch_chapter_audio_timestamps, download_audio_file, fetch_verse_translations
 from core.phrase_segmenter import segment_words_into_phrases
 from core.subtitle_ass import write_ass_file
 from core.video_engine import render_reel, get_media_duration
@@ -759,6 +759,8 @@ def generate_reel_pipeline(
     custom_audio: str = None,
     timing_offset_ms: float = 0.0,
     custom_phrases: list = None,
+    position_y: str = "center",
+    translation_cfg: dict = None,
     output_path: str = None
 ):
     # Resolve Surah name / ID
@@ -929,7 +931,43 @@ def generate_reel_pipeline(
         dur = (p['end_ms'] - p['start_ms']) / 1000.0
         print(f"   Phrase {i}: [{dur:.1f}s] {p['text']}")
         
-    # 5. Generate ASS Subtitles with RTL correction
+    # 5. Generate ASS Subtitles with RTL correction + optional translation layer
+    translation_events = []
+    trans_lang = "en"
+    trans_font_size = 42
+    if isinstance(translation_cfg, dict) and translation_cfg.get("enabled"):
+        trans_lang = str(translation_cfg.get("language") or "en").lower()
+        trans_font_size = int(translation_cfg.get("font_size") or 42)
+        if trans_lang != "none":
+            try:
+                print(f"🌍 Fetching '{trans_lang}' verse translations...")
+                trans_map = fetch_verse_translations(surah_id, from_ayah, to_ayah, trans_lang)
+                # Align translation events to each verse's active span
+                for a_num in range(from_ayah, to_ayah + 1):
+                    vk = f"{surah_id}:{a_num}"
+                    t_text = trans_map.get(vk)
+                    if not t_text:
+                        continue
+                    v_span = ayah_spans.get(vk)
+                    if v_span:
+                        translation_events.append({
+                            "text": t_text,
+                            "start_ms": v_span["start_ms"],
+                            "end_ms": v_span["end_ms"],
+                            "verse_key": vk
+                        })
+                    else:
+                        v_p = [p for p in phrases if p.get("verse_key") == vk]
+                        if v_p:
+                            translation_events.append({
+                                "text": t_text,
+                                "start_ms": v_p[0]["start_ms"],
+                                "end_ms": v_p[-1]["end_ms"],
+                                "verse_key": vk
+                            })
+            except Exception as te:
+                print(f"⚠️ Could not fetch translation: {te}")
+
     print("🔹 [4/4] Generating ASS subtitle file and rendering final video...")
     ass_path = os.path.join(SUBTITLES_DIR, f"subtitles_surah_{surah_id}_{from_ayah}_{to_ayah}.ass").replace("\\", "/")
     write_ass_file(
@@ -939,7 +977,11 @@ def generate_reel_pipeline(
         font_size=font_size,
         fade_in_ms=fade_in_ms,
         fade_out_ms=fade_out_ms,
-        glow_blur=glow_blur
+        glow_blur=glow_blur,
+        position_y=position_y,
+        translation_events=translation_events or None,
+        translation_font_size=trans_font_size,
+        translation_lang=trans_lang
     )
     
     # 6. Render with FFmpeg (including ambient sound layer if specified)
@@ -1051,6 +1093,8 @@ if __name__ == '__main__':
         glow_blur = cfg.get("typography", {}).get("glow_blur", 1.8) if isinstance(cfg.get("typography"), dict) else 1.8
         fade_in = cfg.get("typography", {}).get("fade_in_ms", 300) if isinstance(cfg.get("typography"), dict) else 300
         fade_out = cfg.get("typography", {}).get("fade_out_ms", 300) if isinstance(cfg.get("typography"), dict) else 300
+        position_y = cfg.get("typography", {}).get("position_y", "center") if isinstance(cfg.get("typography"), dict) else "center"
+        translation_cfg = cfg.get("translation") if isinstance(cfg.get("translation"), dict) else None
         out = cfg.get("output_path", out)
         custom_phrases = cfg.get("phrases")
         print(f"📄 Loaded parameters from config: {args.config}")
@@ -1069,6 +1113,8 @@ if __name__ == '__main__':
         glow_blur = 1.8
         fade_in = 300
         fade_out = 300
+        position_y = "center"
+        translation_cfg = None
         custom_phrases = None
 
     generate_reel_pipeline(
@@ -1089,5 +1135,7 @@ if __name__ == '__main__':
         custom_audio=custom_audio,
         timing_offset_ms=timing_offset_ms,
         custom_phrases=custom_phrases,
+        position_y=position_y,
+        translation_cfg=translation_cfg,
         output_path=out
     )
