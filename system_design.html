@@ -31,6 +31,7 @@
     (function () {
       try {
         var saved = localStorage.getItem('quran_ui_theme') || 'awwab-oled';
+        if (saved !== 'awwab-light' && saved !== 'awwab-oled') saved = 'awwab-oled';
         document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
     })();
@@ -100,31 +101,8 @@
       font-display: swap;
     }
 
+    /* Default / Dark Theme — Awwab Visual Identity (True OLED Dark, awwab.site v4.7) */
     :root,
-    html[data-theme="studio"] {
-      --rgb-surface0: 9 13 22;
-      --rgb-surface1: 17 24 39;
-      --rgb-surface2: 31 41 55;
-      --rgb-accent: 16 185 129;
-      --rgb-accent-hover: 52 211 153;
-      --surface-0: #090D16;
-      --surface-1: #111827;
-      --surface-2: #1F2937;
-      --hairline: rgba(255, 255, 255, 0.06);
-      --accent: #10B981;
-      --accent-2: #059669;
-      --accent-hover: #34D399;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --accent-muted: rgba(16, 185, 129, 0.14);
-      --accent-border: rgba(16, 185, 129, 0.35);
-      --accent-ink: #04110c;
-      --ui-font: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
-      --scroll-thumb: rgba(255, 255, 255, 0.14);
-      --range-track: rgba(255, 255, 255, 0.12);
-      --dir-flip: 1;
-    }
-
-    /* Awwab Visual Identity — True OLED Dark Mode (awwab.site v4.7) */
     html[data-theme="awwab-oled"] {
       --rgb-surface0: 0 0 0;
       --rgb-surface1: 10 11 12;
@@ -145,6 +123,7 @@
       --ui-font: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
       --scroll-thumb: rgba(122, 168, 165, 0.28);
       --range-track: #171a1c;
+      --dir-flip: 1;
     }
 
     /* Awwab Visual Identity — Light Sage & Parchment (awwab.site v4.7) */
@@ -497,10 +476,9 @@
         <span id="tourStartLabel" class="hidden sm:inline">جولة</span>
       </button>
 
-      <select id="uiThemeSelect" onchange="setUiTheme(this.value)" title="الثيم / Theme" class="bg-surface2/80 hover:bg-surface2 text-slate-200 text-[11px] font-semibold px-2 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
-        <option value="awwab-oled">أوّاب داكن</option>
-        <option value="awwab-light">أوّاب فاتح</option>
-        <option value="studio">استوديو داكن</option>
+      <select id="uiThemeSelect" onchange="setUiTheme(this.value)" title="المظهر / Theme" class="bg-surface2/80 hover:bg-surface2 text-slate-200 text-[11px] font-semibold px-2 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
+        <option value="awwab-oled">داكن</option>
+        <option value="awwab-light">فاتح</option>
       </select>
 
       <select id="uiLangSelect" onchange="setUiLanguage(this.value)" title="UI Language / لغة الواجهة" class="bg-surface2/80 hover:bg-surface2 text-slate-200 text-[11px] font-semibold px-2 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
@@ -1437,7 +1415,7 @@
     let currentUiLang = localStorage.getItem('quran_ui_lang') || 'ar';
     let currentUiTheme = localStorage.getItem('quran_ui_theme') || 'awwab-oled';
     function setUiTheme(theme) {
-      if (!['studio', 'awwab-oled', 'awwab-light'].includes(theme)) theme = 'awwab-oled';
+      if (theme !== 'awwab-light' && theme !== 'awwab-oled') theme = 'awwab-oled';
       currentUiTheme = theme;
       localStorage.setItem('quran_ui_theme', theme);
       document.documentElement.setAttribute('data-theme', theme);
@@ -1449,11 +1427,11 @@
       const sel = document.getElementById('uiThemeSelect');
       if (!sel) return;
       const map = {
-        ar: { 'awwab-oled': 'أوّاب داكن', 'awwab-light': 'أوّاب فاتح', studio: 'استوديو' },
-        en: { 'awwab-oled': 'Awwab OLED', 'awwab-light': 'Awwab Light', studio: 'Studio' },
-        fr: { 'awwab-oled': 'Awwab OLED', 'awwab-light': 'Awwab Clair', studio: 'Studio' },
-        tr: { 'awwab-oled': 'Awwab OLED', 'awwab-light': 'Awwab Açık', studio: 'Stüdyo' }
-      }[currentUiLang] || { 'awwab-oled': 'أوّاب داكن', 'awwab-light': 'أوّاب فاتح', studio: 'استوديو' };
+        ar: { 'awwab-oled': 'داكن', 'awwab-light': 'فاتح' },
+        en: { 'awwab-oled': 'Dark', 'awwab-light': 'Light' },
+        fr: { 'awwab-oled': 'Sombre', 'awwab-light': 'Clair' },
+        tr: { 'awwab-oled': 'Koyu', 'awwab-light': 'Açık' }
+      }[currentUiLang] || { 'awwab-oled': 'داكن', 'awwab-light': 'فاتح' };
       Array.from(sel.options).forEach(opt => { if (map[opt.value]) opt.textContent = map[opt.value]; });
     }
     let surahEnglishNames = {};
