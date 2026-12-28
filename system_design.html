@@ -10,22 +10,30 @@
       theme: {
         extend: {
           colors: {
-            surface0: '#090D16',
-            surface1: '#111827',
-            surface2: '#1F2937',
+            surface0: 'rgb(var(--rgb-surface0) / <alpha-value>)',
+            surface1: 'rgb(var(--rgb-surface1) / <alpha-value>)',
+            surface2: 'rgb(var(--rgb-surface2) / <alpha-value>)',
             accent: {
-              DEFAULT: '#10B981',
-              hover: '#34D399',
-              muted: 'rgba(16, 185, 129, 0.14)',
-              border: 'rgba(16, 185, 129, 0.35)'
+              DEFAULT: 'rgb(var(--rgb-accent) / <alpha-value>)',
+              hover: 'rgb(var(--rgb-accent-hover) / <alpha-value>)',
+              muted: 'var(--accent-muted)',
+              border: 'var(--accent-border)'
             }
           },
           fontFamily: {
-            ui: ['"IBM Plex Sans Arabic"', 'Cairo', 'system-ui', 'sans-serif']
+            ui: ['var(--ui-font)', 'Cairo', 'system-ui', 'sans-serif']
           }
         }
       }
     };
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('quran_ui_theme') || 'awwab-oled';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Marhey:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;700&family=Lateef:wght@400;700&family=Harmattan:wght@400;700&family=Gulzar&family=Mirza:wght@400;700&family=Katibeh&family=Rakkas&family=Alkalami&display=swap');
@@ -92,15 +100,76 @@
       font-display: swap;
     }
 
-    :root {
+    :root,
+    html[data-theme="studio"] {
+      --rgb-surface0: 9 13 22;
+      --rgb-surface1: 17 24 39;
+      --rgb-surface2: 31 41 55;
+      --rgb-accent: 16 185 129;
+      --rgb-accent-hover: 52 211 153;
       --surface-0: #090D16;
       --surface-1: #111827;
       --surface-2: #1F2937;
       --hairline: rgba(255, 255, 255, 0.06);
       --accent: #10B981;
+      --accent-2: #059669;
+      --accent-hover: #34D399;
       --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-muted: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --accent-ink: #04110c;
+      --ui-font: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      --scroll-thumb: rgba(255, 255, 255, 0.14);
+      --range-track: rgba(255, 255, 255, 0.12);
       --dir-flip: 1;
     }
+
+    /* Awwab Visual Identity — True OLED Dark Mode (awwab.site v4.7) */
+    html[data-theme="awwab-oled"] {
+      --rgb-surface0: 0 0 0;
+      --rgb-surface1: 10 11 12;
+      --rgb-surface2: 18 20 22;
+      --rgb-accent: 122 168 165;
+      --rgb-accent-hover: 141 188 184;
+      --surface-0: #000000;
+      --surface-1: #0a0b0c;
+      --surface-2: #121416;
+      --hairline: rgba(255, 255, 255, 0.11);
+      --accent: #7aa8a5;
+      --accent-2: #659491;
+      --accent-hover: #8dbcb8;
+      --accent-soft: rgba(117, 161, 158, 0.18);
+      --accent-muted: rgba(117, 161, 158, 0.18);
+      --accent-border: rgba(122, 168, 165, 0.38);
+      --accent-ink: #ffffff;
+      --ui-font: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --scroll-thumb: rgba(122, 168, 165, 0.28);
+      --range-track: #171a1c;
+    }
+
+    /* Awwab Visual Identity — Light Sage & Parchment (awwab.site v4.7) */
+    html[data-theme="awwab-light"] {
+      --rgb-surface0: 245 248 248;
+      --rgb-surface1: 255 255 255;
+      --rgb-surface2: 238 245 244;
+      --rgb-accent: 117 161 158;
+      --rgb-accent-hover: 83 127 124;
+      --surface-0: #f5f8f8;
+      --surface-1: #ffffff;
+      --surface-2: #eef5f4;
+      --hairline: #e2ebeb;
+      --accent: #75a19e;
+      --accent-2: #5e8d8a;
+      --accent-hover: #537f7c;
+      --accent-soft: #eef5f4;
+      --accent-muted: #eef5f4;
+      --accent-border: rgba(117, 161, 158, 0.36);
+      --accent-ink: #ffffff;
+      --ui-font: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      --scroll-thumb: rgba(117, 161, 158, 0.36);
+      --range-track: #e2ebeb;
+    }
+
     html[dir="ltr"] { --dir-flip: -1; }
 
     * { box-sizing: border-box; }
@@ -112,7 +181,7 @@
       padding: 0;
       overflow: hidden;
       background-color: var(--surface-0);
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      font-family: var(--ui-font);
     }
 
     .hairline-b { border-bottom: 1px solid var(--hairline); }
@@ -139,15 +208,15 @@
     /* Ultra-clean subtle scrollbars */
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+    ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
     /* Smooth range inputs with single primary accent */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       height: 4px;
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--range-track);
       border-radius: 999px;
       outline: none;
     }
@@ -157,17 +226,17 @@
       width: 14px;
       height: 14px;
       border-radius: 999px;
-      background: #10B981;
-      border: 2px solid #090D16;
+      background: var(--accent);
+      border: 2px solid var(--surface-0);
       cursor: pointer;
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 0 0 2px var(--accent-soft);
     }
     input[type="range"]::-moz-range-thumb {
       width: 14px;
       height: 14px;
       border-radius: 999px;
-      background: #10B981;
-      border: 2px solid #090D16;
+      background: var(--accent);
+      border: 2px solid var(--surface-0);
       cursor: pointer;
     }
 
@@ -186,7 +255,7 @@
       100% { background-position: -200% 0; }
     }
     .loading-shimmer {
-      background: linear-gradient(90deg, #059669 0%, #34D399 50%, #059669 100%);
+      background: linear-gradient(90deg, var(--accent-2) 0%, var(--accent-hover) 50%, var(--accent-2) 100%);
       background-size: 200% 100%;
       animation: loadingShimmer 1.8s linear infinite;
     }
@@ -198,11 +267,11 @@
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
     .canvas-selectable:hover {
-      border-color: rgba(16, 185, 129, 0.45);
+      border-color: var(--accent-border);
     }
     .canvas-selectable.is-active {
-      border-color: #10B981;
-      background-color: rgba(16, 185, 129, 0.06);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
     }
 
     /* Background Gradient Fallbacks */
@@ -225,17 +294,116 @@
     /* Drag ghost */
     .script-card.dragging {
       opacity: 0.45;
-      outline: 1px dashed #10B981;
+      outline: 1px dashed var(--accent);
     }
     .script-card.drag-over {
-      border-top: 2px solid #10B981 !important;
+      border-top: 2px solid var(--accent) !important;
     }
 
-    /* Canvas Grid Dots */
+    /* Canvas Grid Dots / Theme Motifs */
     .canvas-stage-bg {
-      background-color: #090D16;
+      background-color: var(--surface-0);
       background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
       background-size: 20px 20px;
+    }
+
+    /* Awwab OLED Dark Motif (subtle geometric star + sage glow) */
+    html[data-theme="awwab-oled"] .canvas-stage-bg {
+      background-color: #000000;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(117, 161, 158, 0.11) 0%, rgba(0, 0, 0, 0) 65%),
+        url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 4L35 21L52 28L35 35L28 52L21 35L4 28L21 21Z' fill='none' stroke='%237aa8a5' stroke-opacity='0.06' stroke-width='0.9'/%3E%3C/svg%3E");
+      background-size: 100% 100%, 56px 56px;
+    }
+
+    /* Awwab Light Sage & Parchment Identity */
+    html[data-theme="awwab-light"] body {
+      color: #1e2528;
+    }
+    html[data-theme="awwab-light"] .canvas-stage-bg {
+      background-color: #f5f8f8;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(250, 252, 251, 0.92) 0%, rgba(235, 241, 241, 0.95) 100%),
+        url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 4L35 21L52 28L35 35L28 52L21 35L4 28L21 21Z' fill='none' stroke='%2375a19e' stroke-opacity='0.14' stroke-width='0.9'/%3E%3C/svg%3E");
+      background-size: 100% 100%, 56px 56px;
+    }
+    html[data-theme="awwab-light"] header {
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="awwab-light"] #studioIconRail,
+    html[data-theme="awwab-light"] #resourceDrawer,
+    html[data-theme="awwab-light"] #inspectorPanel {
+      box-shadow: 0 6px 22px -6px rgba(117, 161, 158, 0.16);
+    }
+    html[data-theme="awwab-light"] .text-white:not(.keep-dark *):not(#headerRenderBtn):not(#headerRenderBtn *),
+    html[data-theme="awwab-light"] .text-slate-100:not(.keep-dark *),
+    html[data-theme="awwab-light"] .text-slate-200:not(.keep-dark *) {
+      color: #1e2528;
+    }
+    html[data-theme="awwab-light"] .text-slate-300:not(.keep-dark *) { color: #334145; }
+    html[data-theme="awwab-light"] .text-slate-400:not(.keep-dark *),
+    html[data-theme="awwab-light"] .text-slate-500:not(.keep-dark *) { color: #647477; }
+    html[data-theme="awwab-light"] .bg-white\/5:not(.keep-dark *),
+    html[data-theme="awwab-light"] .bg-white\/10:not(.keep-dark *) { background-color: rgba(117, 161, 158, 0.16); }
+    html[data-theme="awwab-light"] .border-white\/5:not(.keep-dark *),
+    html[data-theme="awwab-light"] .border-white\/10:not(.keep-dark *),
+    html[data-theme="awwab-light"] .ring-white\/5:not(.keep-dark *),
+    html[data-theme="awwab-light"] .ring-white\/10:not(.keep-dark *) {
+      border-color: rgba(117, 161, 158, 0.25);
+      --tw-ring-color: rgba(117, 161, 158, 0.28);
+    }
+    html[data-theme="awwab-light"] .hover\:text-white:hover:not(.keep-dark *) { color: #1e2528; }
+    html[data-theme="awwab-light"] .hover\:bg-white\/10:hover:not(.keep-dark *) { background-color: rgba(117, 161, 158, 0.14); }
+    html[data-theme="awwab-light"] #jsonEditor {
+      color: #2f5c59;
+      background-color: #f8fbfb;
+    }
+    html[data-theme="awwab-light"] .placeholder-slate-500::placeholder { color: #849699; }
+    html[data-theme="awwab-light"] .keep-dark .text-white { color: #ffffff !important; }
+    html[data-theme="awwab-light"] .keep-dark .text-slate-200 { color: #e2e8f0 !important; }
+    html[data-theme="awwab-light"] .keep-dark .text-slate-300 { color: #cbd5e1 !important; }
+    html[data-theme="awwab-light"] .keep-dark .text-slate-400 { color: #94a3b8 !important; }
+    html[data-theme="awwab-light"] .keep-dark .canvas-selectable.is-active {
+      background-color: rgba(122, 168, 165, 0.14) !important;
+      border-color: #7aa8a5 !important;
+    }
+    html[data-theme="awwab-light"] #downloadedVideosCardsContainer .bg-surface2\/70,
+    html[data-theme="awwab-light"] #downloadedVideosCardsContainer .bg-surface2 {
+      background-color: #1e293b !important;
+    }
+
+    /* Signature Awwab Brand Badge & Primary Gradient CTA */
+    html[data-theme="awwab-oled"] #brandBadgeIcon,
+    html[data-theme="awwab-light"] #brandBadgeIcon {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: #ffffff !important;
+      border: none;
+      box-shadow: 0 5px 14px rgba(117, 161, 158, 0.34);
+    }
+    html[data-theme="awwab-oled"] #headerRenderBtn,
+    html[data-theme="awwab-light"] #headerRenderBtn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 14px rgba(117, 161, 158, 0.34);
+    }
+    html[data-theme="awwab-oled"] #headerRenderBtn:hover,
+    html[data-theme="awwab-light"] #headerRenderBtn:hover {
+      filter: brightness(1.06);
+    }
+    html[data-theme="awwab-light"] #tourNextBtn,
+    html[data-theme="awwab-oled"] #tourNextBtn,
+    html[data-theme="awwab-light"] .vfilter-btn.bg-accent,
+    html[data-theme="awwab-oled"] .vfilter-btn.bg-accent {
+      color: #ffffff !important;
+    }
+    html[data-theme="awwab-light"] #tourSpotlight,
+    html[data-theme="awwab-oled"] #tourSpotlight {
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--accent), 0 0 28px rgba(117, 161, 158, 0.45) !important;
+    }
+    html[data-theme="awwab-light"] .text-accent:not(.keep-dark *) { color: #47726f !important; }
+    html[data-theme="awwab-light"] .bg-accent:not(.keep-dark *) { color: #ffffff !important; }
+    html[data-theme="awwab-light"] #toast {
+      box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.16);
     }
   </style>
 </head>
@@ -265,7 +433,7 @@
     <!-- Right (RTL Start): Brand + Project Name + Auto-Save Dot -->
     <div class="flex items-center gap-3 min-w-0">
       <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-accent/15 flex items-center justify-center text-accent hairline">
+        <div id="brandBadgeIcon" class="w-8 h-8 rounded-lg bg-accent/15 flex items-center justify-center text-accent hairline transition-all">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
             <path d="m9 9 2 2 4-4"/>
@@ -328,6 +496,12 @@
         <span class="text-accent font-bold">?</span>
         <span id="tourStartLabel" class="hidden sm:inline">جولة</span>
       </button>
+
+      <select id="uiThemeSelect" onchange="setUiTheme(this.value)" title="الثيم / Theme" class="bg-surface2/80 hover:bg-surface2 text-slate-200 text-[11px] font-semibold px-2 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
+        <option value="awwab-oled">أوّاب داكن</option>
+        <option value="awwab-light">أوّاب فاتح</option>
+        <option value="studio">استوديو داكن</option>
+      </select>
 
       <select id="uiLangSelect" onchange="setUiLanguage(this.value)" title="UI Language / لغة الواجهة" class="bg-surface2/80 hover:bg-surface2 text-slate-200 text-[11px] font-semibold px-2 py-1.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
         <option value="ar">العربية</option>
@@ -505,7 +679,7 @@
 
         <!-- Scrollable 2-col compact video grid -->
         <div id="videosDrawerScroll" class="flex-1 overflow-y-auto p-3">
-          <div id="downloadedVideosCardsContainer" class="grid grid-cols-2 gap-2.5">
+          <div id="downloadedVideosCardsContainer" class="keep-dark grid grid-cols-2 gap-2.5">
             <!-- Populated dynamically with progressive batching & hover autoplay -->
           </div>
           <div id="videosLoadMoreSentinel" class="py-3 text-center"></div>
@@ -681,7 +855,7 @@
 
       <!-- Fixed Centered 9:16 Phone Canvas Viewport -->
       <div id="canvasViewport" class="flex-1 min-h-0 flex flex-col items-center justify-center px-4 pb-2 overflow-hidden relative">
-        <div id="phoneScaleBox" class="relative flex items-center justify-center" style="transform-origin: center center;">
+        <div id="phoneScaleBox" class="keep-dark relative flex items-center justify-center" style="transform-origin: center center;">
           <!-- Phone Chassis -->
           <div class="relative w-[280px] h-[540px] bg-[#04060b] rounded-[38px] p-2.5 shadow-2xl shadow-black/80 ring-1 ring-white/10 overflow-hidden flex flex-col">
             <!-- Dynamic Island -->
@@ -901,10 +1075,10 @@
             <div>
               <label class="block text-[11px] text-slate-400 mb-1.5">لون النص</label>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="setTextColor('#FFFFFF')" class="w-7 h-7 rounded-lg bg-white ring-1 ring-white/20 cursor-pointer" title="أبيض"></button>
-                <button type="button" onclick="setTextColor('#FDE68A')" class="w-7 h-7 rounded-lg bg-[#FDE68A] ring-1 ring-white/20 cursor-pointer" title="ذهبي ناعم"></button>
-                <button type="button" onclick="setTextColor('#A7F3D0')" class="w-7 h-7 rounded-lg bg-[#A7F3D0] ring-1 ring-white/20 cursor-pointer" title="زمردي فاتح"></button>
-                <button type="button" onclick="setTextColor('#E2E8F0')" class="w-7 h-7 rounded-lg bg-[#E2E8F0] ring-1 ring-white/20 cursor-pointer" title="فضي"></button>
+                <button type="button" onclick="setTextColor('#FFFFFF')" class="w-7 h-7 rounded-lg bg-white ring-1 ring-slate-400/50 cursor-pointer" title="أبيض"></button>
+                <button type="button" onclick="setTextColor('#FDE68A')" class="w-7 h-7 rounded-lg bg-[#FDE68A] ring-1 ring-slate-400/40 cursor-pointer" title="ذهبي ناعم"></button>
+                <button type="button" onclick="setTextColor('#A7F3D0')" class="w-7 h-7 rounded-lg bg-[#A7F3D0] ring-1 ring-slate-400/40 cursor-pointer" title="زمردي فاتح"></button>
+                <button type="button" onclick="setTextColor('#E2E8F0')" class="w-7 h-7 rounded-lg bg-[#E2E8F0] ring-1 ring-slate-400/40 cursor-pointer" title="فضي"></button>
                 <input id="ctrlTextColor" type="color" value="#FFFFFF" onchange="setTextColor(this.value)" class="w-7 h-7 rounded-lg bg-transparent border-0 cursor-pointer mr-auto">
               </div>
             </div>
@@ -1145,7 +1319,7 @@
   <!-- =========================================================================
        MODAL: VIDEO PREVIEW LIGHTBOX
        ========================================================================= -->
-  <div id="videoPreviewModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeVideoPreviewModal()">
+  <div id="videoPreviewModal" class="keep-dark hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeVideoPreviewModal()">
     <div class="w-full max-w-3xl bg-surface1 rounded-2xl hairline shadow-2xl overflow-hidden flex flex-col">
       <div class="px-4 py-3 hairline-b flex items-center justify-between">
         <div id="videoPreviewTitle" class="text-xs font-bold text-white truncate">معاينة الفيديو</div>
@@ -1259,8 +1433,29 @@
     }
 
     // Master State
-    // Multi-language UI (i18n) & Verse Translation state
+    // Multi-language UI (i18n), Theme & Verse Translation state
     let currentUiLang = localStorage.getItem('quran_ui_lang') || 'ar';
+    let currentUiTheme = localStorage.getItem('quran_ui_theme') || 'awwab-oled';
+    function setUiTheme(theme) {
+      if (!['studio', 'awwab-oled', 'awwab-light'].includes(theme)) theme = 'awwab-oled';
+      currentUiTheme = theme;
+      localStorage.setItem('quran_ui_theme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+      const sel = document.getElementById('uiThemeSelect');
+      if (sel) sel.value = theme;
+      updateThemeOptionLabels();
+    }
+    function updateThemeOptionLabels() {
+      const sel = document.getElementById('uiThemeSelect');
+      if (!sel) return;
+      const map = {
+        ar: { 'awwab-oled': 'أوّاب داكن', 'awwab-light': 'أوّاب فاتح', studio: 'استوديو' },
+        en: { 'awwab-oled': 'Awwab OLED', 'awwab-light': 'Awwab Light', studio: 'Studio' },
+        fr: { 'awwab-oled': 'Awwab OLED', 'awwab-light': 'Awwab Clair', studio: 'Studio' },
+        tr: { 'awwab-oled': 'Awwab OLED', 'awwab-light': 'Awwab Açık', studio: 'Stüdyo' }
+      }[currentUiLang] || { 'awwab-oled': 'أوّاب داكن', 'awwab-light': 'أوّاب فاتح', studio: 'استوديو' };
+      Array.from(sel.options).forEach(opt => { if (map[opt.value]) opt.textContent = map[opt.value]; });
+    }
     let surahEnglishNames = {};
     let translationsCache = {};
     const TRANS_EDITIONS = {
@@ -1273,7 +1468,7 @@
       ar: {
         dir: 'rtl', brand: 'استوديو ريلز القرآن', saved: 'متصل • محفوظ تلقائياً', offline: 'وضع غير متصل (محلي)',
         linkFile: 'ربط الملف', devMode: 'وضع المطور', exportBtn: 'تصدير الريلز', exporting: 'جاري التصدير...',
-        railText: 'النصوص', railVideos: 'الفيديو', railFonts: 'الخطوط', railAudio: 'الصوتيات', railExports: 'التصديرات',
+        railText: 'النصوص', railVideos: 'الفيديو', railFonts: 'الخطوط', railAudio: 'الصوت', railExports: 'التصديرات',
         textTitle: 'النصوص والآيات', textSub: 'اختر السورة وحرر المشاهد مباشرة', surahLabel: 'السورة الكريمة',
         fromAyah: 'من الآية', toAyah: 'إلى الآية', scriptCards: 'بطاقات المشاهد', fetchVerses: '↻ جلب الآيات', addPhrase: '+ عبارة',
         presetsLabel: 'قوالب سريعة للتنسيق',
@@ -1475,6 +1670,7 @@
       const changeLbl = currentUiLang === 'ar' ? 'تغيير ↗' : (currentUiLang === 'fr' ? 'Changer ↗' : (currentUiLang === 'tr' ? 'Değiştir ↗' : 'Change ↗'));
       setTxt('#changeFontBadge', changeLbl);
       setTxt('#changeAudioBadge', changeLbl);
+      updateThemeOptionLabels();
       setTxt('#audioNoneCard div.text-xs', t('audioNoneTitle'));
       setTxt('#audioNoneCard div.text-\\[10px\\]', t('audioNoneSub'));
       setTxt('#drawer-exports h2', t('exportsTitle'));
@@ -1618,6 +1814,7 @@
       }
 
       if (!UI_I18N[currentUiLang]) currentUiLang = 'ar';
+      setUiTheme(currentUiTheme);
       const langSel = document.getElementById('uiLangSelect');
       if (langSel) langSel.value = currentUiLang;
       document.documentElement.lang = currentUiLang;
