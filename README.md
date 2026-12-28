@@ -1,0 +1,109 @@
+# استوديو ريلز القرآن | Quran Reels Studio
+
+أداة مفتوحة المصدر لإنتاج ومونتاج فيديوهات **الريلز القرآنية (9:16 • 1080×1920)** تلقائياً بأسلوب سينمائي هادئ، مع واجهة استوديو تفاعلية بملء الشاشة (`100vh`) ودعم كامل للغة العربية والتشكيل عبر `HarfBuzz`.
+
+> **Pure Python Standard Library + FFmpeg** — No external `pip` packages required!
+
+---
+
+## المميزات الرئيسية (Features)
+
+- **واجهة استوديو ثابتة (100vh RTL Studio Workspace):**
+  - معاينة هاتف حيّة (`9:16`) تبقى ظاهرة طوال الوقت مع تشغيل فعلي لفيديو الخلفية.
+  - زر **«معاينة صافية»** لإخفاء عناصر Reels الوهمية ورؤية الشكل النهائي للتصدير.
+  - **تحرير مباشر** للنص على شاشة الهاتف أو عبر بطاقات المشاهد القابلة لإعادة الترتيب بالسحب والإفلات.
+  - **شريط زمني مصغّر تفاعلي (3 مسارات):** الفيديو، النص (تمرير أفقي)، والصوت — مع مؤشر تشغيل (Playhead) يدعم النقر والسحب.
+  - **خصائص سياقية (Inspector):** تتبدل تلقائياً بين النص (التنسيق / الحركة / التأثيرات)، الخلفية، والصوت.
+  - **وضع المطور (JSON Modal):** لإدارة `reel_config.json` مباشرة مع دعم التراجع/الإعادة (`Ctrl+Z` / `Ctrl+Y`) والحفظ التلقائي.
+- **مزامنة قرآنية ذكية وتقسيم متوازن للعبارات:**
+  - جلب نص الآيات بالرسم العثماني وتوقيتاتها من `api.quran.com` وتوزيعها بعبارات متوازنة دون كلمات يتيمة أو فصل لحروف الجر.
+  - دعم عدة قرّاء عبر `everyayah.com` و`mp3quran.net`، بالإضافة إلى دعم **التسجيلات الصوتية الخاصة** مع إزاحة التوقيت.
+- **اكتشاف تلقائي للموارد:**
+  - فحص تلقائي لمجلد الخطوط `fonts/` مع **معرض خطوط حيّ** يعرض الآية الفعلية أثناء تمرير المؤشر.
+  - مكتبة فيديو ببحث وفلاتر ذكية وتشغيل تلقائي عند التمرير (`Hover Auto-Play`) ومونتاج متعدد المقاطع بانتقالات ناعمة (`Fade` / `Crossfade`).
+- **تسريع الرندرة تلقائياً:** يستخدم `h264_nvenc` (NVIDIA GPU) إن توفر، وينتقل تلقائياً إلى `libx264` على المعالج (CPU).
+- **متوافق مع الأنظمة الثلاثة:** Windows / macOS / Linux.
+
+---
+
+## المتطلبات (Requirements)
+
+1. **Python 3.10+** (لا يحتاج أي حزم `pip` خارجية).
+2. **FFmpeg & ffprobe** مضافين إلى `PATH` مع دعم `libass` و`harfbuzz` للغة العربية:
+   - **Windows:** `winget install Gyan.FFmpeg`
+   - **macOS:** `brew install ffmpeg`
+   - **Linux (Ubuntu/Debian):** `sudo apt install ffmpeg libass-dev`
+
+---
+
+## التشغيل السريع (Quick Start)
+
+### 1. استنساخ المستودع وتجهيز الإعدادات
+```bash
+git clone https://github.com/Ahmad-Al-asmar/Quran-Reels-Studio.git
+cd Quran-Reels-Studio
+cp reel_config.example.json reel_config.json
+```
+
+### 2. إضافة ملفاتك الخاصة (اختياري)
+يتم إنشاء المجلدات تلقائياً عند أول تشغيل:
+- ضع خلفيات الفيديو (`.mp4` / `.mov`) داخل `Assets/videos/Downloaded Videos/`
+- ضع أصوات الطبيعة/المطر (`.mp3` / `.wav`) داخل `Assets/Background Audio/`
+- ضع تسجيلاتك الصوتية الخاصة داخل `Assets/audio/my_recordings/`
+- ضع أي خطوط عربية إضافية (`.ttf` / `.otf`) داخل `fonts/`
+
+### 3. تشغيل الاستوديو
+- **Windows:** شغّل `Start_Studio.bat` (أو أنشئ له اختصاراً على سطح المكتب).
+- **macOS / Linux:**
+  ```bash
+  chmod +x start_studio.sh && ./start_studio.sh
+  ```
+- أو يدوياً في أي نظام:
+  ```bash
+  python local_bridge.py
+  ```
+ثم افتح المتصفح على `http://localhost:8000` واضغط **«تصدير الريلز»**.
+
+---
+
+## هيكل المشروع (Project Structure)
+
+```text
+Quran-Reels-Studio/
+├── Start_Studio.bat          # Windows launcher
+├── start_studio.sh           # macOS / Linux launcher
+├── system_design.html        # 100vh Studio Workspace UI
+├── local_bridge.py           # Local HTTP API & async render server
+├── generate_reel.py          # FFmpeg reel generation pipeline (CLI)
+├── reel_config.example.json  # Clean starter config template
+├── core/                     # Quran API, segmenter, ASS subtitles, video engine
+├── scanners/                 # Auto-discovery scanners (fonts, videos, audio, recordings)
+└── fonts/                    # Bundled SIL OFL Arabic fonts (Aref Ruqaa, Amiri, Amiri Quran)
+```
+
+---
+
+## ملاحظة حول الخطوط (Font Licenses)
+
+يضم المستودع فقط الخطوط مفتوحة المصدر المرخصة تحت **SIL Open Font License (OFL)**:
+- **Aref Ruqaa** (`ArefRuqaa-Regular.ttf`, `ArefRuqaa-Bold.ttf`)
+- **Amiri** (`Amiri-Regular.ttf`, `Amiri-Bold.ttf`)
+- **Amiri Quran** (`AmiriQuran-Regular.ttf`)
+
+يمكنك إضافة أي خطوط عربية أخرى تملك رخصة استخدامها بوضعها مباشرة في مجلد `fonts/` وستظهر تلقائياً في الاستوديو.
+
+---
+
+## المصادر والشكر (Credits)
+
+- النصوص القرآنية وتوقيتات الكلمات: [Quran.com API v4](https://api.quran.com/)
+- ملفات التلاوات الصوتية: [EveryAyah](https://everyayah.com/) و [MP3Quran](https://mp3quran.net/)
+- معالجة الفيديو والخطوط العربية: [FFmpeg](https://ffmpeg.org/) و [libass / HarfBuzz](https://github.com/libass/libass)
+
+> تنويه: حقوق التلاوات الصوتية تعود للقرّاء والمصادر الأصلية المذكورة أعلاه. هذا المشروع يوفّر أداة مونتاج وأتمتة برمجية فقط ولا يعيد توزيع أي تسجيلات صوتية أو مقاطع فيديو.
+
+---
+
+## الترخيص (License)
+
+هذا المشروع مرخّص تحت رخصة [MIT License](LICENSE).

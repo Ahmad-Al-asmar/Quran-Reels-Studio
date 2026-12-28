@@ -1,0 +1,32 @@
+# Personal media libraries & rendered outputs (large files)
+Assets/
+output/
+archive/
+
+# Runtime caches & local config
+cache/
+reel_config.json
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Exclude non-OFL / unverified license fonts (keep SIL OFL fonts only)
+fonts/*
+!fonts/ArefRuqaa-Bold.ttf
+!fonts/ArefRuqaa-Regular.ttf
+!fonts/Amiri-Bold.ttf
+!fonts/Amiri-Regular.ttf
+!fonts/AmiriQuran-Regular.ttf

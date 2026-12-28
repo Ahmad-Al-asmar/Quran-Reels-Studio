@@ -1,0 +1,3566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو ريلز القرآن • Quran Reels Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface0: '#090D16',
+            surface1: '#111827',
+            surface2: '#1F2937',
+            accent: {
+              DEFAULT: '#10B981',
+              hover: '#34D399',
+              muted: 'rgba(16, 185, 129, 0.14)',
+              border: 'rgba(16, 185, 129, 0.35)'
+            }
+          },
+          fontFamily: {
+            ui: ['"IBM Plex Sans Arabic"', 'Cairo', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Marhey:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap');
+
+    /* Local Custom Fonts */
+    @font-face {
+      font-family: 'AGA Mashq';
+      src: url('/fonts/AGA-Mashq-V2.ttf') format('truetype'),
+           url('fonts/AGA-Mashq-V2.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Arabic Ejaza';
+      src: url('/fonts/Arabic-Ejaza.ttf') format('truetype'),
+           url('fonts/Arabic-Ejaza.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'DecoType Naskh Variants';
+      src: url('/fonts/DecoType-Naskh-Variants.ttf') format('truetype'),
+           url('fonts/DecoType-Naskh-Variants.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Farsi Simple Bold';
+      src: url('/fonts/Farsi-Simple-Bold.ttf') format('truetype'),
+           url('fonts/Farsi-Simple-Bold.ttf') format('truetype');
+      font-weight: bold;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GE Thuluth';
+      src: url('/fonts/GE-Thuluth.ttf') format('truetype'),
+           url('fonts/GE-Thuluth.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Othmani';
+      src: url('/fonts/Othmani.ttf') format('truetype'),
+           url('fonts/Othmani.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --surface-0: #090D16;
+      --surface-1: #111827;
+      --surface-2: #1F2937;
+      --hairline: rgba(255, 255, 255, 0.06);
+      --accent: #10B981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: var(--surface-0);
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-l { border-left: 1px solid var(--hairline); }
+    .hairline-r { border-right: 1px solid var(--hairline); }
+    .hairline { border: 1px solid var(--hairline); }
+
+    /* Quranic Font Utility Classes */
+    .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+    .font-mashq { font-family: 'AGA Mashq', serif; }
+    .font-ejaza { font-family: 'Arabic Ejaza', serif; }
+    .font-deconaskh { font-family: 'DecoType Naskh Variants', serif; }
+    .font-farsibold { font-family: 'Farsi Simple Bold', serif; }
+    .font-gethuluth { font-family: 'GE Thuluth', serif; }
+    .font-othmani { font-family: 'Othmani', serif; }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-quran { font-family: 'Amiri Quran', serif; }
+    .font-cairo { font-family: 'Cairo', sans-serif; }
+    .font-kufi { font-family: 'Reem Kufi', sans-serif; }
+    .font-scheherazade { font-family: 'Scheherazade New', serif; }
+    .font-marhey { font-family: 'Marhey', cursive; }
+
+    /* Ultra-clean subtle scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Smooth range inputs with single primary accent */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #10B981;
+      border: 2px solid #090D16;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #10B981;
+      border: 2px solid #090D16;
+      cursor: pointer;
+    }
+
+    /* Animation for Mockup Verse */
+    @keyframes verseFadeInOut {
+      0%, 100% { opacity: 0.1; transform: scale(0.97) translateY(4px); }
+      15%, 85% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-verse-smooth {
+      animation: verseFadeInOut 4.5s ease-in-out infinite;
+    }
+
+    /* Loading shimmer */
+    @keyframes loadingShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .loading-shimmer {
+      background: linear-gradient(90deg, #059669 0%, #34D399 50%, #059669 100%);
+      background-size: 200% 100%;
+      animation: loadingShimmer 1.8s linear infinite;
+    }
+
+    /* Canvas Layer Selection Outline */
+    .canvas-selectable {
+      border: 1px dashed transparent;
+      border-radius: 10px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .canvas-selectable:hover {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .canvas-selectable.is-active {
+      border-color: #10B981;
+      background-color: rgba(16, 185, 129, 0.06);
+    }
+
+    /* Background Gradient Fallbacks */
+    .bg-theme-candle { background: radial-gradient(circle at 50% 55%, rgba(160, 95, 35, 0.35) 0%, rgba(18, 12, 8, 0.9) 55%, #05070d 100%); }
+    .bg-theme-rain { background: radial-gradient(circle at 50% 40%, rgba(30, 64, 110, 0.35) 0%, rgba(10, 18, 32, 0.9) 60%, #05070d 100%); }
+    .bg-theme-starry { background: radial-gradient(circle at 50% 50%, rgba(55, 45, 95, 0.35) 0%, rgba(12, 10, 26, 0.92) 65%, #05070d 100%); }
+    .bg-theme-downloaded { background: radial-gradient(circle at 50% 45%, rgba(20, 40, 56, 0.45) 0%, rgba(9, 13, 22, 0.95) 65%, #05070d 100%); }
+
+    /* Vignette */
+    .mockup-vignette {
+      background: radial-gradient(circle at center, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.68) 100%);
+    }
+
+    /* JSON Editor */
+    .json-editor {
+      tab-size: 2;
+      font-family: 'Consolas', 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    /* Drag ghost */
+    .script-card.dragging {
+      opacity: 0.45;
+      outline: 1px dashed #10B981;
+    }
+    .script-card.drag-over {
+      border-top: 2px solid #10B981 !important;
+    }
+
+    /* Canvas Grid Dots */
+    .canvas-stage-bg {
+      background-color: #090D16;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+
+<body class="bg-surface0 text-slate-100 h-screen w-screen overflow-hidden flex flex-col antialiased select-none">
+
+  <!-- Ultra-slim Page Loading Bar (2px) -->
+  <div id="pageLoadingBarWrap" class="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-transparent pointer-events-none transition-opacity duration-500">
+    <div id="pageLoadingBar" class="h-full loading-shimmer transition-all duration-300" style="width: 15%;"></div>
+  </div>
+
+  <!-- Hidden global file inputs -->
+  <input type="file" id="ctrlFontFilePicker" accept=".ttf,.otf,.woff,.woff2" class="hidden" onchange="onLocalFontPicked(event)">
+  <input type="file" id="ctrlFontFolderPicker" webkitdirectory directory class="hidden" onchange="onBrowserFontFolderPicked(event)">
+  <input type="file" id="ctrlVideoFilePicker" accept="video/*" class="hidden" onchange="onLocalVideoPicked(event)">
+  <input type="file" id="ctrlVideoFolderPicker" webkitdirectory directory class="hidden" onchange="onFolderPicked(event)">
+  <input type="file" id="ctrlAudioFilePicker" accept="audio/*" class="hidden" onchange="onLocalAudioPicked(event)">
+  <input type="file" id="ctrlAudioFolderPicker" webkitdirectory directory class="hidden" onchange="onAudioFolderPicked(event)">
+  <input type="file" id="ctrlCustomRecFilePicker" accept="audio/*" class="hidden" onchange="onCustomRecordingFilePicked(event)">
+  <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="importJsonFile(event)">
+
+  <!-- =========================================================================
+       ZONE 1: FIXED TOP BAR (56px)
+       ========================================================================= -->
+  <header class="h-[56px] shrink-0 bg-surface1 hairline-b px-4 flex items-center justify-between gap-3 z-40">
+
+    <!-- Right (RTL Start): Brand + Project Name + Auto-Save Dot -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-accent/15 flex items-center justify-center text-accent hairline">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="m9 9 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="text-[13px] font-bold text-white tracking-tight">استوديو ريلز القرآن</div>
+          <div id="headerProjectName" class="text-[11px] text-slate-400 truncate max-w-[160px]">سورة الليل • 14-21</div>
+        </div>
+      </div>
+
+      <span class="hidden md:block w-px h-5 bg-white/10"></span>
+
+      <!-- Compact Save Status Indicator -->
+      <div id="autoSaveIndicator" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface2/70 text-[11px] text-slate-300" title="حالة الحفظ التلقائي">
+        <span id="syncPulseDot" class="w-1.5 h-1.5 rounded-full bg-accent transition-transform"></span>
+        <span id="autoSaveLabel">متصل • محفوظ تلقائياً</span>
+      </div>
+    </div>
+
+    <!-- Center: Undo/Redo + Compact Render Progress Pill -->
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="flex items-center gap-1 bg-surface2/60 p-1 rounded-lg">
+        <button type="button" id="undoBtn" onclick="undoConfig()" disabled title="تراجع (Ctrl+Z)" class="w-7 h-7 rounded-md flex items-center justify-center text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+        </button>
+        <button type="button" id="redoBtn" onclick="redoConfig()" disabled title="إعادة (Ctrl+Y)" class="w-7 h-7 rounded-md flex items-center justify-center text-slate-300 hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg>
+        </button>
+      </div>
+
+      <!-- Compact Integrated Render Progress Pill (shown during/after render) -->
+      <div id="renderProgressContainer" class="hidden flex items-center gap-2.5 bg-surface2/90 px-3 py-1.5 rounded-lg hairline min-w-[210px] max-w-[340px]">
+        <span id="renderStageIcon" class="text-xs shrink-0 animate-spin inline-block">⚙️</span>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2 text-[10px] leading-none mb-1">
+            <span id="renderStageText" class="text-slate-200 font-medium truncate">جاري الرندرة...</span>
+            <span class="font-mono text-accent shrink-0 flex items-center gap-1.5">
+              <span id="renderElapsedText" class="text-slate-400">00:00</span>
+              <span id="renderProgressPct" class="font-bold">0%</span>
+            </span>
+          </div>
+          <div class="w-full h-1.5 bg-surface0 rounded-full overflow-hidden">
+            <div id="renderProgressFill" class="h-full loading-shimmer rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <div id="renderDetailText" class="hidden"></div>
+        </div>
+        <button type="button" onclick="hideRenderBar()" title="إخفاء" class="text-slate-400 hover:text-white text-xs leading-none shrink-0 cursor-pointer">×</button>
+      </div>
+    </div>
+
+    <!-- Left (RTL End): Developer JSON + Single Primary Export CTA -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" id="headerLinkBtn" onclick="linkDirectConfigFile()" title="ربط ملف reel_config.json للحفظ المباشر" class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface2/60 hover:bg-surface2 text-slate-300 hover:text-white text-xs font-medium transition cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span id="headerLinkLabel">ربط الملف</span>
+      </button>
+
+      <button type="button" onclick="openJsonModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-200 text-xs font-medium transition cursor-pointer" title="فتح محرر JSON المتقدم (وضع المطور)">
+        <span class="font-mono text-[11px] text-slate-400">&lt;/&gt;</span>
+        <span class="hidden sm:inline">وضع المطور</span>
+      </button>
+
+      <button type="button" id="headerRenderBtn" onclick="triggerRenderReel()" class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] text-xs font-bold transition shadow-lg shadow-emerald-500/15 disabled:opacity-60 cursor-pointer">
+        <span id="renderIcon">🚀</span>
+        <span id="renderBtnText">تصدير الريلز</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       STUDIO WORKSPACE BODY (100vh - 56px)
+       ========================================================================= -->
+  <div class="flex-1 min-h-0 flex overflow-hidden">
+
+    <!-- =======================================================================
+         ZONE 2A: RIGHT RTL ICON RAIL (68px fixed)
+         ======================================================================= -->
+    <nav class="w-[68px] shrink-0 bg-surface1 hairline-l flex flex-col items-center py-3 gap-1.5 z-30">
+      <button type="button" data-tab="text" onclick="toggleResourceDrawer('text')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer bg-accent-muted text-accent">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+        <span>النصوص</span>
+      </button>
+
+      <button type="button" data-tab="videos" onclick="toggleResourceDrawer('videos')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer text-slate-400 hover:text-white hover:bg-surface2/60">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m10 8 6 4-6 4V8Z"/></svg>
+        <span>الفيديو</span>
+      </button>
+
+      <button type="button" data-tab="fonts" onclick="toggleResourceDrawer('fonts')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer text-slate-400 hover:text-white hover:bg-surface2/60">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 20 7-16 7 16"/><path d="M6.5 14h9"/></svg>
+        <span>الخطوط</span>
+      </button>
+
+      <button type="button" data-tab="audio" onclick="toggleResourceDrawer('audio')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer text-slate-400 hover:text-white hover:bg-surface2/60">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>الصوتيات</span>
+      </button>
+
+      <div class="w-8 h-px bg-white/10 my-1"></div>
+
+      <button type="button" data-tab="exports" onclick="toggleResourceDrawer('exports')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer text-slate-400 hover:text-white hover:bg-surface2/60 relative">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>التصديرات</span>
+        <span id="railExportsCount" class="absolute top-1 left-1.5 min-w-[16px] h-4 px-1 rounded-full bg-surface2 text-[9px] text-slate-300 font-mono flex items-center justify-center">0</span>
+      </button>
+
+      <div class="mt-auto flex flex-col items-center gap-1.5">
+        <button type="button" onclick="openSystemFolder('reels')" title="فتح مجلد الفيديوهات النهائية" class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-surface2/60 transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =======================================================================
+         ZONE 2B: COLLAPSIBLE RESOURCE DRAWER (340-368px)
+         ======================================================================= -->
+    <aside id="resourceDrawer" class="w-[320px] xl:w-[360px] shrink-0 bg-surface1 hairline-l flex flex-col min-h-0 transition-all duration-200 z-20">
+
+      <!-- Drawer Panel: TEXT & VISUAL SCRIPT CARDS -->
+      <div id="drawer-text" class="drawer-panel flex-1 flex flex-col min-h-0">
+        <div class="px-4 py-3 hairline-b flex items-center justify-between shrink-0">
+          <div>
+            <h2 class="text-sm font-bold text-white">النصوص والآيات</h2>
+            <p class="text-[11px] text-slate-400">اختر السورة وحرر المشاهد مباشرة</p>
+          </div>
+          <span id="surahInfoBadge" class="text-[10px] font-medium text-accent bg-accent-muted px-2 py-0.5 rounded-md">110 آيات</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-5 select-text">
+          <!-- Surah Selector -->
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1.5">السورة الكريمة</label>
+              <select id="ctrlSurahSelect" onchange="onSurahSelectChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
+              </select>
+            </div>
+
+            <!-- Quick Surah Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="pickQuickSurah(18)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الكهف</button>
+              <button type="button" onclick="pickQuickSurah(67)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الملك</button>
+              <button type="button" onclick="pickQuickSurah(55)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الرحمن</button>
+              <button type="button" onclick="pickQuickSurah(56)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الواقعة</button>
+              <button type="button" onclick="pickQuickSurah(92)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الليل</button>
+              <button type="button" onclick="pickQuickSurah(93)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الضحى</button>
+              <button type="button" onclick="pickQuickSurah(1)" class="px-2 py-1 rounded-lg bg-surface2/70 hover:bg-accent-muted hover:text-accent text-[11px] text-slate-300 transition cursor-pointer">الفاتحة</button>
+            </div>
+
+            <!-- Ayah Range -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">من الآية</label>
+                <input id="ctrlFromAyah" type="number" value="1" min="1" max="110" onchange="onAyahRangeChange()" class="w-full bg-surface2 rounded-xl px-3 py-1.5 text-center text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-accent">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">إلى الآية</label>
+                <input id="ctrlToAyah" type="number" value="2" min="1" max="110" onchange="onAyahRangeChange()" class="w-full bg-surface2 rounded-xl px-3 py-1.5 text-center text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-accent">
+              </div>
+            </div>
+          </div>
+
+          <div class="h-px bg-white/5"></div>
+
+          <!-- Visual Script Cards (Drag & Drop Reorder) -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white">بطاقات المشاهد</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="syncVersesBtn" onclick="syncVersesFromCurrentRange(false)" class="px-2 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 hover:text-white text-[10px] font-medium transition cursor-pointer" title="جلب نص الآيات الفعلي للسورة المختارة">
+                  ↻ جلب الآيات
+                </button>
+                <button type="button" onclick="addScriptPhrase()" class="px-2 py-1 rounded-lg bg-accent-muted hover:bg-accent text-accent hover:text-[#04110c] text-[10px] font-semibold transition cursor-pointer">
+                  + عبارة
+                </button>
+              </div>
+            </div>
+            <div id="scriptCardsContainer" class="space-y-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="h-px bg-white/5"></div>
+
+          <!-- Subtle Quick Style Presets -->
+          <div class="space-y-2">
+            <div class="text-[11px] font-medium text-slate-400">قوالب سريعة للتنسيق</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="applyPreset('candle_ruqaa')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">رقعة • هادئ</button>
+              <button type="button" onclick="applyPreset('rain_amiri')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">نسخ • أميري</button>
+              <button type="button" onclick="applyPreset('gold_mushaf')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">مصحف • عثماني</button>
+              <button type="button" onclick="applyPreset('minimal_cairo')" class="px-2.5 py-2 rounded-xl bg-surface2/70 hover:bg-surface2 text-slate-200 text-[11px] text-right transition cursor-pointer">مينيمال • أبيض</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Panel: VIDEOS LIBRARY (Compact 2-col, Hover Auto-Play, Virtual Batching) -->
+      <div id="drawer-videos" class="drawer-panel hidden flex-1 flex flex-col min-h-0">
+        <div class="px-4 py-3 hairline-b shrink-0 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">مكتبة الفيديو</h2>
+              <p class="text-[11px] text-slate-400">
+                <span id="downloadedCountBadge">0 مقطع</span> •
+                <span id="sequenceModeText" class="text-accent">1 محدد</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="triggerVideoPicker()" title="اختيار فيديو من الجهاز" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">+</button>
+              <button type="button" onclick="openSystemFolder('videos')" title="فتح مجلد الفيديوهات" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">📂</button>
+              <button type="button" onclick="refreshDownloadedVideos(false)" title="إعادة فحص المجلد" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">↻</button>
+            </div>
+          </div>
+
+          <!-- Search Input -->
+          <input type="text" id="videoSearchInput" oninput="onVideoSearchChange(this.value)" placeholder="ابحث عن فيديو (مثال: rain, sky, night)..." class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-accent select-text">
+
+          <!-- Smart Category Filters (Wrapped so nothing clips) -->
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <button type="button" onclick="setVideoFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-lg bg-accent text-[#04110c] font-bold transition cursor-pointer">الكل</button>
+            <button type="button" onclick="setVideoFilter('favorites')" data-vfilter="favorites" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">★ مفضلة</button>
+            <button type="button" onclick="setVideoFilter('vertical')" data-vfilter="vertical" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">عمودي</button>
+            <button type="button" onclick="setVideoFilter('nature')" data-vfilter="nature" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">طبيعة</button>
+            <button type="button" onclick="setVideoFilter('night')" data-vfilter="night" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">ليل</button>
+            <button type="button" onclick="setVideoFilter('clouds')" data-vfilter="clouds" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">غيوم</button>
+            <button type="button" onclick="setVideoFilter('rain')" data-vfilter="rain" class="vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer">مطر</button>
+          </div>
+        </div>
+
+        <!-- Scrollable 2-col compact video grid -->
+        <div id="videosDrawerScroll" class="flex-1 overflow-y-auto p-3">
+          <div id="downloadedVideosCardsContainer" class="grid grid-cols-2 gap-2.5">
+            <!-- Populated dynamically with progressive batching & hover autoplay -->
+          </div>
+          <div id="videosLoadMoreSentinel" class="py-3 text-center"></div>
+        </div>
+      </div>
+
+      <!-- Drawer Panel: LIVE FONTS PICKER -->
+      <div id="drawer-fonts" class="drawer-panel hidden flex-1 flex flex-col min-h-0">
+        <div class="px-4 py-3 hairline-b shrink-0 space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">معرض الخطوط الحي</h2>
+              <p id="fontCountDisplay" class="text-[11px] text-slate-400">مرر المؤشر للمعاينة الفورية</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="triggerFontFilePicker()" title="تثبيت خط جديد (.ttf/.otf)" class="px-2 py-1 rounded-lg bg-accent-muted hover:bg-accent text-accent hover:text-[#04110c] text-[10px] font-bold transition cursor-pointer">+ خط</button>
+              <button type="button" onclick="openSystemFolder('fonts')" title="فتح مجلد الخطوط" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">📂</button>
+              <button type="button" onclick="refreshFonts(false)" title="فحص الخطوط" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">↻</button>
+            </div>
+          </div>
+          <input type="text" id="fontSearchInput" oninput="populateFontsUI()" placeholder="ابحث عن اسم الخط..." class="w-full bg-surface2 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-accent select-text">
+        </div>
+
+        <div id="liveFontsListContainer" class="flex-1 overflow-y-auto p-3 space-y-2">
+          <!-- Populated dynamically with live user phrase text & hover preview -->
+        </div>
+      </div>
+
+      <!-- Drawer Panel: AUDIO & RECORDINGS -->
+      <div id="drawer-audio" class="drawer-panel hidden flex-1 flex flex-col min-h-0">
+        <div class="px-4 py-3 hairline-b shrink-0 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">الأصوات المحيطية</h2>
+            <p id="audioCountBadge" class="text-[11px] text-slate-400">مكتبة أصوات الخلفية</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="triggerAudioFilePicker()" title="اختيار ملف صوتي" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">+</button>
+            <button type="button" onclick="openSystemFolder('audio')" title="فتح مجلد الأصوات" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">📂</button>
+            <button type="button" onclick="refreshBackgroundAudio(false)" title="فحص الأصوات" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">↻</button>
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
+          <!-- None Option Card -->
+          <button type="button" id="audioNoneCard" onclick="selectBackgroundAudio('none')" class="w-full p-3 rounded-xl bg-surface2/60 hover:bg-surface2 text-right transition flex items-center justify-between cursor-pointer">
+            <div>
+              <div class="text-xs font-bold text-white">بدون صوت محيطي</div>
+              <div class="text-[10px] text-slate-400">تلاوة قرآنية نقية فقط</div>
+            </div>
+            <span id="audioNoneCheck" class="text-accent text-sm hidden">✓</span>
+          </button>
+
+          <div id="audioCardsContainer" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Panel: FINAL EXPORTS GALLERY -->
+      <div id="drawer-exports" class="drawer-panel hidden flex-1 flex flex-col min-h-0">
+        <div class="px-4 py-3 hairline-b shrink-0 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">التصديرات النهائية</h2>
+            <p id="finalReelsCountBadge" class="text-[11px] text-slate-400">output/Final Reels</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="openSystemFolder('reels')" title="فتح مجلد التصديرات" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">📂</button>
+            <button type="button" onclick="refreshFinalReels()" title="تحديث القائمة" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">↻</button>
+          </div>
+        </div>
+
+        <div id="finalReelsCardsContainer" class="flex-1 overflow-y-auto p-3 space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- =======================================================================
+         ZONE 3: CENTRAL FIXED CANVAS STAGE + MINI-TIMELINE
+         ======================================================================= -->
+    <main class="flex-1 min-w-0 min-h-0 flex flex-col canvas-stage-bg relative overflow-hidden">
+
+      <!-- Canvas Floating Top Strip -->
+      <div class="h-11 shrink-0 px-4 flex items-center justify-between z-10">
+        <div class="flex items-center gap-2 text-[11px] text-slate-400">
+          <span class="px-2 py-0.5 rounded-md bg-surface1/80 hairline font-mono text-slate-300">9:16 • 1080×1920</span>
+          <span class="hidden sm:inline text-slate-500">انقر على أي عنصر في الشاشة لتخصيصه</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="toggleMockupChrome()" id="toggleMockupChromeBtn" class="px-2.5 py-1 rounded-lg bg-surface1/90 hover:bg-surface2 text-[11px] text-slate-300 hairline transition cursor-pointer flex items-center gap-1" title="إخفاء أو إظهار عناصر Reels الوهمية لرؤية صافية للفيديو النهائي">
+            <span id="chromeEyeIcon">👁</span>
+            <span id="chromeEyeLabel">معاينة صافية</span>
+          </button>
+          <button type="button" onclick="toggleVerseAnimation()" id="animToggleBtn" class="px-2.5 py-1 rounded-lg bg-surface1/90 hover:bg-surface2 text-[11px] text-slate-300 hairline transition cursor-pointer">
+            تلاشي: تشغيل
+          </button>
+          <button type="button" onclick="toggleCanvasEditHint()" class="px-2.5 py-1 rounded-lg bg-surface1/90 hover:bg-surface2 text-[11px] text-slate-300 hairline transition cursor-pointer" title="تعديل النص مباشرة على الشاشة">
+            ✎ تعديل النص
+          </button>
+        </div>
+      </div>
+
+      <!-- Fixed Centered 9:16 Phone Canvas Viewport -->
+      <div id="canvasViewport" class="flex-1 min-h-0 flex flex-col items-center justify-center px-4 pb-2 overflow-hidden relative">
+        <div id="phoneScaleBox" class="relative flex items-center justify-center" style="transform-origin: center center;">
+          <!-- Phone Chassis -->
+          <div class="relative w-[280px] h-[540px] bg-[#04060b] rounded-[38px] p-2.5 shadow-2xl shadow-black/80 ring-1 ring-white/10 overflow-hidden flex flex-col">
+            <!-- Dynamic Island -->
+            <div class="absolute top-3.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-black rounded-full z-40 flex items-center justify-between px-2 pointer-events-none">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-800"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-700/70"></span>
+            </div>
+
+            <!-- Live Screen (Clicking background opens Background Inspector) -->
+            <div id="mockupScreen" onclick="handleCanvasLayerClick(event, 'background')" class="relative w-full h-full rounded-[28px] overflow-hidden flex flex-col justify-between items-center text-center p-3 bg-theme-downloaded cursor-pointer">
+
+              <!-- Real Live Background Video Preview -->
+              <video id="mockupBgVideo" muted loop playsinline autoplay class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none opacity-80 transition-opacity duration-500"></video>
+
+              <!-- Darkness Overlay (Controlled by overlay_opacity) -->
+              <div id="overlayDarknessLayer" class="absolute inset-0 bg-black pointer-events-none z-10 transition-opacity duration-300" style="opacity: 0.45;"></div>
+
+              <!-- Subtle Vignette -->
+              <div id="vignetteOverlay" class="absolute inset-0 mockup-vignette pointer-events-none z-10 transition-opacity duration-300"></div>
+
+              <!-- Flame Glow Simulator -->
+              <div id="flameGlow" class="hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-44 bg-amber-500/20 rounded-full blur-2xl pointer-events-none z-10 animate-pulse"></div>
+
+              <!-- Top Minimal Reels Badge -->
+              <div id="mockupTopChrome" class="relative z-20 w-full pt-5 flex justify-between items-center px-1 text-slate-300 text-[10px] pointer-events-none transition-opacity duration-200">
+                <span class="bg-black/40 backdrop-blur-sm px-2 py-0.5 rounded-md">Reels</span>
+                <span id="mockupClipBadge" class="bg-black/40 backdrop-blur-sm px-1.5 py-0.5 rounded font-mono text-[9px] text-slate-200 max-w-[120px] truncate">Sky.mp4</span>
+              </div>
+
+              <!-- Center: Direct-Manipulation Quran Verse Layer -->
+              <div id="versePositionContainer" onclick="handleCanvasLayerClick(event, 'text')" class="canvas-selectable is-active relative z-20 w-full px-2 py-2 my-auto flex flex-col items-center justify-center transition-all duration-300">
+                <div id="mockupVerseText"
+                     ondblclick="enableDirectTextEdit(event)"
+                     oninput="onDirectVerseTextInput()"
+                     onblur="disableDirectTextEdit()"
+                     spellcheck="false"
+                     class="animate-verse-smooth font-ruqaa text-2xl font-bold leading-relaxed text-white outline-none select-text"
+                     style="text-shadow: 0 2px 14px rgba(255,255,255,0.4), 0 0 26px rgba(212,175,55,0.25);">
+                  وَٱلَّيْلِ إِذَا يَغْشَىٰ
+                </div>
+                <div id="mockupSurahBadge" class="mt-2.5 text-[10px] font-ui text-white/60 tracking-wide pointer-events-none">
+                  سورة الليل • آية 14-21
+                </div>
+              </div>
+
+              <!-- Bottom Audio Info Layer (Clicking opens Audio Inspector) -->
+              <div id="mockupAudioLayer" onclick="handleCanvasLayerClick(event, 'audio')" class="canvas-selectable relative z-20 w-full p-1.5 flex flex-col gap-0.5 text-right">
+                <div class="text-[9.5px] text-slate-200 flex items-center gap-1.5 pointer-events-none">
+                  <span>🎙️</span>
+                  <span id="mockupReciterLabel" class="truncate">القارئ: مشاري العفاسي</span>
+                </div>
+                <div class="text-[9px] text-slate-400 flex items-center gap-1.5 pointer-events-none">
+                  <span id="mockupAmbientIcon">🔇</span>
+                  <span id="mockupAmbientLabel" class="truncate">بدون صوت محيطي</span>
+                </div>
+              </div>
+
+              <!-- Minimal Right Side Reels Icons (decorative) -->
+              <div id="mockupRightIcons" class="absolute bottom-14 left-2 z-20 flex flex-col items-center gap-2.5 text-white/70 text-[10px] pointer-events-none transition-opacity duration-200">
+                <span>♥</span>
+                <span>💬</span>
+                <span>↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Phrase Quick Pills -->
+        <div id="phrasePillsContainer" class="mt-2 flex items-center gap-1.5 flex-wrap justify-center z-10">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           MINI-TIMELINE (2 Tracks: Video/Script + Audio)
+           ===================================================================== -->
+      <section class="h-[162px] shrink-0 bg-surface1 hairline-t flex flex-col px-4 py-2 select-none z-20">
+        <!-- Mini-Timeline Transport Bar -->
+        <div class="flex items-center justify-between gap-2 pb-2 hairline-b shrink-0">
+          <div class="flex items-center gap-2.5">
+            <button type="button" id="timelinePlayBtn" onclick="toggleTimelinePlayback()" class="w-7 h-7 rounded-lg bg-surface2 hover:bg-accent hover:text-[#04110c] text-white flex items-center justify-center text-xs transition cursor-pointer" title="تشغيل/إيقاف معاينة التوقيت">
+              ▶
+            </button>
+            <div class="text-[11px] font-mono text-slate-300">
+              <span id="timelineCurrentTime" class="text-white font-semibold">00:00</span>
+              <span class="text-slate-500"> / </span>
+              <span id="timelineTotalTime" class="text-slate-400">00:09</span>
+            </div>
+            <span id="timelineStatsBadge" class="hidden sm:inline text-[10px] text-slate-400 bg-surface2/60 px-2 py-0.5 rounded-md font-mono">1 مقطع</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline text-[10px] text-slate-500">انقر أو اسحب على الشريط للقفز لأي ثانية</span>
+            <button type="button" onclick="clearVideoSequence()" class="text-[10px] text-rose-400/80 hover:text-rose-300 px-2 py-1 rounded-lg hover:bg-rose-500/10 transition cursor-pointer">
+              تفريغ المقاطع
+            </button>
+          </div>
+        </div>
+
+        <!-- 2 Tracks Container with Interactive Scrubbing Playhead -->
+        <div id="timelineTracksContainer" class="flex-1 min-h-0 flex flex-col justify-center gap-1.5 pt-2 relative overflow-hidden">
+          <!-- Always-ready interactive vertical emerald playhead -->
+          <div id="timelinePlayhead" class="absolute top-1 bottom-1 w-[2px] bg-accent z-30 pointer-events-none transition-[right] duration-75" style="right: 72px;">
+            <span class="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-accent shadow-md shadow-emerald-500/40"></span>
+          </div>
+
+          <!-- Track 1: Video Clips & Sequence -->
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" onclick="setInspectorContext('background')" class="w-16 shrink-0 text-[10px] font-medium text-slate-400 hover:text-accent text-right transition cursor-pointer">
+              الفيديو
+            </button>
+            <div id="videoSequenceTimeline" class="flex-1 h-9 bg-surface0/80 rounded-lg p-1 flex items-center gap-1 overflow-x-auto">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Track 2: Dedicated Scrollable Script Phrases Row -->
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" onclick="setInspectorContext('text')" class="w-16 shrink-0 text-[10px] font-medium text-slate-400 hover:text-accent text-right transition cursor-pointer">
+              النص
+            </button>
+            <div id="timelinePhrasesStrip" class="flex-1 h-7 bg-surface0/80 rounded-lg px-1 flex items-center gap-1 overflow-x-auto">
+              <!-- Horizontally scrollable balanced phrase chips -->
+            </div>
+          </div>
+
+          <!-- Track 3: Dedicated Slim Audio Row -->
+          <div class="flex items-center gap-2 min-w-0">
+            <button type="button" onclick="setInspectorContext('audio')" class="w-16 shrink-0 text-[10px] font-medium text-slate-400 hover:text-accent text-right transition cursor-pointer">
+              الصوت
+            </button>
+            <div id="audioTimelineBar" onclick="setInspectorContext('audio')" class="flex-1 h-6 bg-surface0/80 rounded-lg px-2.5 flex items-center justify-between gap-2 overflow-hidden cursor-pointer hover:bg-surface2/50 transition">
+              <div class="flex items-center gap-1.5 text-[10px] text-accent font-medium min-w-0">
+                <span>🎙️</span>
+                <span id="timelineReciterLabel" class="truncate">مشاري العفاسي</span>
+              </div>
+              <div id="timelineAmbientBadge" class="flex items-center gap-1 text-[10px] text-slate-400 shrink-0 font-mono">
+                <span>♪</span>
+                <span id="timelineAmbientLabel" class="truncate max-w-[160px]">بدون</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =======================================================================
+         ZONE 4: LEFT CONTEXTUAL INSPECTOR (310px fixed)
+         ======================================================================= -->
+    <aside class="w-[295px] xl:w-[320px] shrink-0 bg-surface1 hairline-r flex flex-col min-h-0 z-20">
+      <!-- Context Segmented Tabs -->
+      <div class="p-3 hairline-b shrink-0">
+        <div class="grid grid-cols-3 gap-1 bg-surface0 p-1 rounded-xl text-[11px] font-semibold">
+          <button type="button" data-ctx="text" onclick="setInspectorContext('text')" class="ctx-tab py-1.5 rounded-lg transition cursor-pointer bg-accent-muted text-accent">النص</button>
+          <button type="button" data-ctx="background" onclick="setInspectorContext('background')" class="ctx-tab py-1.5 rounded-lg transition cursor-pointer text-slate-400 hover:text-white">الخلفية</button>
+          <button type="button" data-ctx="audio" onclick="setInspectorContext('audio')" class="ctx-tab py-1.5 rounded-lg transition cursor-pointer text-slate-400 hover:text-white">الصوت</button>
+        </div>
+      </div>
+
+      <!-- Inspector Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-4 space-y-4 select-text">
+
+        <!-- CONTEXT 1: TEXT INSPECTOR -->
+        <div id="inspector-text" class="inspector-panel space-y-4">
+          <!-- Sub-tabs: التنسيق / الحركة / التأثيرات -->
+          <div class="flex items-center gap-4 hairline-b text-xs font-medium">
+            <button type="button" data-tsub="style" onclick="setTextSubTab('style')" class="tsub-tab pb-2 border-b-2 border-accent text-white transition cursor-pointer">التنسيق</button>
+            <button type="button" data-tsub="motion" onclick="setTextSubTab('motion')" class="tsub-tab pb-2 border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer">الحركة</button>
+            <button type="button" data-tsub="effects" onclick="setTextSubTab('effects')" class="tsub-tab pb-2 border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer">التأثيرات</button>
+          </div>
+
+          <!-- Sub-panel: STYLE -->
+          <div id="tsub-style" class="tsub-panel space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11px] font-medium text-slate-400">نوع الخط</label>
+                <button type="button" onclick="toggleResourceDrawer('fonts', true)" class="text-[10px] text-accent hover:underline cursor-pointer">فتح المعرض الحي</button>
+              </div>
+              <select id="ctrlFont" onchange="onControlChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
+                <option value="Othmani">Othmani (Othmani.ttf)</option>
+                <option value="Aref Ruqaa">Aref Ruqaa (رقعة)</option>
+                <option value="Amiri Quran">Amiri Quran</option>
+                <option value="Amiri">Amiri</option>
+                <option value="AGA Mashq V2">AGA Mashq V2 (خط مشق)</option>
+                <option value="Arabic Ejaza">Arabic Ejaza (خط إجازة)</option>
+                <option value="GE Thuluth">GE Thuluth (خط الثلث)</option>
+                <option value="DecoType Naskh Variants">DecoType Naskh Variants</option>
+                <option value="Farsi Simple Bold">Farsi Simple Bold</option>
+              </select>
+              <div id="activeFontFileName" class="mt-1 text-[10px] text-slate-500 font-mono truncate"></div>
+            </div>
+
+            <!-- Font Size -->
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-400">حجم الخط</span>
+                <span id="ctrlSizeVal" class="text-white font-mono font-semibold">74</span>
+              </div>
+              <input id="ctrlSize" type="range" min="50" max="130" value="74" oninput="onControlChange()" class="w-full cursor-pointer">
+            </div>
+
+            <!-- Font Weight -->
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1.5">وزن الخط</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" id="weightNormalBtn" onclick="setFontWeight(400)" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer">عادي (400)</button>
+                <button type="button" id="weightBoldBtn" onclick="setFontWeight(700)" class="py-1.5 rounded-xl bg-accent-muted text-accent font-semibold transition cursor-pointer">عريض (700)</button>
+              </div>
+            </div>
+
+            <!-- Text Color -->
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1.5">لون النص</label>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="setTextColor('#FFFFFF')" class="w-7 h-7 rounded-lg bg-white ring-1 ring-white/20 cursor-pointer" title="أبيض"></button>
+                <button type="button" onclick="setTextColor('#FDE68A')" class="w-7 h-7 rounded-lg bg-[#FDE68A] ring-1 ring-white/20 cursor-pointer" title="ذهبي ناعم"></button>
+                <button type="button" onclick="setTextColor('#A7F3D0')" class="w-7 h-7 rounded-lg bg-[#A7F3D0] ring-1 ring-white/20 cursor-pointer" title="زمردي فاتح"></button>
+                <button type="button" onclick="setTextColor('#E2E8F0')" class="w-7 h-7 rounded-lg bg-[#E2E8F0] ring-1 ring-white/20 cursor-pointer" title="فضي"></button>
+                <input id="ctrlTextColor" type="color" value="#FFFFFF" onchange="setTextColor(this.value)" class="w-7 h-7 rounded-lg bg-transparent border-0 cursor-pointer mr-auto">
+              </div>
+            </div>
+
+            <!-- Vertical Position -->
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1.5">موضع النص رأسياً</label>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                <button type="button" onclick="setPosition('top')" id="posTopBtn" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer">علوي</button>
+                <button type="button" onclick="setPosition('center')" id="posCenterBtn" class="py-1.5 rounded-xl bg-accent-muted text-accent font-bold transition cursor-pointer">المنتصف</button>
+                <button type="button" onclick="setPosition('bottom')" id="posBottomBtn" class="py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer">سفلي</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel: MOTION -->
+          <div id="tsub-motion" class="tsub-panel hidden space-y-4">
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-400">مدة التلاشي للدخول (Fade In)</span>
+                <span id="ctrlFadeInVal" class="text-white font-mono">300ms</span>
+              </div>
+              <input id="ctrlFadeIn" type="range" min="0" max="1000" step="50" value="300" oninput="onMotionChange()" class="w-full cursor-pointer">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-400">مدة التلاشي للخروج (Fade Out)</span>
+                <span id="ctrlFadeOutVal" class="text-white font-mono">300ms</span>
+              </div>
+              <input id="ctrlFadeOut" type="range" min="0" max="1000" step="50" value="300" oninput="onMotionChange()" class="w-full cursor-pointer">
+            </div>
+
+            <button type="button" onclick="toggleVerseAnimation()" class="w-full py-2 rounded-xl bg-surface2 hover:bg-surface2/80 text-xs text-slate-200 font-medium transition cursor-pointer">
+              تشغيل / تجميد حركة التلاشي في المعاينة
+            </button>
+          </div>
+
+          <!-- Sub-panel: EFFECTS -->
+          <div id="tsub-effects" class="tsub-panel hidden space-y-4">
+            <div>
+              <div class="flex justify-between text-[11px] mb-1.5">
+                <span class="text-slate-400">شدة التوهج (Glow Blur)</span>
+                <span id="ctrlGlowVal" class="text-white font-mono font-semibold">1.6</span>
+              </div>
+              <input id="ctrlGlow" type="range" min="0" max="4.0" step="0.2" value="1.6" oninput="onControlChange()" class="w-full cursor-pointer">
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1.5">لون التوهج الخلفي</label>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <button type="button" onclick="setGlowPreset('white')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">أبيض ناعم</button>
+                <button type="button" onclick="setGlowPreset('gold')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">ذهبي دافئ</button>
+                <button type="button" onclick="setGlowPreset('emerald')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-200 transition cursor-pointer">زمردي هادئ</button>
+                <button type="button" onclick="setGlowPreset('none')" class="py-1.5 rounded-xl bg-surface2 hover:bg-white/10 text-slate-400 transition cursor-pointer">بدون توهج</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTEXT 2: BACKGROUND INSPECTOR -->
+        <div id="inspector-background" class="inspector-panel hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-white">إعدادات الخلفية والانتقالات</h3>
+            <button type="button" onclick="toggleResourceDrawer('videos', true)" class="text-[10px] text-accent hover:underline cursor-pointer">تغيير المقطع</button>
+          </div>
+
+          <!-- Hidden compatibility select -->
+          <select id="ctrlBg" onchange="onControlChange()" class="hidden"></select>
+
+          <div class="p-3 rounded-xl bg-surface2/50 space-y-2">
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>التسلسل النشط</span>
+              <span id="activeSeqCountBadge" class="font-mono text-accent"></span>
+            </div>
+            <div id="activeDownloadedFileName" class="flex flex-wrap items-center gap-1.5 text-[10.5px]"></div>
+          </div>
+
+          <!-- Transition Type -->
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1.5">نوع الانتقال بين المقاطع</label>
+            <select id="ctrlVideoTransition" onchange="onTransitionChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
+              <option value="fade">تلاشي ناعم للظلام (Fade)</option>
+              <option value="crossfade">تداخل سينمائي (Crossfade)</option>
+              <option value="none">قطع مباشر (Direct Cut)</option>
+            </select>
+          </div>
+
+          <!-- Transition Duration -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-1.5">
+              <span class="text-slate-400">مدة الانتقال</span>
+              <span id="ctrlTransitionDurVal" class="text-white font-mono">0.6s</span>
+            </div>
+            <input type="range" id="ctrlTransitionDur" min="0.2" max="1.5" step="0.1" value="0.6" oninput="onTransitionChange()" class="w-full cursor-pointer">
+          </div>
+
+          <div class="h-px bg-white/5"></div>
+
+          <!-- Overlay Darkness -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-1.5">
+              <span class="text-slate-400">تعتيم الخلفية لوضوح النص</span>
+              <span id="ctrlOverlayVal" class="text-white font-mono">45%</span>
+            </div>
+            <input type="range" id="ctrlOverlayOpacity" min="0.1" max="0.85" step="0.05" value="0.45" oninput="onBgVisualChange()" class="w-full cursor-pointer">
+          </div>
+
+          <!-- Vignette Toggle -->
+          <label class="flex items-center justify-between py-2 px-3 rounded-xl bg-surface2/50 cursor-pointer">
+            <span class="text-xs text-slate-200">إطار مظلم محيطي (Vignette)</span>
+            <input type="checkbox" id="ctrlVignette" checked onchange="onBgVisualChange()" class="accent-accent w-4 h-4 cursor-pointer">
+          </label>
+        </div>
+
+        <!-- CONTEXT 3: AUDIO INSPECTOR -->
+        <div id="inspector-audio" class="inspector-panel hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-white">الصوت والتلاوة</h3>
+            <button type="button" onclick="toggleResourceDrawer('audio', true)" class="text-[10px] text-accent hover:underline cursor-pointer">مكتبة الأصوات</button>
+          </div>
+
+          <!-- Reciter Select -->
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1.5">القارئ</label>
+            <select id="ctrlReciter" onchange="onControlChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
+              <optgroup label="القراء المتاحون">
+                <option value="alafasy">مشاري راشد العفاسي</option>
+                <option value="dossari">ياسر الدوسري</option>
+                <option value="husary">محمود خليل الحصري (مرتل)</option>
+                <option value="husary_mujawwad">محمود خليل الحصري (مجود)</option>
+                <option value="minshawi">محمد صديق المنشاوي (مرتل)</option>
+                <option value="minshawi_mujawwad">محمد صديق المنشاوي (مجود)</option>
+                <option value="abdulbasit">عبدالباسط عبدالصمد (مرتل)</option>
+                <option value="abdulbasit_mujawwad">عبدالباسط عبدالصمد (مجود)</option>
+                <option value="muaiqly">ماهر المعيقلي</option>
+                <option value="nufais">أحمد النفيس</option>
+                <option value="diya">عمر ضياء الدين</option>
+                <option value="ousi">عبدالرحمن العوسي</option>
+                <option value="turki">عبدالعزيز التركي</option>
+                <option value="yamani">وديع اليمني</option>
+                <option value="rifai">هاني الرفاعي</option>
+              </optgroup>
+              <optgroup label="ملف خاص">
+                <option value="custom">تسجيل صوتي خاص (My Recording)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Custom User Recording Panel -->
+          <div id="customRecordingPanel" class="hidden p-3 rounded-xl bg-surface2/60 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-white">تسجيلك الخاص</span>
+              <button type="button" onclick="document.getElementById('ctrlCustomRecFilePicker').click()" class="px-2 py-1 rounded-lg bg-accent-muted text-accent text-[10px] font-semibold cursor-pointer">+ رفع ملف</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <select id="ctrlCustomRecSelect" onchange="onCustomRecSelectChanged(this.value)" class="flex-1 min-w-0 bg-surface0 rounded-lg px-2 py-1.5 text-[11px] text-white">
+                <option value="">-- اختر تسجيلاً --</option>
+              </select>
+              <button type="button" onclick="openSystemFolder('recordings')" title="فتح مجلد التسجيلات" class="w-7 h-7 rounded-lg bg-surface0 text-slate-300 hover:text-white text-xs cursor-pointer">📂</button>
+              <button type="button" onclick="loadCustomRecordings(false)" title="تحديث" class="w-7 h-7 rounded-lg bg-surface0 text-slate-300 hover:text-white text-xs cursor-pointer">↻</button>
+            </div>
+            <div id="customRecInfoBox" class="hidden space-y-1.5">
+              <div class="flex items-center justify-between text-[10px]">
+                <span id="customRecActiveName" class="text-accent font-medium truncate">--</span>
+                <span id="customRecActiveMeta" class="text-slate-400 font-mono shrink-0">--</span>
+              </div>
+              <audio id="customRecAudioPreview" controls class="w-full h-7"></audio>
+            </div>
+          </div>
+
+          <!-- Smart Timing Offset (Single Unified Control) -->
+          <div class="p-3 rounded-xl bg-surface2/50 space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-300">إزاحة توقيت الكلمات</span>
+              <span id="ctrlTimingOffsetVal" class="font-mono text-accent font-bold">0.0 ث</span>
+            </div>
+            <input id="ctrlTimingOffset" type="range" min="-1.5" max="1.5" step="0.1" value="0.0" oninput="onTimingOffsetChanged(this.value)" class="w-full cursor-pointer">
+            <div class="flex items-center justify-between gap-1 text-[10px]">
+              <button type="button" onclick="nudgeOffset(-0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">-0.2 ث</button>
+              <button type="button" onclick="nudgeOffset(0, true)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-400 cursor-pointer">تصفير</button>
+              <button type="button" onclick="nudgeOffset(0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">+0.2 ث</button>
+            </div>
+          </div>
+
+          <div class="h-px bg-white/5"></div>
+
+          <!-- Ambient Audio Select -->
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1.5">صوت الخلفية المحيطي</label>
+            <select id="ctrlAmbient" onchange="onControlChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
+              <option value="none">بدون صوت محيطي</option>
+            </select>
+            <div id="activeAudioFileDisplay" class="hidden mt-1 text-[10px] text-slate-400 truncate">
+              <span id="activeAudioFileName"></span>
+            </div>
+          </div>
+
+          <!-- Ambient Volume (Auto-disabled when ambient === 'none') -->
+          <div id="ambientVolumeGroup" class="transition-opacity duration-200">
+            <div class="flex justify-between items-center text-[11px] mb-1.5">
+              <span class="text-slate-400">
+                مستوى صوت الخلفية
+                <span id="ambientVolDisabledTag" class="hidden text-[9.5px] text-slate-500 mr-1">(معطّل)</span>
+              </span>
+              <span id="ctrlAmbientVolVal" class="text-white font-mono">15%</span>
+            </div>
+            <input id="ctrlAmbientVol" type="range" min="0.05" max="0.35" step="0.05" value="0.15" oninput="onControlChange()" class="w-full cursor-pointer disabled:cursor-not-allowed">
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: DEVELOPER MODE (JSON EDITOR) — Hidden by default
+       ========================================================================= -->
+  <div id="jsonModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeJsonModal()">
+    <div class="w-full max-w-2xl bg-surface1 rounded-2xl hairline shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
+      <div class="px-5 py-3.5 hairline-b flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-xs text-accent bg-accent-muted px-2 py-0.5 rounded">&lt;/&gt;</span>
+          <div>
+            <h3 class="text-sm font-bold text-white">وضع المطور • reel_config.json</h3>
+            <p id="lastSavedTime" class="text-[10px] text-slate-400 font-mono">آخر تحديث: الآن</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeJsonModal()" class="w-8 h-8 rounded-lg hover:bg-surface2 text-slate-400 hover:text-white flex items-center justify-center text-lg cursor-pointer">×</button>
+      </div>
+
+      <div class="px-5 py-2.5 hairline-b bg-surface0/50 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+          <input type="checkbox" id="autoSaveToggle" checked onchange="toggleAutoSaveState()" class="accent-accent cursor-pointer">
+          <span>حفظ تلقائي عند كل تعديل</span>
+        </label>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="document.getElementById('jsonFileInput').click()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">فتح JSON</button>
+          <button type="button" onclick="formatJsonText()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">تنسيق</button>
+          <button type="button" onclick="copyJsonText()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">نسخ</button>
+          <button type="button" onclick="downloadConfigFile()" class="px-2.5 py-1 rounded-lg bg-surface2 hover:bg-white/10 text-slate-300 text-[11px] cursor-pointer">تنزيل</button>
+          <button type="button" onclick="manualSaveNow()" class="px-3 py-1 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] font-bold text-[11px] cursor-pointer">حفظ (Ctrl+S)</button>
+        </div>
+      </div>
+
+      <div class="p-4 flex-1 min-h-0 flex flex-col gap-3">
+        <textarea id="jsonEditor" oninput="onJsonEditorInput()" rows="14" dir="ltr" spellcheck="false" class="json-editor flex-1 w-full bg-surface0 rounded-xl p-3.5 text-emerald-300 text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-accent resize-none select-text"></textarea>
+
+        <div class="bg-surface0 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+          <code id="cliCommandText" dir="ltr" class="text-[11px] text-slate-300 truncate">python generate_reel.py --config reel_config.json</code>
+          <button type="button" onclick="copyCliCommand()" class="shrink-0 text-[11px] text-accent hover:underline cursor-pointer">نسخ الأمر</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: VIDEO PREVIEW LIGHTBOX
+       ========================================================================= -->
+  <div id="videoPreviewModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeVideoPreviewModal()">
+    <div class="w-full max-w-3xl bg-surface1 rounded-2xl hairline shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-4 py-3 hairline-b flex items-center justify-between">
+        <div id="videoPreviewTitle" class="text-xs font-bold text-white truncate">معاينة الفيديو</div>
+        <button type="button" onclick="closeVideoPreviewModal()" class="w-7 h-7 rounded-lg hover:bg-surface2 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">×</button>
+      </div>
+      <div class="bg-black flex items-center justify-center max-h-[70vh]">
+        <video id="videoPreviewPlayer" controls autoplay loop playsinline class="max-h-[70vh] w-full object-contain"></video>
+      </div>
+      <div class="px-4 py-3 hairline-t flex items-center justify-between gap-2">
+        <span id="videoPreviewMeta" class="text-[11px] font-mono text-slate-400"></span>
+        <div class="flex items-center gap-2">
+          <button type="button" id="videoPreviewSingleBtn" class="px-3 py-1.5 rounded-lg bg-surface2 hover:bg-white/10 text-xs text-slate-200 cursor-pointer">اعتماد كفيديو وحيد</button>
+          <button type="button" id="videoPreviewToggleBtn" class="px-3.5 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-[#04110c] text-xs font-bold cursor-pointer">إضافة للتسلسل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast (bottom-left above timeline) -->
+  <div id="toast" class="fixed bottom-[174px] left-5 z-50 bg-surface2 text-white px-4 py-2 rounded-xl text-xs font-medium shadow-2xl hairline opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">تم الحفظ بنجاح</span>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: STUDIO WORKSPACE ENGINE
+       ========================================================================= -->
+  <script>
+    // Dynamic API base so the app works on any host/port or local file://
+    const API_BASE = window.location.protocol.startsWith('http') ? window.location.origin : 'http://127.0.0.1:8000';
+    let workspaceDirs = {
+      fonts: 'fonts',
+      recordings: 'Assets/audio/my_recordings',
+      audio: 'Assets/Background Audio',
+      videos: 'Assets/videos/Downloaded Videos',
+      reels: 'output/Final Reels'
+    };
+
+    // 114 Surahs Array [ID, Name_Arabic, Verses_Count]
+    const ALL_SURAHS = [
+      [1, "الفاتحة", 7], [2, "البقرة", 286], [3, "آل عمران", 200], [4, "النساء", 176], [5, "المائدة", 120],
+      [6, "الأنعام", 165], [7, "الأعراف", 206], [8, "الأنفال", 75], [9, "التوبة", 129], [10, "يونس", 109],
+      [11, "هود", 123], [12, "يوسف", 111], [13, "الرعد", 43], [14, "ابراهيم", 52], [15, "الحجر", 99],
+      [16, "النحل", 128], [17, "الإسراء", 111], [18, "الكهف", 110], [19, "مريم", 98], [20, "طه", 135],
+      [21, "الأنبياء", 112], [22, "الحج", 78], [23, "المؤمنون", 118], [24, "النور", 64], [25, "الفرقان", 77],
+      [26, "الشعراء", 227], [27, "النمل", 93], [28, "القصص", 88], [29, "العنكبوت", 69], [30, "الروم", 60],
+      [31, "لقمان", 34], [32, "السجدة", 30], [33, "الأحزاب", 73], [34, "سبإ", 54], [35, "فاطر", 45],
+      [36, "يس", 83], [37, "الصافات", 182], [38, "ص", 88], [39, "الزمر", 75], [40, "غافر", 85],
+      [41, "فصلت", 54], [42, "الشورى", 53], [43, "الزخرف", 89], [44, "الدخان", 59], [45, "الجاثية", 37],
+      [46, "الأحقاف", 35], [47, "محمد", 38], [48, "الفتح", 29], [49, "الحجرات", 18], [50, "ق", 45],
+      [51, "الذاريات", 60], [52, "الطور", 49], [53, "النجم", 62], [54, "القمر", 55], [55, "الرحمن", 78],
+      [56, "الواقعة", 96], [57, "الحديد", 29], [58, "المجادلة", 22], [59, "الحشر", 24], [60, "الممتحنة", 13],
+      [61, "الصف", 14], [62, "الجمعة", 11], [63, "المنافقون", 11], [64, "التغابن", 18], [65, "الطلاق", 12],
+      [66, "التحريم", 12], [67, "الملك", 30], [68, "القلم", 52], [69, "الحاقة", 52], [70, "المعارج", 44],
+      [71, "نوح", 28], [72, "الجن", 28], [73, "المزمل", 20], [74, "المدثر", 56], [75, "القيامة", 40],
+      [76, "الانسان", 31], [77, "المرسلات", 50], [78, "النبإ", 40], [79, "النازعات", 46], [80, "عبس", 42],
+      [81, "التكوير", 29], [82, "الإنفطار", 19], [83, "المطففين", 36], [84, "الإنشقاق", 25], [85, "البروج", 22],
+      [86, "الطارق", 17], [87, "الأعلى", 19], [88, "الغاشية", 26], [89, "الفجر", 30], [90, "البلد", 20],
+      [91, "الشمس", 15], [92, "الليل", 21], [93, "الضحى", 11], [94, "الشرح", 8], [95, "التين", 8],
+      [96, "العلق", 19], [97, "القدر", 5], [98, "البينة", 8], [99, "الزلزلة", 8], [100, "العاديات", 11],
+      [101, "القارعة", 11], [102, "التكاثر", 8], [103, "العصر", 3], [104, "الهمزة", 9], [105, "الفيل", 5],
+      [106, "قريش", 4], [107, "الماعون", 7], [108, "الكوثر", 3], [109, "الكافرون", 6], [110, "النصر", 3],
+      [111, "المسد", 5], [112, "الإخلاص", 4], [113, "الفلق", 5], [114, "الناس", 6]
+    ];
+    const SURAH_MAP = {};
+    ALL_SURAHS.forEach(s => { SURAH_MAP[s[0]] = { id: s[0], name: s[1], count: s[2] }; });
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+    function escapeAttrJs(str) {
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+    function parseDurationSec(val) {
+      if (typeof val === 'number') return Math.max(0.5, val);
+      const n = parseFloat(String(val || '3.0').replace(/[^\d.]/g, ''));
+      return isNaN(n) || n <= 0 ? 3.0 : n;
+    }
+
+    // Master State
+    let currentConfig = {
+      surah: 92,
+      surah_name: "الليل",
+      ayah_range: [14, 21],
+      reciter: "alafasy",
+      audio: { reciter: "alafasy", ambient_preset: "none", ambient_filename: "none", ambient_volume: 0.15 },
+      typography: {
+        font_family: "Aref Ruqaa",
+        font_size: 74,
+        font_weight: 700,
+        color: "#FFFFFF",
+        glow_color: "rgba(255, 255, 255, 0.45)",
+        secondary_glow: "rgba(212, 175, 55, 0.25)",
+        glow_blur: 1.6,
+        position_y: "center",
+        fade_in_ms: 300,
+        fade_out_ms: 300
+      },
+      background: {
+        preset: "downloaded",
+        mode: "single",
+        transition: "fade",
+        transition_duration: 0.6,
+        videos: ["Sky.mp4"],
+        filename: "Sky.mp4",
+        overlay_opacity: 0.45,
+        flame_glow: false,
+        vignette: true
+      },
+      phrases: [
+        { text: "وَٱلَّيْلِ إِذَا يَغْشَىٰ", duration: "2.8s" },
+        { text: "وَٱلنَّهَارِ إِذَا تَجَلَّىٰ", duration: "3.1s" },
+        { text: "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلْأُنثَىٰٓ", duration: "3.5s" }
+      ]
+    };
+
+    let activeDrawerTab = 'text';
+    let drawerOpen = true;
+    let activeInspectorContext = 'text';
+    let activePhraseIndex = 0;
+    let activeBgClipIndex = 0;
+    let isAnimating = true;
+    let directFileHandle = null;
+    let autoSaveEnabled = true;
+    let autoSaveDebounceTimer = null;
+    let isDirectEditing = false;
+
+    // Undo / Redo History
+    let historyStack = [];
+    let historyIndex = -1;
+    let suppressHistory = false;
+
+    // Data Lists
+    let downloadedVideosList = [];
+    let selectedVideosSequence = [];
+    let currentVideoFilter = 'all';
+    let videoSearchQuery = '';
+    let videoRenderLimit = 12;
+    let favoriteVideos = new Set(JSON.parse(localStorage.getItem('quran_fav_videos') || '[]'));
+
+    let backgroundAudioList = [];
+    let currentAudioPlayer = null;
+    let currentlyPlayingAudio = null;
+
+    let discoveredFontsList = [
+      { filename: "Othmani.ttf", font_family: "Othmani", display_label: "Othmani (عثماني)", url: "/fonts/Othmani.ttf" },
+      { filename: "ArefRuqaa-Bold.ttf", font_family: "Aref Ruqaa", display_label: "Aref Ruqaa (رقعة)", url: "/fonts/ArefRuqaa-Bold.ttf" },
+      { filename: "AmiriQuran-Regular.ttf", font_family: "Amiri Quran", display_label: "Amiri Quran (مصحف)", url: "/fonts/AmiriQuran-Regular.ttf" },
+      { filename: "Amiri-Regular.ttf", font_family: "Amiri", display_label: "Amiri (نسخ)", url: "/fonts/Amiri-Regular.ttf" },
+      { filename: "AGA-Mashq-V2.ttf", font_family: "AGA Mashq V2", display_label: "AGA Mashq (خط مشق)", url: "/fonts/AGA-Mashq-V2.ttf" },
+      { filename: "Arabic-Ejaza.ttf", font_family: "Arabic Ejaza", display_label: "Arabic Ejaza (خط إجازة)", url: "/fonts/Arabic-Ejaza.ttf" },
+      { filename: "GE-Thuluth.ttf", font_family: "GE Thuluth", display_label: "GE Thuluth (خط الثلث)", url: "/fonts/GE-Thuluth.ttf" },
+      { filename: "DecoType-Naskh-Variants.ttf", font_family: "DecoType Naskh Variants", display_label: "DecoType Naskh (نسخ ديكو)", url: "/fonts/DecoType-Naskh-Variants.ttf" },
+      { filename: "Farsi-Simple-Bold.ttf", font_family: "Farsi Simple Bold", display_label: "Farsi Simple Bold (فارسي)", url: "/fonts/Farsi-Simple-Bold.ttf" }
+    ];
+
+    let customRecordingsList = [];
+    let finalReelsList = [];
+
+    // Font class helper
+    const fontClassMap = {
+      "Aref Ruqaa": "font-ruqaa",
+      "خط مشق": "font-mashq", "AGA Mashq": "font-mashq", "AGA Mashq V2": "font-mashq", "AGA Mashq V2 مشق": "font-mashq", "Mashq": "font-mashq",
+      "خط إجازة": "font-ejaza", "Arabic Ejaza": "font-ejaza", "Ejaza": "font-ejaza",
+      "Deco Type Naskh Variants": "font-deconaskh", "DecoType Naskh Variants": "font-deconaskh", "خط ديكو نسخ": "font-deconaskh",
+      "Farsi Simple Bold": "font-farsibold", "Farsi Simple": "font-farsibold", "خط فارسي بسيط": "font-farsibold",
+      "GEThuluth": "font-gethuluth", "GE Thuluth": "font-gethuluth", "GE Thuluth Light": "font-gethuluth", "خط ثلث": "font-gethuluth",
+      "Othmani": "font-othmani", "Amiri": "font-amiri", "Amiri Quran": "font-quran",
+      "Scheherazade New": "font-scheherazade", "Cairo": "font-cairo", "Reem Kufi": "font-kufi"
+    };
+
+    const reciterNames = {
+      nufais: "أحمد النفيس", husary: "محمود خليل الحصري", husary_mujawwad: "الحصري (مجود)",
+      dossari: "ياسر الدوسري", alafasy: "مشاري العفاسي", muaiqly: "ماهر المعيقلي",
+      minshawi: "المنشاوي", minshawi_mujawwad: "المنشاوي (مجود)", diya: "عمر ضياء الدين",
+      abdulbasit: "عبدالباسط", abdulbasit_mujawwad: "عبدالباسط (مجود)", ousi: "عبدالرحمن العوسي",
+      turki: "عبدالعزيز التركي", yamani: "وديع اليمني", rifai: "هاني الرفاعي", custom: "تسجيل خاص"
+    };
+
+    // =========================================================================
+    // INITIALIZATION & STUDIO SHELL
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", async () => {
+      setPageLoadingProgress(20);
+      const savedLocal = localStorage.getItem('quran_reel_config');
+      if (savedLocal) {
+        try { currentConfig = JSON.parse(savedLocal); } catch (e) {}
+      }
+
+      populateSurahsDropdown();
+      scalePhoneToViewport();
+      window.addEventListener('resize', scalePhoneToViewport);
+      setupVideosInfiniteScroll();
+      setupTimelineScrubbing();
+      setupAudioDragAndDrop();
+      syncConfigToControls();
+      syncConfigToJsonEditor();
+      updateMockupPreview();
+      pushHistory(true);
+      setPageLoadingProgress(55);
+
+      await Promise.allSettled([
+        checkLocalBridge(),
+        refreshDownloadedVideos(true),
+        refreshBackgroundAudio(true),
+        refreshFonts(true),
+        loadCustomRecordings(true),
+        refreshFinalReels()
+      ]);
+
+      setPageLoadingProgress(100);
+      checkOngoingRenderStatus();
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const editingField = (tag === 'input' || tag === 'textarea' || e.target.isContentEditable);
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          manualSaveNow();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !editingField) {
+          e.preventDefault();
+          undoConfig();
+        } else if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') || ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z')) {
+          if (!editingField) {
+            e.preventDefault();
+            redoConfig();
+          }
+        } else if (e.key === 'Escape') {
+          closeJsonModal();
+          closeVideoPreviewModal();
+        }
+      });
+    });
+
+    function scalePhoneToViewport() {
+      const vp = document.getElementById('canvasViewport');
+      const box = document.getElementById('phoneScaleBox');
+      if (!vp || !box) return;
+      const availH = vp.clientHeight - 44; // reserve room for phrase pills
+      const availW = vp.clientWidth - 32;
+      const scale = Math.min(1, availH / 540, availW / 280);
+      box.style.transform = `scale(${Math.max(0.55, scale).toFixed(3)})`;
+      box.style.height = `${Math.round(540 * Math.max(0.55, scale))}px`;
+    }
+
+    function setPageLoadingProgress(pct) {
+      const bar = document.getElementById('pageLoadingBar');
+      const wrap = document.getElementById('pageLoadingBarWrap');
+      if (bar) bar.style.width = `${pct}%`;
+      if (pct >= 100 && wrap) {
+        setTimeout(() => {
+          wrap.style.opacity = '0';
+          setTimeout(() => wrap.classList.add('hidden'), 500);
+        }, 300);
+      }
+    }
+
+    // Clean Preview Toggle (hide fake Reels UI chrome)
+    let mockupChromeHidden = false;
+    function toggleMockupChrome() {
+      mockupChromeHidden = !mockupChromeHidden;
+      const topChrome = document.getElementById('mockupTopChrome');
+      const rightIcons = document.getElementById('mockupRightIcons');
+      const audioLayer = document.getElementById('mockupAudioLayer');
+      const surahBadge = document.getElementById('mockupSurahBadge');
+      const btn = document.getElementById('toggleMockupChromeBtn');
+      const lbl = document.getElementById('chromeEyeLabel');
+      const icon = document.getElementById('chromeEyeIcon');
+
+      [topChrome, rightIcons, audioLayer, surahBadge].forEach(el => {
+        if (el) el.classList.toggle('opacity-0', mockupChromeHidden);
+      });
+      if (btn) btn.classList.toggle('ring-1', mockupChromeHidden);
+      if (btn) btn.classList.toggle('ring-accent/60', mockupChromeHidden);
+      if (lbl) lbl.innerText = mockupChromeHidden ? 'إظهار العناصر' : 'معاينة صافية';
+      if (icon) icon.innerText = mockupChromeHidden ? '🙈' : '👁';
+    }
+
+    // Drawer Navigation
+    function toggleResourceDrawer(tab, forceOpen = false) {
+      const drawer = document.getElementById('resourceDrawer');
+      if (!drawer) return;
+
+      if (!forceOpen && activeDrawerTab === tab && drawerOpen) {
+        drawerOpen = false;
+        drawer.classList.add('hidden');
+        updateRailActiveState(null);
+        setTimeout(scalePhoneToViewport, 50);
+        return;
+      }
+
+      activeDrawerTab = tab;
+      drawerOpen = true;
+      drawer.classList.remove('hidden');
+      document.querySelectorAll('.drawer-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`drawer-${tab}`);
+      if (target) target.classList.remove('hidden');
+      updateRailActiveState(tab);
+
+      if (tab === 'fonts') populateFontsUI();
+      if (tab === 'videos') populateDownloadedVideosUI();
+      if (tab === 'exports') refreshFinalReels();
+      setTimeout(scalePhoneToViewport, 50);
+    }
+
+    function updateRailActiveState(activeTab) {
+      document.querySelectorAll('.rail-btn').forEach(btn => {
+        const isAct = btn.dataset.tab === activeTab;
+        if (isAct) {
+          btn.className = "rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition cursor-pointer bg-accent-muted text-accent relative";
+        } else {
+          btn.className = "rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer text-slate-400 hover:text-white hover:bg-surface2/60 relative";
+        }
+      });
+    }
+
+    // Contextual Inspector
+    function setInspectorContext(ctx) {
+      activeInspectorContext = ctx;
+      document.querySelectorAll('.ctx-tab').forEach(btn => {
+        const isAct = btn.dataset.ctx === ctx;
+        btn.className = isAct
+          ? "ctx-tab py-1.5 rounded-lg transition cursor-pointer bg-accent-muted text-accent"
+          : "ctx-tab py-1.5 rounded-lg transition cursor-pointer text-slate-400 hover:text-white";
+      });
+      document.querySelectorAll('.inspector-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`inspector-${ctx}`);
+      if (panel) panel.classList.remove('hidden');
+
+      // Highlight active layer on 9:16 canvas
+      const verseLayer = document.getElementById('versePositionContainer');
+      const audioLayer = document.getElementById('mockupAudioLayer');
+      if (verseLayer) verseLayer.classList.toggle('is-active', ctx === 'text');
+      if (audioLayer) audioLayer.classList.toggle('is-active', ctx === 'audio');
+    }
+
+    function handleCanvasLayerClick(e, ctx) {
+      e.stopPropagation();
+      setInspectorContext(ctx);
+    }
+
+    function setTextSubTab(sub) {
+      document.querySelectorAll('.tsub-tab').forEach(btn => {
+        const isAct = btn.dataset.tsub === sub;
+        btn.className = isAct
+          ? "tsub-tab pb-2 border-b-2 border-accent text-white transition cursor-pointer"
+          : "tsub-tab pb-2 border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer";
+      });
+      document.querySelectorAll('.tsub-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`tsub-${sub}`);
+      if (panel) panel.classList.remove('hidden');
+    }
+
+    // Developer JSON Modal
+    function openJsonModal() {
+      syncConfigToJsonEditor();
+      document.getElementById('jsonModal').classList.remove('hidden');
+    }
+    function closeJsonModal() {
+      document.getElementById('jsonModal').classList.add('hidden');
+    }
+
+    // Video Preview Modal
+    function openVideoPreviewModal(filename) {
+      const v = downloadedVideosList.find(x => x.filename === filename) || { filename };
+      const player = document.getElementById('videoPreviewPlayer');
+      const title = document.getElementById('videoPreviewTitle');
+      const meta = document.getElementById('videoPreviewMeta');
+      const toggleBtn = document.getElementById('videoPreviewToggleBtn');
+      const singleBtn = document.getElementById('videoPreviewSingleBtn');
+
+      title.innerText = v.filename;
+      meta.innerText = `${v.width || '?'}×${v.height || '?'} • ${v.duration || '?'}s • ${v.size_mb || '?'} MB`;
+      player.src = getVideoUrl(v.filename);
+      player.play().catch(() => {});
+
+      const inSeq = selectedVideosSequence.includes(v.filename);
+      toggleBtn.innerText = inSeq ? 'إزالة من التسلسل' : 'إضافة للتسلسل';
+      toggleBtn.onclick = () => { toggleSequenceVideo(v.filename); closeVideoPreviewModal(); };
+      singleBtn.onclick = () => { makeSingleVideo(v.filename); closeVideoPreviewModal(); };
+
+      document.getElementById('videoPreviewModal').classList.remove('hidden');
+    }
+    function closeVideoPreviewModal() {
+      const modal = document.getElementById('videoPreviewModal');
+      const player = document.getElementById('videoPreviewPlayer');
+      if (player) { player.pause(); player.src = ''; }
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // UNDO / REDO HISTORY
+    // =========================================================================
+    function pushHistory(force = false) {
+      if (suppressHistory && !force) return;
+      const snap = JSON.stringify(currentConfig);
+      if (historyIndex >= 0 && historyStack[historyIndex] === snap) return;
+      historyStack = historyStack.slice(0, historyIndex + 1);
+      historyStack.push(snap);
+      if (historyStack.length > 50) historyStack.shift();
+      historyIndex = historyStack.length - 1;
+      updateUndoRedoButtons();
+    }
+
+    function undoConfig() {
+      if (historyIndex <= 0) return;
+      historyIndex--;
+      suppressHistory = true;
+      currentConfig = JSON.parse(historyStack[historyIndex]);
+      syncConfigToControls();
+      syncConfigToJsonEditor();
+      updateMockupPreview();
+      queueAutoSave();
+      suppressHistory = false;
+      updateUndoRedoButtons();
+      showToast('تم التراجع', '↶');
+    }
+
+    function redoConfig() {
+      if (historyIndex >= historyStack.length - 1) return;
+      historyIndex++;
+      suppressHistory = true;
+      currentConfig = JSON.parse(historyStack[historyIndex]);
+      syncConfigToControls();
+      syncConfigToJsonEditor();
+      updateMockupPreview();
+      queueAutoSave();
+      suppressHistory = false;
+      updateUndoRedoButtons();
+      showToast('تمت الإعادة', '↷');
+    }
+
+    function updateUndoRedoButtons() {
+      const u = document.getElementById('undoBtn');
+      const r = document.getElementById('redoBtn');
+      if (u) u.disabled = historyIndex <= 0;
+      if (r) r.disabled = historyIndex >= historyStack.length - 1;
+    }
+
+    // =========================================================================
+    // VISUAL SCRIPT CARDS (DRAG & DROP) & DIRECT TEXT EDITING
+    // =========================================================================
+    let draggedPhraseIdx = null;
+
+    function renderScriptCards() {
+      const container = document.getElementById('scriptCardsContainer');
+      const pillsWrap = document.getElementById('phrasePillsContainer');
+      if (!Array.isArray(currentConfig.phrases) || currentConfig.phrases.length === 0) {
+        currentConfig.phrases = [{ text: "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ", duration: "3.0s" }];
+      }
+      if (activePhraseIndex >= currentConfig.phrases.length) activePhraseIndex = 0;
+
+      if (container) {
+        container.innerHTML = '';
+        currentConfig.phrases.forEach((p, idx) => {
+          const isAct = idx === activePhraseIndex;
+          const durVal = parseDurationSec(p.duration);
+          const card = document.createElement('div');
+          card.draggable = true;
+          card.className = `script-card p-2.5 rounded-xl transition ${isAct ? 'bg-accent-muted ring-1 ring-accent/50' : 'bg-surface2/60 hover:bg-surface2'}`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 cursor-grab text-[10px] text-slate-400">
+                <span>⋮⋮</span>
+                <span class="${isAct ? 'text-accent font-bold' : 'text-slate-300'}">مشهد ${idx + 1}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <input type="number" step="0.1" min="0.5" max="30" value="${durVal}"
+                  onchange="updatePhraseDuration(${idx}, this.value)"
+                  onclick="event.stopPropagation()"
+                  class="w-12 bg-surface0 rounded px-1 py-0.5 text-[10px] font-mono text-center text-slate-200 focus:outline-none focus:ring-1 focus:ring-accent" title="المدة بالثواني">
+                <span class="text-[9px] text-slate-500">ث</span>
+                ${currentConfig.phrases.length > 1 ? `<button type="button" onclick="event.stopPropagation(); removeScriptPhrase(${idx})" class="text-slate-500 hover:text-rose-400 text-xs px-1 cursor-pointer" title="حذف">×</button>` : ''}
+              </div>
+            </div>
+            <input type="text" value="${escapeHtml(p.text)}"
+              onfocus="setPhrase(${idx})"
+              oninput="updatePhraseText(${idx}, this.value)"
+              class="w-full bg-surface0/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent select-text"
+              dir="rtl">
+          `;
+          card.addEventListener('click', () => setPhrase(idx));
+          card.addEventListener('dragstart', () => { draggedPhraseIdx = idx; card.classList.add('dragging'); });
+          card.addEventListener('dragend', () => { card.classList.remove('dragging'); document.querySelectorAll('.script-card').forEach(el => el.classList.remove('drag-over')); });
+          card.addEventListener('dragover', (e) => { e.preventDefault(); card.classList.add('drag-over'); });
+          card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            card.classList.remove('drag-over');
+            if (draggedPhraseIdx === null || draggedPhraseIdx === idx) return;
+            const moved = currentConfig.phrases.splice(draggedPhraseIdx, 1)[0];
+            currentConfig.phrases.splice(idx, 0, moved);
+            activePhraseIndex = idx;
+            draggedPhraseIdx = null;
+            renderScriptCards();
+            updateMockupPreview();
+            syncConfigToJsonEditor();
+            queueAutoSave();
+            pushHistory();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      if (pillsWrap) {
+        pillsWrap.innerHTML = '';
+        currentConfig.phrases.forEach((p, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => setPhrase(idx);
+          btn.className = idx === activePhraseIndex
+            ? "px-2.5 py-0.5 rounded-full bg-accent text-[#04110c] text-[10px] font-bold transition cursor-pointer"
+            : "px-2.5 py-0.5 rounded-full bg-surface1 hover:bg-surface2 text-slate-300 text-[10px] hairline transition cursor-pointer";
+          btn.innerText = `عبارة ${idx + 1}`;
+          pillsWrap.appendChild(btn);
+        });
+      }
+
+      renderTimelinePhrases();
+    }
+
+    function addScriptPhrase() {
+      if (!Array.isArray(currentConfig.phrases)) currentConfig.phrases = [];
+      currentConfig.phrases.push({ text: "عبارة جديدة", duration: "3.0s" });
+      activePhraseIndex = currentConfig.phrases.length - 1;
+      renderScriptCards();
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function removeScriptPhrase(idx) {
+      if (!Array.isArray(currentConfig.phrases) || currentConfig.phrases.length <= 1) return;
+      currentConfig.phrases.splice(idx, 1);
+      if (activePhraseIndex >= currentConfig.phrases.length) activePhraseIndex = currentConfig.phrases.length - 1;
+      renderScriptCards();
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function updatePhraseText(idx, value) {
+      if (!currentConfig.phrases[idx]) return;
+      currentConfig.phrases[idx].text = value;
+      activePhraseIndex = idx;
+      if (!isDirectEditing) updateMockupPreview();
+      renderTimelinePhrases();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+    }
+
+    function updatePhraseDuration(idx, val) {
+      if (!currentConfig.phrases[idx]) return;
+      const num = Math.max(0.5, parseFloat(val) || 3.0);
+      currentConfig.phrases[idx].duration = `${num.toFixed(1)}s`;
+      renderTimelinePhrases();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function enableDirectTextEdit(e) {
+      if (e) e.stopPropagation();
+      setInspectorContext('text');
+      const verseEl = document.getElementById('mockupVerseText');
+      if (!verseEl) return;
+      isDirectEditing = true;
+      verseEl.classList.remove('animate-verse-smooth');
+      verseEl.contentEditable = "true";
+      verseEl.focus();
+      showToast('عدّل النص مباشرة ثم اضغط خارجاً للحفظ', '✎');
+    }
+
+    function toggleCanvasEditHint() {
+      enableDirectTextEdit();
+    }
+
+    function onDirectVerseTextInput() {
+      const verseEl = document.getElementById('mockupVerseText');
+      if (!verseEl || !currentConfig.phrases || !currentConfig.phrases[activePhraseIndex]) return;
+      currentConfig.phrases[activePhraseIndex].text = verseEl.innerText.replace(/\n/g, ' ').trim();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+    }
+
+    function disableDirectTextEdit() {
+      const verseEl = document.getElementById('mockupVerseText');
+      if (!verseEl) return;
+      verseEl.contentEditable = "false";
+      isDirectEditing = false;
+      if (isAnimating) verseEl.classList.add('animate-verse-smooth');
+      renderScriptCards();
+      pushHistory();
+    }
+
+    // =========================================================================
+    // MINI-TIMELINE PLAYBACK & PHRASES STRIP
+    // =========================================================================
+    let timelinePlayTimer = null;
+    let timelineElapsed = 0;
+
+    function getTotalTimelineDuration() {
+      if (!Array.isArray(currentConfig.phrases) || currentConfig.phrases.length === 0) return 9.0;
+      return currentConfig.phrases.reduce((sum, p) => sum + parseDurationSec(p.duration), 0);
+    }
+
+    function formatTimeMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function renderTimelinePhrases() {
+      const strip = document.getElementById('timelinePhrasesStrip');
+      const totalEl = document.getElementById('timelineTotalTime');
+      const total = getTotalTimelineDuration();
+      if (totalEl) totalEl.innerText = formatTimeMMSS(total);
+      if (!strip) return;
+
+      strip.innerHTML = '';
+      const phrases = currentConfig.phrases || [];
+      const needsScroll = phrases.length > 5;
+      phrases.forEach((p, idx) => {
+        const dur = parseDurationSec(p.duration);
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.onclick = (e) => { e.stopPropagation(); setPhrase(idx); setInspectorContext('text'); };
+        if (needsScroll) {
+          chip.className = idx === activePhraseIndex
+            ? "shrink-0 min-w-[125px] max-w-[200px] h-5 rounded px-2 bg-accent/25 text-accent text-[10px] font-medium truncate text-right cursor-pointer"
+            : "shrink-0 min-w-[125px] max-w-[200px] h-5 rounded px-2 bg-surface2/80 text-slate-300 hover:bg-surface2 text-[10px] truncate text-right cursor-pointer";
+        } else {
+          const pct = Math.max(12, (dur / total) * 100);
+          chip.style.width = `${pct}%`;
+          chip.className = idx === activePhraseIndex
+            ? "min-w-[85px] h-5 rounded px-2 bg-accent/25 text-accent text-[10px] font-medium truncate text-right cursor-pointer"
+            : "min-w-[85px] h-5 rounded px-2 bg-surface2/80 text-slate-300 hover:bg-surface2 text-[10px] truncate text-right cursor-pointer";
+        }
+        chip.innerText = `${idx + 1}. ${p.text}`;
+        chip.title = `${p.text} (${dur.toFixed(1)} ث)`;
+        strip.appendChild(chip);
+        if (idx === activePhraseIndex && needsScroll) {
+          setTimeout(() => chip.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }), 0);
+        }
+      });
+    }
+
+    function positionTimelinePlayhead(elapsedSec) {
+      const head = document.getElementById('timelinePlayhead');
+      const container = document.getElementById('timelineTracksContainer');
+      const curEl = document.getElementById('timelineCurrentTime');
+      const total = getTotalTimelineDuration();
+      const clamped = Math.max(0, Math.min(total, elapsedSec));
+      const pct = total > 0 ? (clamped / total) : 0;
+
+      if (curEl) curEl.innerText = formatTimeMMSS(clamped);
+      if (head && container) {
+        const labelOffset = 72; // width of track label column (w-16 + gap-2)
+        const usableW = Math.max(10, container.clientWidth - labelOffset);
+        head.style.right = `${Math.round(labelOffset + pct * usableW)}px`;
+      }
+    }
+
+    function applyTimelineTime(elapsedSec) {
+      const total = getTotalTimelineDuration();
+      timelineElapsed = Math.max(0, Math.min(total, elapsedSec));
+      positionTimelinePlayhead(timelineElapsed);
+
+      // Update active phrase
+      let acc = 0;
+      for (let i = 0; i < currentConfig.phrases.length; i++) {
+        acc += parseDurationSec(currentConfig.phrases[i].duration);
+        if (timelineElapsed <= acc || i === currentConfig.phrases.length - 1) {
+          if (activePhraseIndex !== i) {
+            activePhraseIndex = i;
+            updateMockupPreview();
+            renderScriptCards();
+          }
+          break;
+        }
+      }
+
+      // Update active background video clip
+      if (selectedVideosSequence.length > 0) {
+        const clipIdx = Math.min(selectedVideosSequence.length - 1, Math.floor((timelineElapsed / Math.max(0.1, total)) * selectedVideosSequence.length));
+        if (activeBgClipIndex !== clipIdx) {
+          activeBgClipIndex = clipIdx;
+          updateMockupBackgroundVideo();
+        }
+      }
+    }
+
+    function setupTimelineScrubbing() {
+      const container = document.getElementById('timelineTracksContainer');
+      if (!container) return;
+      let isScrubbing = false;
+
+      const scrubAt = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        const labelOffset = 72;
+        const usableW = Math.max(10, rect.width - labelOffset);
+        // RTL: progress starts from right edge minus labelOffset and moves left
+        const distFromRight = (rect.right - labelOffset) - clientX;
+        const frac = Math.max(0, Math.min(1, distFromRight / usableW));
+        applyTimelineTime(frac * getTotalTimelineDuration());
+      };
+
+      container.addEventListener('pointerdown', (e) => {
+        // Ignore clicks on track label buttons or clip action buttons
+        if (e.target.closest('button') && !e.target.closest('#timelinePhrasesStrip')) return;
+        isScrubbing = true;
+        container.setPointerCapture(e.pointerId);
+        scrubAt(e.clientX);
+      });
+      container.addEventListener('pointermove', (e) => {
+        if (!isScrubbing) return;
+        scrubAt(e.clientX);
+      });
+      const endScrub = (e) => {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        try { container.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      container.addEventListener('pointerup', endScrub);
+      container.addEventListener('pointercancel', endScrub);
+      window.addEventListener('resize', () => positionTimelinePlayhead(timelineElapsed));
+    }
+
+    function toggleTimelinePlayback() {
+      const btn = document.getElementById('timelinePlayBtn');
+      if (timelinePlayTimer) {
+        clearInterval(timelinePlayTimer);
+        timelinePlayTimer = null;
+        if (btn) btn.innerText = '▶';
+        return;
+      }
+
+      const total = getTotalTimelineDuration();
+      if (timelineElapsed >= total - 0.1) timelineElapsed = 0;
+      if (btn) btn.innerText = '⏸';
+
+      timelinePlayTimer = setInterval(() => {
+        const next = timelineElapsed + 0.05;
+        applyTimelineTime(next >= total ? 0 : next);
+      }, 50);
+    }
+
+    // =========================================================================
+    // VIDEOS LIBRARY (COMPACT, FAVORITES, SMART FILTERS, LAZY BATCHING)
+    // =========================================================================
+    function getVideoUrl(filename) {
+      return `Assets/videos/Downloaded Videos/${encodeURIComponent(filename)}`;
+    }
+
+    function matchesVideoCategory(v, filter) {
+      const low = v.filename.toLowerCase();
+      if (filter === 'all') return true;
+      if (filter === 'favorites') return favoriteVideos.has(v.filename);
+      if (filter === 'vertical') return !!v.is_vertical;
+      if (filter === 'night') return /night|star|galaxy|moon|dark|ليل/.test(low);
+      if (filter === 'rain') return /rain|drop|storm|مطر/.test(low);
+      if (filter === 'clouds') return /cloud|sky|سماء|غيم/.test(low);
+      if (filter === 'nature') return /spring|sunrise|forest|tree|mountain|ocean|sea|nature|طبيع/.test(low);
+      return true;
+    }
+
+    function toggleFavoriteVideo(e, filename) {
+      e.stopPropagation();
+      if (favoriteVideos.has(filename)) favoriteVideos.delete(filename);
+      else favoriteVideos.add(filename);
+      localStorage.setItem('quran_fav_videos', JSON.stringify([...favoriteVideos]));
+      populateDownloadedVideosUI();
+    }
+
+    function setVideoFilter(type) {
+      currentVideoFilter = type;
+      videoRenderLimit = 12;
+      document.querySelectorAll('.vfilter-btn').forEach(btn => {
+        const isAct = btn.dataset.vfilter === type;
+        btn.className = isAct
+          ? "vfilter-btn px-2.5 py-1 rounded-lg bg-accent text-[#04110c] font-bold transition cursor-pointer"
+          : "vfilter-btn px-2.5 py-1 rounded-lg bg-surface2/70 hover:bg-surface2 text-slate-300 transition cursor-pointer";
+      });
+      populateDownloadedVideosUI();
+    }
+
+    function onVideoSearchChange(q) {
+      videoSearchQuery = (q || '').trim().toLowerCase();
+      videoRenderLimit = 12;
+      populateDownloadedVideosUI();
+    }
+
+    function setupVideosInfiniteScroll() {
+      const scroller = document.getElementById('videosDrawerScroll');
+      if (!scroller) return;
+      scroller.addEventListener('scroll', () => {
+        if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 120) {
+          if (videoRenderLimit < downloadedVideosList.length) {
+            videoRenderLimit += 12;
+            populateDownloadedVideosUI();
+          }
+        }
+      });
+    }
+
+    function toggleSequenceVideo(filename) {
+      const idx = selectedVideosSequence.indexOf(filename);
+      if (idx >= 0) {
+        selectedVideosSequence.splice(idx, 1);
+        showToast(`أُزيل: ${filename}`, '−');
+      } else {
+        selectedVideosSequence.push(filename);
+        showToast(`أُضيف للتسلسل (#${selectedVideosSequence.length}): ${filename}`, '✓');
+      }
+      applySequenceChanges();
+    }
+
+    function makeSingleVideo(filename) {
+      selectedVideosSequence = [filename];
+      activeBgClipIndex = 0;
+      applySequenceChanges();
+      showToast(`تم اعتماد: ${filename}`, '✓');
+    }
+
+    function moveSequenceVideo(idx, dir) {
+      const newIdx = idx + dir;
+      if (newIdx < 0 || newIdx >= selectedVideosSequence.length) return;
+      const tmp = selectedVideosSequence[idx];
+      selectedVideosSequence[idx] = selectedVideosSequence[newIdx];
+      selectedVideosSequence[newIdx] = tmp;
+      applySequenceChanges();
+    }
+
+    function removeSequenceVideo(idx) {
+      selectedVideosSequence.splice(idx, 1);
+      applySequenceChanges();
+    }
+
+    function clearVideoSequence() {
+      selectedVideosSequence = [];
+      applySequenceChanges();
+      showToast('تم تفريغ تسلسل المقاطع', '🗑️');
+    }
+
+    function applySequenceChanges() {
+      const existingTransition = (currentConfig.background && currentConfig.background.transition) || "fade";
+      const existingTransitionDur = (currentConfig.background && currentConfig.background.transition_duration) || 0.6;
+      const existingOpacity = (currentConfig.background && currentConfig.background.overlay_opacity !== undefined) ? currentConfig.background.overlay_opacity : 0.45;
+      const existingVignette = (currentConfig.background && currentConfig.background.vignette !== undefined) ? currentConfig.background.vignette : true;
+
+      if (selectedVideosSequence.length > 0) {
+        const first = selectedVideosSequence[0];
+        currentConfig.background = {
+          preset: "downloaded",
+          mode: selectedVideosSequence.length > 1 ? "multi" : "single",
+          transition: existingTransition,
+          transition_duration: existingTransitionDur,
+          videos: [...selectedVideosSequence],
+          filename: first,
+          custom_path: `Assets/videos/Downloaded Videos/${first}`,
+          overlay_opacity: existingOpacity,
+          flame_glow: false,
+          vignette: existingVignette
+        };
+      } else {
+        currentConfig.background = {
+          preset: "downloaded",
+          mode: "single",
+          transition: existingTransition,
+          transition_duration: existingTransitionDur,
+          videos: [],
+          filename: "",
+          overlay_opacity: existingOpacity,
+          flame_glow: false,
+          vignette: existingVignette
+        };
+      }
+      if (activeBgClipIndex >= selectedVideosSequence.length) activeBgClipIndex = 0;
+
+      populateDownloadedVideosUI();
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function populateDownloadedVideosUI() {
+      if (currentConfig.background) {
+        if (Array.isArray(currentConfig.background.videos) && currentConfig.background.videos.length > 0) {
+          selectedVideosSequence = [...currentConfig.background.videos];
+        } else if (currentConfig.background.filename && selectedVideosSequence.length <= 1) {
+          selectedVideosSequence = [currentConfig.background.filename];
+        }
+      }
+
+      const countBadge = document.getElementById('downloadedCountBadge');
+      if (countBadge) countBadge.innerText = `${downloadedVideosList.length} مقطع`;
+      const seqModeText = document.getElementById('sequenceModeText');
+      if (seqModeText) seqModeText.innerText = selectedVideosSequence.length > 0 ? `${selectedVideosSequence.length} محدد` : 'لا يوجد';
+
+      // Timeline Track 1 (Video Sequence)
+      const timelineTray = document.getElementById('videoSequenceTimeline');
+      const timelineStats = document.getElementById('timelineStatsBadge');
+      if (timelineStats) {
+        timelineStats.innerText = selectedVideosSequence.length > 0
+          ? `${selectedVideosSequence.length} ${selectedVideosSequence.length === 1 ? 'مقطع' : 'مقاطع'}`
+          : 'بدون مقاطع';
+      }
+      if (timelineTray) {
+        timelineTray.innerHTML = '';
+        if (selectedVideosSequence.length === 0) {
+          timelineTray.innerHTML = '<button type="button" onclick="toggleResourceDrawer(\'videos\', true)" class="text-[10px] text-slate-400 hover:text-accent px-2 cursor-pointer">+ اختر مقاطع فيديو من المكتبة</button>';
+        } else {
+          selectedVideosSequence.forEach((fname, idx) => {
+            const safeJs = escapeAttrJs(fname);
+            const tile = document.createElement('div');
+            tile.onclick = (e) => { e.stopPropagation(); activeBgClipIndex = idx; updateMockupBackgroundVideo(); setInspectorContext('background'); };
+            tile.className = `group shrink-0 flex-1 min-w-[110px] h-7 rounded-md px-2 flex items-center justify-between gap-1.5 cursor-pointer transition ${idx === activeBgClipIndex ? 'bg-accent/20 ring-1 ring-accent/50 text-white' : 'bg-surface2/90 text-slate-300 hover:bg-surface2'}`;
+            tile.innerHTML = `
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[9px] font-mono font-bold text-accent">#${idx + 1}</span>
+                <span class="text-[10px] truncate">${escapeHtml(fname)}</span>
+              </div>
+              <div class="hidden group-hover:flex items-center gap-0.5 shrink-0">
+                ${idx > 0 ? `<button type="button" onclick="event.stopPropagation(); moveSequenceVideo(${idx}, -1)" class="text-[9px] px-1 hover:text-accent cursor-pointer" title="تقديم">▸</button>` : ''}
+                ${idx < selectedVideosSequence.length - 1 ? `<button type="button" onclick="event.stopPropagation(); moveSequenceVideo(${idx}, 1)" class="text-[9px] px-1 hover:text-accent cursor-pointer" title="تأخير">◂</button>` : ''}
+                <button type="button" onclick="event.stopPropagation(); removeSequenceVideo(${idx})" class="text-[10px] px-1 hover:text-rose-400 cursor-pointer" title="حذف">×</button>
+              </div>
+            `;
+            timelineTray.appendChild(tile);
+          });
+        }
+      }
+
+      // Active sequence ordered badges inside Background Inspector
+      const dispName = document.getElementById('activeDownloadedFileName');
+      const activeSeqCount = document.getElementById('activeSeqCountBadge');
+      if (activeSeqCount) {
+        activeSeqCount.innerText = selectedVideosSequence.length > 0 ? `${selectedVideosSequence.length} مقاطع` : '0';
+      }
+      if (dispName) {
+        if (selectedVideosSequence.length === 0) {
+          dispName.innerHTML = '<span class="text-slate-500 text-[11px]">لم يتم اختيار أي فيديو بعد</span>';
+        } else {
+          dispName.innerHTML = selectedVideosSequence.map((fname, idx) => {
+            const safeJs = escapeAttrJs(fname);
+            const activeCls = idx === activeBgClipIndex
+              ? 'bg-accent-muted text-accent ring-1 ring-accent/40'
+              : 'bg-surface0 text-slate-200 hover:bg-white/10';
+            const arrow = idx < selectedVideosSequence.length - 1
+              ? '<span class="text-slate-500 text-[10px] select-none">←</span>'
+              : '';
+            return `<button type="button" onclick="activeBgClipIndex=${idx}; updateMockupBackgroundVideo(); populateDownloadedVideosUI();" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md transition cursor-pointer ${activeCls}"><span class="font-mono text-[9.5px] font-bold">#${idx + 1}</span><bdi dir="ltr" class="font-mono text-[10px] max-w-[115px] truncate">${escapeHtml(fname)}</bdi></button>${arrow}`;
+          }).join('');
+        }
+      }
+
+      // Compact 2-Column Video Cards in Drawer (Hover Auto-Play, Zero Button Clutter)
+      const cardsContainer = document.getElementById('downloadedVideosCardsContainer');
+      const sentinel = document.getElementById('videosLoadMoreSentinel');
+      if (!cardsContainer) return;
+      cardsContainer.innerHTML = '';
+
+      const filtered = downloadedVideosList.filter(v => {
+        if (!matchesVideoCategory(v, currentVideoFilter)) return false;
+        if (videoSearchQuery && !v.filename.toLowerCase().includes(videoSearchQuery)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="col-span-full py-10 text-center text-xs text-slate-500">
+            لا توجد مقاطع مطابقة.<br>
+            <button type="button" onclick="setVideoFilter('all'); document.getElementById('videoSearchInput').value=''; onVideoSearchChange('');" class="mt-2 text-accent hover:underline cursor-pointer">عرض الكل</button>
+          </div>
+        `;
+        if (sentinel) sentinel.innerHTML = '';
+        return;
+      }
+
+      const visibleSlice = filtered.slice(0, videoRenderLimit);
+      visibleSlice.forEach(v => {
+        const seqIndex = selectedVideosSequence.indexOf(v.filename);
+        const isInSeq = seqIndex >= 0;
+        const isFav = favoriteVideos.has(v.filename);
+        const safeJs = escapeAttrJs(v.filename);
+
+        const card = document.createElement('div');
+        card.onclick = () => toggleSequenceVideo(v.filename);
+        card.className = `group relative rounded-xl overflow-hidden bg-surface0 cursor-pointer transition aspect-[4/5] ${isInSeq ? 'ring-2 ring-accent' : 'hover:ring-1 hover:ring-white/25'}`;
+        card.innerHTML = `
+          <video src="${getVideoUrl(v.filename)}" preload="metadata" muted loop playsinline
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            onmouseenter="this.play().catch(()=>{})"
+            onmouseleave="this.pause(); this.currentTime=0;"></video>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent pointer-events-none"></div>
+
+          <!-- Top-Right Selection Badge -->
+          ${isInSeq ? `<div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-accent text-[#04110c] text-[9.5px] font-bold shadow">✓ #${seqIndex + 1}</div>` : ''}
+
+          <!-- Hover-Only Quick Actions (Top-Left) -->
+          <div class="absolute top-1.5 left-1.5 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+            <button type="button" onclick="toggleFavoriteVideo(event, '${safeJs}')" class="w-6 h-6 rounded-md bg-black/70 backdrop-blur-sm text-[11px] flex items-center justify-center ${isFav ? 'text-amber-300' : 'text-slate-200 hover:text-amber-300'} cursor-pointer" title="مفضلة">★</button>
+            <button type="button" onclick="event.stopPropagation(); openVideoPreviewModal('${safeJs}')" class="w-6 h-6 rounded-md bg-black/70 backdrop-blur-sm text-[10px] text-slate-200 hover:text-white flex items-center justify-center cursor-pointer" title="معاينة مكبرة">⤢</button>
+            <button type="button" onclick="event.stopPropagation(); makeSingleVideo('${safeJs}')" class="w-6 h-6 rounded-md bg-black/70 backdrop-blur-sm text-[10px] text-slate-200 hover:text-accent flex items-center justify-center cursor-pointer" title="اعتماد كفيديو وحيد">1</button>
+          </div>
+
+          <!-- Bottom Name & Duration -->
+          <div class="absolute bottom-1.5 right-2 left-2 pointer-events-none">
+            <div class="text-[10.5px] font-semibold text-white truncate">${escapeHtml(v.filename)}</div>
+            <div class="flex items-center justify-between text-[9px] text-slate-300/80 font-mono">
+              <span>${v.duration ? v.duration + 's' : ''}</span>
+              <span>${v.is_vertical ? '9:16' : '16:9'}</span>
+            </div>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+      });
+
+      if (sentinel) {
+        if (filtered.length > videoRenderLimit) {
+          sentinel.innerHTML = `<button type="button" onclick="videoRenderLimit+=12; populateDownloadedVideosUI();" class="px-3 py-1.5 rounded-lg bg-surface2 text-xs text-slate-300 hover:text-white cursor-pointer">عرض المزيد (${filtered.length - videoRenderLimit})</button>`;
+        } else {
+          sentinel.innerHTML = '';
+        }
+      }
+    }
+
+    function updateMockupBackgroundVideo() {
+      const vidEl = document.getElementById('mockupBgVideo');
+      const badgeEl = document.getElementById('mockupClipBadge');
+      if (!vidEl) return;
+      const activeFile = selectedVideosSequence[activeBgClipIndex] || selectedVideosSequence[0] || (currentConfig.background && currentConfig.background.filename) || '';
+      if (!activeFile) {
+        vidEl.pause();
+        vidEl.removeAttribute('src');
+        vidEl.style.opacity = '0';
+        if (badgeEl) badgeEl.innerText = 'بدون خلفية';
+        return;
+      }
+      const targetSrc = getVideoUrl(activeFile);
+      if (vidEl.getAttribute('data-clip') !== activeFile) {
+        vidEl.setAttribute('data-clip', activeFile);
+        vidEl.src = targetSrc;
+        vidEl.style.opacity = '0.85';
+        vidEl.play().catch(() => {});
+      }
+      if (badgeEl) badgeEl.innerText = activeFile;
+    }
+
+    function triggerVideoPicker() { document.getElementById('ctrlVideoFilePicker').click(); }
+    function triggerFolderPicker() { document.getElementById('ctrlVideoFolderPicker').click(); }
+
+    function onFolderPicked(event) {
+      const files = Array.from(event.target.files || []).filter(f => /\.(mp4|mov|webm|mkv)$/i.test(f.name));
+      if (!files.length) return;
+      downloadedVideosList = files.map(f => ({
+        filename: f.name, path: `Assets/videos/Downloaded Videos/${f.name}`,
+        width: 1080, height: 1920, duration: 0, size_mb: +(f.size / (1024 * 1024)).toFixed(2), is_vertical: true
+      }));
+      populateDownloadedVideosUI();
+      showToast(`تمت قراءة ${files.length} فيديو`);
+    }
+
+    function onLocalVideoPicked(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!downloadedVideosList.some(v => v.filename === file.name)) {
+        downloadedVideosList.unshift({
+          filename: file.name, path: `Assets/videos/Downloaded Videos/${file.name}`,
+          width: 1080, height: 1920, duration: 0, size_mb: +(file.size / (1024 * 1024)).toFixed(2), is_vertical: true
+        });
+      }
+      makeSingleVideo(file.name);
+    }
+
+    async function refreshDownloadedVideos(silent = false) {
+      if (!silent) showToast('جاري فحص مجلد الفيديوهات...', '↻');
+      const endpoints = [`${API_BASE}/api/scan_videos`, '/api/scan_videos', 'cache/downloaded_videos.json?t=' + Date.now()];
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.videos)) {
+              downloadedVideosList = data.videos;
+              populateDownloadedVideosUI();
+              updateMockupBackgroundVideo();
+              if (!silent) showToast(`تم اكتشاف ${data.videos.length} مقطع فيديو`);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      populateDownloadedVideosUI();
+    }
+
+    // =========================================================================
+    // LIVE FONT PICKER (HOVER PREVIEW WITH ACTUAL USER TEXT)
+    // =========================================================================
+    let hoveredFontRestore = null;
+
+    function triggerFontFilePicker() { document.getElementById('ctrlFontFilePicker').click(); }
+    function triggerFontFolderPicker() { document.getElementById('ctrlFontFolderPicker').click(); }
+
+    async function onBrowserFontFolderPicked(event) {
+      const files = Array.from(event.target.files || []).filter(f => /\.(ttf|otf|woff|woff2)$/i.test(f.name));
+      let added = 0;
+      for (const file of files) {
+        try {
+          const fontName = file.name.replace(/\.[^/.]+$/, "");
+          const loaded = await new FontFace(fontName, await file.arrayBuffer()).load();
+          document.fonts.add(loaded);
+          if (!discoveredFontsList.some(f => f.font_family === fontName)) {
+            discoveredFontsList.unshift({ filename: file.name, font_family: fontName, display_label: fontName, url: `fonts/${file.name}` });
+            added++;
+          }
+        } catch (e) {}
+      }
+      if (added > 0) { populateFontsUI(); showToast(`تم تحميل ${added} خط`); }
+    }
+
+    async function onLocalFontPicked(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      showToast(`جاري تثبيت ${file.name}...`, '⏳');
+      const fontName = file.name.replace(/\.[^/.]+$/, "");
+      try {
+        const loaded = await new FontFace(fontName, await file.arrayBuffer()).load();
+        document.fonts.add(loaded);
+        if (!discoveredFontsList.some(f => f.filename === file.name)) {
+          discoveredFontsList.unshift({ filename: file.name, font_family: fontName, display_label: fontName, url: `fonts/${file.name}` });
+        }
+        selectFontAndApply(fontName, currentConfig.typography.font_size, currentConfig.typography.font_weight);
+      } catch (e) {}
+
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const base64Content = ev.target.result.split(',')[1];
+        for (const ep of [`${API_BASE}/api/upload_font`, '/api/upload_font']) {
+          try {
+            const res = await fetch(ep, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ filename: file.name, content: base64Content })
+            });
+            if (res.ok) { await refreshFonts(true); showToast(`تم حفظ الخط: ${file.name}`); return; }
+          } catch (e) {}
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function refreshFonts(silent = true) {
+      if (!silent) showToast('جاري فحص مجلد الخطوط...', '↻');
+      const endpoints = [`${API_BASE}/api/scan_fonts`, '/api/scan_fonts', 'cache/fonts_cache.json?t=' + Date.now()];
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.fonts) && data.fonts.length > 0) {
+              discoveredFontsList = data.fonts;
+              populateFontsUI();
+              registerRuntimeFonts(data.fonts);
+              if (!silent) showToast(`تم اكتشاف ${data.fonts.length} ملف خط`);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      populateFontsUI();
+    }
+
+    async function registerRuntimeFonts(fonts) {
+      for (const f of fonts) {
+        if (!f.font_family || !f.url) continue;
+        try {
+          let loadedAlready = false;
+          document.fonts.forEach(df => { if (df.family.replace(/"/g, '') === f.font_family) loadedAlready = true; });
+          if (!loadedAlready) {
+            const rawUrl = f.url.startsWith('/') ? `${API_BASE}${f.url}` : f.url;
+            const ff = new FontFace(f.font_family, `url("${encodeURI(rawUrl)}")`);
+            ff.load().then(l => document.fonts.add(l)).catch(() => {});
+          }
+        } catch (e) {}
+      }
+    }
+
+    function previewFontOnCanvas(fontFamily) {
+      const verseEl = document.getElementById('mockupVerseText');
+      if (!verseEl) return;
+      if (hoveredFontRestore === null) hoveredFontRestore = currentConfig.typography.font_family;
+      verseEl.style.fontFamily = `"${fontFamily}", "Aref Ruqaa", sans-serif`;
+    }
+
+    function restoreFontOnCanvas() {
+      const verseEl = document.getElementById('mockupVerseText');
+      if (!verseEl || hoveredFontRestore === null) return;
+      verseEl.style.fontFamily = `"${currentConfig.typography.font_family}", "Aref Ruqaa", sans-serif`;
+      hoveredFontRestore = null;
+    }
+
+    function populateFontsUI() {
+      const select = document.getElementById('ctrlFont');
+      const liveList = document.getElementById('liveFontsListContainer');
+      const searchQ = ((document.getElementById('fontSearchInput') && document.getElementById('fontSearchInput').value) || '').trim().toLowerCase();
+      const activePhrase = (currentConfig.phrases && currentConfig.phrases[activePhraseIndex] && currentConfig.phrases[activePhraseIndex].text) || 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ';
+      const currentVal = (currentConfig.typography && currentConfig.typography.font_family) || 'Aref Ruqaa';
+
+      // Unique font families
+      const uniqueFonts = [];
+      const seen = new Set();
+      discoveredFontsList.forEach(f => {
+        if (!f.font_family || seen.has(f.font_family)) return;
+        seen.add(f.font_family);
+        uniqueFonts.push(f);
+      });
+
+      // Sync dropdown inside Left Inspector
+      if (select) {
+        select.innerHTML = '';
+        uniqueFonts.forEach(f => {
+          const opt = document.createElement('option');
+          opt.value = f.font_family;
+          opt.textContent = f.display_label || `${f.font_family} (${f.filename})`;
+          select.appendChild(opt);
+        });
+        select.value = currentVal;
+        if (!select.value && select.options.length > 0) select.selectedIndex = 0;
+      }
+
+      const countDisp = document.getElementById('fontCountDisplay');
+      if (countDisp) countDisp.innerText = `${uniqueFonts.length} خط متاح • مرر للمعاينة الفورية`;
+
+      const activeFile = document.getElementById('activeFontFileName');
+      if (activeFile) {
+        const obj = uniqueFonts.find(f => f.font_family === currentVal);
+        activeFile.innerText = obj ? obj.filename : '';
+      }
+
+      // Populate Live Font Picker List
+      if (liveList) {
+        liveList.innerHTML = '';
+        const filtered = uniqueFonts.filter(f =>
+          !searchQ ||
+          f.font_family.toLowerCase().includes(searchQ) ||
+          (f.display_label || '').toLowerCase().includes(searchQ) ||
+          (f.filename || '').toLowerCase().includes(searchQ)
+        );
+        filtered.forEach(f => {
+          const isAct = (f.font_family === currentVal) || (currentVal === 'خط مشق' && f.font_family.includes('Mashq')) || (currentVal === 'خط إجازة' && f.font_family.includes('Ejaza'));
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.onmouseenter = () => previewFontOnCanvas(f.font_family);
+          item.onmouseleave = () => restoreFontOnCanvas();
+          item.onclick = () => {
+            hoveredFontRestore = null;
+            selectFontAndApply(f.font_family, currentConfig.typography.font_size, currentConfig.typography.font_weight);
+          };
+          item.className = `w-full text-right px-3.5 py-3 rounded-xl transition cursor-pointer overflow-visible ${isAct ? 'bg-accent-muted ring-1 ring-accent/60' : 'bg-surface2/50 hover:bg-surface2'}`;
+          item.innerHTML = `
+            <div class="flex items-center justify-between text-[10px] mb-1.5">
+              <span class="font-medium ${isAct ? 'text-accent' : 'text-slate-400'}">${escapeHtml(f.display_label || f.font_family)}</span>
+              <span class="font-mono text-slate-500">${isAct ? '✓ نشط' : escapeHtml(f.filename || '')}</span>
+            </div>
+            <div class="text-xl text-white py-2.5 px-1 overflow-visible whitespace-normal break-words" style="line-height: 2.15; font-family: '${escapeAttrJs(f.font_family)}', 'Aref Ruqaa', serif;">
+              ${escapeHtml(activePhrase)}
+            </div>
+          `;
+          liveList.appendChild(item);
+        });
+      }
+    }
+
+    // =========================================================================
+    // BACKGROUND AUDIO & CUSTOM RECORDINGS
+    // =========================================================================
+    function populateSurahsDropdown() {
+      const select = document.getElementById('ctrlSurahSelect');
+      if (!select) return;
+      select.innerHTML = '';
+      ALL_SURAHS.forEach(([id, name, count]) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.innerText = `${id}. سورة ${name} (${count} آية)`;
+        select.appendChild(opt);
+      });
+    }
+
+    function populateBackgroundAudioUI() {
+      const selectEl = document.getElementById('ctrlAmbient');
+      const cardsContainer = document.getElementById('audioCardsContainer');
+      const countBadge = document.getElementById('audioCountBadge');
+      const noneCard = document.getElementById('audioNoneCard');
+      const noneCheck = document.getElementById('audioNoneCheck');
+
+      if (countBadge) countBadge.innerText = `${backgroundAudioList.length} صوت متاح`;
+      const currentAudio = (currentConfig.audio && (currentConfig.audio.ambient_filename || currentConfig.audio.ambient_preset)) || 'none';
+
+      if (noneCard && noneCheck) {
+        const isNone = currentAudio === 'none';
+        noneCard.className = `w-full p-3 rounded-xl text-right transition flex items-center justify-between cursor-pointer ${isNone ? 'bg-accent-muted ring-1 ring-accent/50' : 'bg-surface2/60 hover:bg-surface2'}`;
+        noneCheck.classList.toggle('hidden', !isNone);
+      }
+
+      if (selectEl) {
+        selectEl.innerHTML = '<option value="none">بدون صوت محيطي</option>';
+        backgroundAudioList.forEach(a => {
+          const opt = document.createElement('option');
+          opt.value = a.filename;
+          opt.innerText = a.filename;
+          selectEl.appendChild(opt);
+        });
+        selectEl.value = (currentAudio === 'none' || backgroundAudioList.some(a => a.filename === currentAudio)) ? currentAudio : 'none';
+      }
+
+      if (!cardsContainer) return;
+      cardsContainer.innerHTML = '';
+      if (backgroundAudioList.length === 0) {
+        cardsContainer.innerHTML = `
+          <div id="audioDropZone" onclick="triggerAudioFilePicker()" class="mt-2 p-5 rounded-xl border border-dashed border-white/15 hover:border-accent/60 bg-surface2/30 text-center space-y-1.5 cursor-pointer transition">
+            <div class="text-lg opacity-70">♪</div>
+            <div class="text-xs font-semibold text-slate-200">لا توجد أصوات محيطية بعد</div>
+            <div class="text-[10.5px] text-slate-400 leading-relaxed">اسحب ملفات MP3 أو WAV هنا، أو اضغط <span class="text-accent font-bold">+</span> لإضافة صوت مطر أو طبيعة</div>
+          </div>
+        `;
+        return;
+      }
+      backgroundAudioList.forEach(a => {
+        const isSelected = currentAudio === a.filename;
+        const isPlaying = currentlyPlayingAudio === a.filename;
+        const safeJs = escapeAttrJs(a.filename);
+        const card = document.createElement('div');
+        card.onclick = () => selectBackgroundAudio(a.filename);
+        card.className = `p-3 rounded-xl flex items-center gap-3 cursor-pointer transition ${isSelected ? 'bg-accent-muted ring-1 ring-accent/60' : 'bg-surface2/50 hover:bg-surface2'}`;
+        card.innerHTML = `
+          <button type="button" onclick="event.stopPropagation(); previewAudio('${encodeURIComponent(a.filename)}')" class="w-8 h-8 rounded-full bg-surface0 hover:bg-accent hover:text-[#04110c] text-slate-200 flex items-center justify-center text-xs shrink-0 transition cursor-pointer" title="استماع">
+            ${isPlaying ? '⏸' : '▶'}
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-medium text-white truncate">${escapeHtml(a.filename)}</div>
+            <div class="text-[10px] text-slate-400 font-mono">${a.duration ? a.duration + 's' : ''} ${a.size_mb ? '• ' + a.size_mb + ' MB' : ''}</div>
+          </div>
+          ${isSelected ? '<span class="text-accent font-bold text-sm shrink-0">✓</span>' : ''}
+        `;
+        cardsContainer.appendChild(card);
+      });
+    }
+
+    function previewAudio(encodedFilename) {
+      const filename = decodeURIComponent(encodedFilename);
+      if (currentAudioPlayer && currentlyPlayingAudio === filename) {
+        currentAudioPlayer.pause();
+        currentAudioPlayer = null;
+        currentlyPlayingAudio = null;
+        populateBackgroundAudioUI();
+        return;
+      }
+      if (currentAudioPlayer) currentAudioPlayer.pause();
+      currentAudioPlayer = new Audio(`Assets/Background Audio/${encodeURIComponent(filename)}`);
+      currentAudioPlayer.volume = 0.7;
+      currentlyPlayingAudio = filename;
+      currentAudioPlayer.onended = () => { currentlyPlayingAudio = null; populateBackgroundAudioUI(); };
+      currentAudioPlayer.play().catch(() => {});
+      populateBackgroundAudioUI();
+    }
+
+    function selectBackgroundAudio(filename) {
+      if (!currentConfig.audio) currentConfig.audio = {};
+      currentConfig.audio.ambient_preset = filename;
+      currentConfig.audio.ambient_filename = filename;
+      syncConfigToControls();
+      populateBackgroundAudioUI();
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+      showToast(filename === 'none' ? 'تم إيقاف الصوت المحيطي' : `تم تطبيق: ${filename}`, '♪');
+    }
+
+    function triggerAudioFilePicker() { document.getElementById('ctrlAudioFilePicker').click(); }
+    function triggerAudioFolderPicker() { document.getElementById('ctrlAudioFolderPicker').click(); }
+
+    function onAudioFolderPicked(event) {
+      const files = Array.from(event.target.files || []).filter(f => /\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name));
+      if (!files.length) return;
+      backgroundAudioList = files.map(f => ({ filename: f.name, duration: 0, size_mb: +(f.size / (1024 * 1024)).toFixed(2) }));
+      populateBackgroundAudioUI();
+      showToast(`تمت قراءة ${files.length} ملف صوتي`);
+    }
+
+    function onLocalAudioPicked(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!backgroundAudioList.some(a => a.filename === file.name)) {
+        backgroundAudioList.unshift({ filename: file.name, duration: 0, size_mb: +(file.size / (1024 * 1024)).toFixed(2) });
+      }
+      selectBackgroundAudio(file.name);
+    }
+
+    async function refreshBackgroundAudio(silent = false) {
+      if (!silent) showToast('جاري فحص الأصوات...', '↻');
+      const endpoints = [`${API_BASE}/api/scan_audio`, '/api/scan_audio', 'cache/background_audio.json?t=' + Date.now()];
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            const list = (data && (data.audio_files || data.audios));
+            if (Array.isArray(list)) {
+              backgroundAudioList = list;
+              populateBackgroundAudioUI();
+              if (!silent) showToast(`تم اكتشاف ${list.length} صوت`);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      populateBackgroundAudioUI();
+    }
+
+    async function loadCustomRecordings(silent = true) {
+      const endpoints = [`${API_BASE}/api/scan_recordings`, '/api/scan_recordings', 'cache/my_recordings.json?t=' + Date.now()];
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.recordings)) {
+              customRecordingsList = data.recordings;
+              const sel = document.getElementById('ctrlCustomRecSelect');
+              if (sel) {
+                sel.innerHTML = '<option value="">-- اختر تسجيلاً --</option>';
+                customRecordingsList.forEach(rec => {
+                  const opt = document.createElement('option');
+                  opt.value = rec.filename;
+                  opt.innerText = `${rec.filename} (${rec.duration_str || rec.duration + 's'})`;
+                  sel.appendChild(opt);
+                });
+                const cur = (currentConfig.audio && currentConfig.audio.custom_recording) || '';
+                if (cur && customRecordingsList.some(r => r.filename === cur)) sel.value = cur;
+              }
+              if (!silent) showToast(`تم تحديث التسجيلات (${customRecordingsList.length})`);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function displayActiveCustomRecording(filename, path, duration_str, size_mb) {
+      const box = document.getElementById('customRecInfoBox');
+      const nameEl = document.getElementById('customRecActiveName');
+      const metaEl = document.getElementById('customRecActiveMeta');
+      const audioEl = document.getElementById('customRecAudioPreview');
+      if (!box) return;
+      box.classList.remove('hidden');
+      if (nameEl) nameEl.innerText = filename;
+      if (metaEl) metaEl.innerText = [duration_str, size_mb ? `${size_mb} MB` : ''].filter(Boolean).join(' • ');
+      if (audioEl && path) {
+        const clean = path.replace(/\\/g, '/');
+        if (audioEl.getAttribute('data-src') !== clean) {
+          audioEl.setAttribute('data-src', clean);
+          audioEl.src = clean;
+        }
+      }
+    }
+
+    function onCustomRecSelectChanged(val) {
+      if (!val) return;
+      const found = customRecordingsList.find(r => r.filename === val);
+      const path = (found && found.path) || `Assets/audio/my_recordings/${val}`;
+      currentConfig.reciter = 'custom';
+      currentConfig.custom_audio_path = path;
+      if (!currentConfig.audio) currentConfig.audio = {};
+      currentConfig.audio.reciter = 'custom';
+      currentConfig.audio.custom_recording = val;
+      currentConfig.audio.custom_audio_path = path;
+      displayActiveCustomRecording(val, path, found && found.duration_str, found && found.size_mb);
+      syncConfigToJsonEditor();
+      updateMockupPreview();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    async function onCustomRecordingFilePicked(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      showToast(`جاري رفع التسجيل: ${file.name}...`, '⏳');
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        for (const ep of [`${API_BASE}/api/upload_recording`, '/api/upload_recording']) {
+          try {
+            const res = await fetch(ep, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ filename: file.name, data: e.target.result })
+            });
+            if (res.ok) {
+              await loadCustomRecordings(true);
+              onCustomRecSelectChanged(file.name);
+              showToast(`تم رفع التسجيل: ${file.name}`);
+              return;
+            }
+          } catch (err) {}
+        }
+        showToast('تعذر رفع التسجيل للسيرفر المحلي', '⚠️');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setupAudioDragAndDrop() {
+      const panel = document.getElementById('drawer-audio');
+      if (!panel) return;
+      panel.addEventListener('dragover', (e) => { e.preventDefault(); panel.classList.add('ring-1', 'ring-accent/50'); });
+      panel.addEventListener('dragleave', () => panel.classList.remove('ring-1', 'ring-accent/50'));
+      panel.addEventListener('drop', (e) => {
+        e.preventDefault();
+        panel.classList.remove('ring-1', 'ring-accent/50');
+        const files = Array.from(e.dataTransfer.files || []).filter(f => /\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(f.name));
+        if (!files.length) return;
+        files.forEach(f => {
+          if (!backgroundAudioList.some(a => a.filename === f.name)) {
+            backgroundAudioList.unshift({ filename: f.name, duration: 0, size_mb: +(f.size / (1024 * 1024)).toFixed(2) });
+          }
+        });
+        selectBackgroundAudio(files[0].name);
+        showToast(`تمت إضافة ${files.length} ملف صوتي`);
+      });
+    }
+
+    function updateAmbientVolumeState(ambValue) {
+      const group = document.getElementById('ambientVolumeGroup');
+      const slider = document.getElementById('ctrlAmbientVol');
+      const tag = document.getElementById('ambientVolDisabledTag');
+      const isNone = !ambValue || ambValue === 'none';
+      if (slider) slider.disabled = isNone;
+      if (group) {
+        group.classList.toggle('opacity-40', isNone);
+        group.classList.toggle('pointer-events-none', isNone);
+      }
+      if (tag) tag.classList.toggle('hidden', !isNone);
+    }
+
+    function onTimingOffsetChanged(val) {
+      const off = parseFloat(val) || 0.0;
+      const formatted = (off >= 0 ? '+' : '') + off.toFixed(1) + ' ث';
+      const v1 = document.getElementById('ctrlTimingOffsetVal');
+      if (v1) v1.innerText = formatted;
+      currentConfig.timing_offset = off;
+      syncConfigToJsonEditor();
+      queueAutoSave();
+    }
+
+    function nudgeOffset(delta, reset = false) {
+      const slider = document.getElementById('ctrlTimingOffset');
+      const cur = reset ? 0.0 : (parseFloat(currentConfig.timing_offset) || 0.0) + delta;
+      const clamped = Math.max(-1.5, Math.min(1.5, Math.round(cur * 10) / 10));
+      if (slider) slider.value = clamped;
+      onTimingOffsetChanged(clamped);
+      pushHistory();
+    }
+
+    // =========================================================================
+    // FOLDER OPENER & BRIDGE SYNC
+    // =========================================================================
+    async function openSystemFolder(dirName) {
+      try {
+        const infoRes = await fetch(`${API_BASE}/api/info`, { cache: 'no-store' });
+        if (infoRes.ok) {
+          const infoData = await infoRes.json();
+          if (infoData && infoData.dirs) workspaceDirs = infoData.dirs;
+        }
+      } catch (e) {}
+      const folderPaths = workspaceDirs;
+      for (const ep of [`${API_BASE}/api/open_folder?dir=${dirName}`, `/api/open_folder?dir=${dirName}`]) {
+        try {
+          const res = await fetch(ep);
+          if (res.ok) { showToast(`تم فتح مجلد ${dirName}`, '📂'); return; }
+        } catch (e) {}
+      }
+      const p = folderPaths[dirName] || dirName;
+      try { await navigator.clipboard.writeText(p); showToast(`تم نسخ المسار: ${p}`, '📋'); }
+      catch (e) { showToast(`المسار: ${p}`, '📁'); }
+    }
+
+    async function checkLocalBridge() {
+      for (const ep of [`${API_BASE}/api/config`, '/api/config']) {
+        try {
+          const res = await fetch(ep);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.surah) {
+              currentConfig = data;
+              syncConfigToControls();
+              syncConfigToJsonEditor();
+              updateMockupPreview();
+              updateAutoSaveBadge(true, 'متصل • محفوظ تلقائياً');
+
+              // Auto-repair stale phrases if they don't match the active surah
+              const expectedPrefix = `${data.surah}:`;
+              const hasMatchingKey = Array.isArray(data.phrases) && data.phrases.length > 0 && data.phrases.every(p => p.verse_key && String(p.verse_key).startsWith(expectedPrefix));
+              if (!hasMatchingKey) {
+                const ar = data.ayah_range || [1, 3];
+                fetchAndSyncVerses(data.surah, ar[0], ar[1], true);
+              }
+            }
+            return;
+          }
+        } catch (e) {}
+      }
+      updateAutoSaveBadge(false, 'وضع غير متصل (محلي)');
+    }
+
+    // =========================================================================
+    // CONFIG <-> CONTROLS <-> MOCKUP SYNC
+    // =========================================================================
+    function formatAyahCount(count) {
+      const n = parseInt(count, 10) || 0;
+      if (n === 1) return 'آية واحدة';
+      if (n === 2) return 'آيتان';
+      const mod100 = n % 100;
+      if (mod100 >= 3 && mod100 <= 10) return `${n} آيات`;
+      return `${n} آية`;
+    }
+
+    function splitWordsBalancedJS(words) {
+      if (!Array.isArray(words) || words.length === 0) return [];
+      const norm = w => String(w || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').trim().replace(/[ٱإأآ]/g, 'ا');
+      const dangling = new Set(['من','لمن','عن','في','فى','على','الى','مع','حتى','ان','انا','انهم','انه','وان','ما','بما','فيما','عما','مما','لما','لا','ولا','فلا','الا','بل','قد','لقد','لن','لم','ثم','او','ام','كي','لكي','بين','عند','لدن','فوق','تحت','قبل','بعد','نحو','مثل','غير','كل','بعض','ذو','ذات','اهل','رب','يوم','يا','ايها','لعلكم','لعلهم','كان','فان','منهم','الذى','الذي','التى','التي','الذين','اولئك','هو','هي','هم','هن','وهم','وهو','وهي','فهم','فهو','نحن','انت','انتم','اليك','عليك','علينا','الينا','لنا','له','لها','لهم']);
+      const isDang = w => { const nw = norm(w); return nw.length <= 2 || dangling.has(nw); };
+
+      const rawSegs = [];
+      let cur = [];
+      words.forEach(w => {
+        cur.push(w);
+        if (/[ۜۚۗۘۖ۩]/.test(w)) { rawSegs.push(cur); cur = []; }
+      });
+      if (cur.length) rawSegs.push(cur);
+
+      const segs = [];
+      rawSegs.forEach(s => {
+        if (s.length === 1 && segs.length) segs[segs.length - 1].push(...s);
+        else segs.push([...s]);
+      });
+      if (segs.length >= 2 && segs[0].length === 1) { segs[1] = [...segs[0], ...segs[1]]; segs.shift(); }
+
+      const out = [];
+      segs.forEach(seg => {
+        const n = seg.length;
+        if (n <= 5) { out.push(seg); return; }
+        let k = Math.max(2, Math.ceil(n / 5));
+        while (k > 1 && n / k < 2.2) k--;
+        const base = Math.floor(n / k);
+        const rem = n % k;
+        const chunks = [];
+        let idx = 0;
+        for (let i = 0; i < k; i++) {
+          const sz = base + (i < rem ? 1 : 0);
+          chunks.push(seg.slice(idx, idx + sz));
+          idx += sz;
+        }
+        for (let i = 0; i < chunks.length - 1; i++) {
+          if (chunks[i].length >= 3 && isDang(chunks[i][chunks[i].length - 1])) {
+            chunks[i + 1].unshift(chunks[i].pop());
+          }
+        }
+        const merged = [];
+        chunks.forEach(ch => {
+          if (ch.length === 1 && merged.length) merged[merged.length - 1].push(...ch);
+          else merged.push(ch);
+        });
+        if (merged.length >= 2 && merged[0].length === 1) { merged[1] = [...merged[0], ...merged[1]]; merged.shift(); }
+        out.push(...merged);
+      });
+      return out;
+    }
+
+    async function fetchAndSyncVerses(surahId, fromAyah, toAyah, silent = false) {
+      const btn = document.getElementById('syncVersesBtn');
+      if (btn) btn.innerText = '⏳ ...';
+      let phrases = null;
+
+      // 1. Try local bridge /api/verses first
+      for (const ep of [
+        `${API_BASE}/api/verses?surah=${surahId}&from=${fromAyah}&to=${toAyah}`,
+        `/api/verses?surah=${surahId}&from=${fromAyah}&to=${toAyah}`
+      ]) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.phrases) && data.phrases.length > 0) {
+              phrases = data.phrases;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. Direct fallback to Quran.com API if bridge unavailable
+      if (!phrases) {
+        try {
+          const r = await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahId}?words=true&word_fields=text_uthmani&per_page=150`);
+          if (r.ok) {
+            const data = await r.json();
+            const built = [];
+            (data.verses || []).forEach(v => {
+              const num = parseInt((v.verse_key || '').split(':')[1]);
+              if (num >= fromAyah && num <= toAyah) {
+                const words = (v.words || []).filter(w => w.char_type_name !== 'end' && (w.text_uthmani || w.text)).map(w => w.text_uthmani || w.text);
+                splitWordsBalancedJS(words).forEach(chunk => {
+                  built.push({ text: chunk.join(' '), duration: `${Math.max(2.2, Math.min(6.0, +(chunk.length * 0.85).toFixed(1)))}s`, verse_key: v.verse_key });
+                });
+              }
+            });
+            if (built.length > 0) phrases = built;
+          }
+        } catch (e) {}
+      }
+
+      if (btn) btn.innerText = '↻ جلب الآيات';
+
+      if (phrases && phrases.length > 0) {
+        // Guard against race conditions if user changed surah again while fetching
+        if (currentConfig.surah !== surahId) return;
+        currentConfig.phrases = phrases;
+        activePhraseIndex = 0;
+        timelineElapsed = 0;
+        positionTimelinePlayhead(0);
+        renderScriptCards();
+        updateMockupPreview();
+        populateFontsUI();
+        syncConfigToJsonEditor();
+        queueAutoSave();
+        if (!silent) showToast(`تم تحديث نص الآيات (${phrases.length} عبارة)`, '📖');
+      } else if (!silent) {
+        showToast('تعذر جلب نص الآيات حالياً', '⚠️');
+      }
+    }
+
+    function syncVersesFromCurrentRange(silent = false) {
+      const ar = currentConfig.ayah_range || [1, 3];
+      fetchAndSyncVerses(currentConfig.surah || 1, ar[0], ar[1], silent);
+    }
+
+    function onAyahRangeChange() {
+      onControlChange();
+      const ar = currentConfig.ayah_range || [1, 3];
+      fetchAndSyncVerses(currentConfig.surah, ar[0], ar[1], true);
+    }
+
+    function onSurahSelectChange() {
+      const sid = parseInt(document.getElementById('ctrlSurahSelect').value);
+      const sInfo = SURAH_MAP[sid];
+      if (!sInfo) return;
+      document.getElementById('ctrlFromAyah').max = sInfo.count;
+      document.getElementById('ctrlToAyah').max = sInfo.count;
+      document.getElementById('ctrlFromAyah').value = 1;
+      document.getElementById('ctrlToAyah').value = Math.min(3, sInfo.count);
+      document.getElementById('surahInfoBadge').innerText = formatAyahCount(sInfo.count);
+      onControlChange();
+      fetchAndSyncVerses(sid, 1, Math.min(3, sInfo.count), true);
+    }
+
+    function pickQuickSurah(sid) {
+      document.getElementById('ctrlSurahSelect').value = sid;
+      onSurahSelectChange();
+    }
+
+    function syncConfigToControls() {
+      const surahId = currentConfig.surah || 92;
+      const sSel = document.getElementById('ctrlSurahSelect');
+      if (sSel) sSel.value = surahId;
+      const sInfo = SURAH_MAP[surahId];
+      if (sInfo) {
+        document.getElementById('surahInfoBadge').innerText = formatAyahCount(sInfo.count);
+        document.getElementById('ctrlFromAyah').max = sInfo.count;
+        document.getElementById('ctrlToAyah').max = sInfo.count;
+        document.getElementById('headerProjectName').innerText = `سورة ${sInfo.name} • ${(currentConfig.ayah_range || [1, 2]).join('-')}`;
+      }
+      document.getElementById('ctrlFromAyah').value = (currentConfig.ayah_range && currentConfig.ayah_range[0]) || 1;
+      document.getElementById('ctrlToAyah').value = (currentConfig.ayah_range && currentConfig.ayah_range[1]) || 2;
+
+      // Audio
+      const amb = (currentConfig.audio && (currentConfig.audio.ambient_filename || currentConfig.audio.ambient_preset)) || 'none';
+      const ambVol = (currentConfig.audio && currentConfig.audio.ambient_volume) || 0.15;
+      const ambSel = document.getElementById('ctrlAmbient');
+      if (ambSel) {
+        if (amb !== 'none' && !Array.from(ambSel.options).some(o => o.value === amb)) {
+          const opt = document.createElement('option'); opt.value = amb; opt.innerText = amb; ambSel.appendChild(opt);
+        }
+        ambSel.value = amb;
+      }
+      document.getElementById('ctrlAmbientVol').value = ambVol;
+      document.getElementById('ctrlAmbientVolVal').innerText = `${Math.round(ambVol * 100)}%`;
+      updateAmbientVolumeState(amb);
+
+      const recVal = currentConfig.reciter || 'alafasy';
+      document.getElementById('ctrlReciter').value = recVal;
+      const recPanel = document.getElementById('customRecordingPanel');
+      if (recPanel) recPanel.classList.toggle('hidden', recVal !== 'custom');
+      if (recVal === 'custom') {
+        const p = currentConfig.custom_audio_path || (currentConfig.audio && currentConfig.audio.custom_audio_path);
+        if (p) displayActiveCustomRecording(p.split(/[/\\]/).pop(), p);
+      }
+
+      // Typography
+      const typo = currentConfig.typography || {};
+      const fontVal = typo.font_family || 'Aref Ruqaa';
+      const ctrlFontEl = document.getElementById('ctrlFont');
+      if (ctrlFontEl) {
+        ctrlFontEl.value = fontVal;
+        if (!ctrlFontEl.value) {
+          if (/mashq|مشق/i.test(fontVal)) ctrlFontEl.value = 'AGA Mashq V2';
+          else if (/ejaza|إجازة/i.test(fontVal)) ctrlFontEl.value = 'Arabic Ejaza';
+          else if (/decotype|ديكو/i.test(fontVal)) ctrlFontEl.value = 'DecoType Naskh Variants';
+          else if (/thuluth|ثلث/i.test(fontVal)) ctrlFontEl.value = 'GE Thuluth';
+          else if (/othmani|عثماني/i.test(fontVal)) ctrlFontEl.value = 'Othmani';
+        }
+      }
+      document.getElementById('ctrlSize').value = typo.font_size || 74;
+      document.getElementById('ctrlSizeVal').innerText = typo.font_size || 74;
+      document.getElementById('ctrlGlow').value = typo.glow_blur ?? 1.6;
+      document.getElementById('ctrlGlowVal').innerText = typo.glow_blur ?? 1.6;
+      document.getElementById('ctrlFadeIn').value = typo.fade_in_ms ?? 300;
+      document.getElementById('ctrlFadeInVal').innerText = `${typo.fade_in_ms ?? 300}ms`;
+      document.getElementById('ctrlFadeOut').value = typo.fade_out_ms ?? 300;
+      document.getElementById('ctrlFadeOutVal').innerText = `${typo.fade_out_ms ?? 300}ms`;
+      if (document.getElementById('ctrlTextColor')) document.getElementById('ctrlTextColor').value = typo.color || '#FFFFFF';
+      updateWeightButtons(typo.font_weight || 700);
+      updatePositionButtons(typo.position_y || 'center');
+
+      // Background
+      if (currentConfig.background) {
+        const bg = currentConfig.background;
+        if (Array.isArray(bg.videos) && bg.videos.length > 0) selectedVideosSequence = [...bg.videos];
+        else if (bg.filename) selectedVideosSequence = [bg.filename];
+        document.getElementById('ctrlVideoTransition').value = bg.transition || 'fade';
+        document.getElementById('ctrlTransitionDur').value = bg.transition_duration ?? 0.6;
+        document.getElementById('ctrlTransitionDurVal').innerText = `${bg.transition_duration ?? 0.6}s`;
+        const op = bg.overlay_opacity ?? 0.45;
+        document.getElementById('ctrlOverlayOpacity').value = op;
+        document.getElementById('ctrlOverlayVal').innerText = `${Math.round(op * 100)}%`;
+        document.getElementById('ctrlVignette').checked = bg.vignette !== false;
+      }
+
+      // Offset
+      const off = parseFloat(currentConfig.timing_offset) || 0.0;
+      const offStr = (off >= 0 ? '+' : '') + off.toFixed(1) + ' ث';
+      document.getElementById('ctrlTimingOffset').value = off;
+      document.getElementById('ctrlTimingOffsetVal').innerText = offStr;
+
+      renderScriptCards();
+      populateDownloadedVideosUI();
+      populateBackgroundAudioUI();
+      populateFontsUI();
+    }
+
+    function onControlChange() {
+      const sid = parseInt(document.getElementById('ctrlSurahSelect').value) || 1;
+      const sInfo = SURAH_MAP[sid];
+      currentConfig.surah = sid;
+      currentConfig.surah_name = sInfo ? sInfo.name : '';
+
+      let fAyah = parseInt(document.getElementById('ctrlFromAyah').value) || 1;
+      let tAyah = parseInt(document.getElementById('ctrlToAyah').value) || 1;
+      const maxA = sInfo ? sInfo.count : 286;
+      fAyah = Math.max(1, Math.min(maxA, fAyah));
+      tAyah = Math.max(fAyah, Math.min(maxA, tAyah));
+      currentConfig.ayah_range = [fAyah, tAyah];
+      document.getElementById('headerProjectName').innerText = `سورة ${currentConfig.surah_name} • ${fAyah}-${tAyah}`;
+
+      // Audio
+      const recVal = document.getElementById('ctrlReciter').value;
+      currentConfig.reciter = recVal;
+      document.getElementById('customRecordingPanel').classList.toggle('hidden', recVal !== 'custom');
+      const amb = document.getElementById('ctrlAmbient').value;
+      const ambVol = parseFloat(document.getElementById('ctrlAmbientVol').value);
+      document.getElementById('ctrlAmbientVolVal').innerText = `${Math.round(ambVol * 100)}%`;
+      updateAmbientVolumeState(amb);
+      if (!currentConfig.audio) currentConfig.audio = {};
+      currentConfig.audio.reciter = recVal;
+      currentConfig.audio.ambient_preset = amb;
+      currentConfig.audio.ambient_filename = amb;
+      currentConfig.audio.ambient_volume = ambVol;
+
+      // Typography
+      if (!currentConfig.typography) currentConfig.typography = {};
+      currentConfig.typography.font_family = document.getElementById('ctrlFont').value;
+      currentConfig.typography.font_size = parseInt(document.getElementById('ctrlSize').value) || 74;
+      currentConfig.typography.glow_blur = parseFloat(document.getElementById('ctrlGlow').value) || 0;
+      document.getElementById('ctrlSizeVal').innerText = currentConfig.typography.font_size;
+      document.getElementById('ctrlGlowVal').innerText = currentConfig.typography.glow_blur;
+
+      syncConfigToJsonEditor();
+      updateMockupPreview();
+      populateFontsUI();
+      populateBackgroundAudioUI();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function onTransitionChange() {
+      const t = document.getElementById('ctrlVideoTransition').value;
+      const d = parseFloat(document.getElementById('ctrlTransitionDur').value) || 0.6;
+      document.getElementById('ctrlTransitionDurVal').innerText = `${d.toFixed(1)}s`;
+      if (!currentConfig.background) currentConfig.background = {};
+      currentConfig.background.transition = t;
+      currentConfig.background.transition_duration = d;
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function onBgVisualChange() {
+      const op = parseFloat(document.getElementById('ctrlOverlayOpacity').value) || 0.45;
+      const vig = document.getElementById('ctrlVignette').checked;
+      document.getElementById('ctrlOverlayVal').innerText = `${Math.round(op * 100)}%`;
+      if (!currentConfig.background) currentConfig.background = {};
+      currentConfig.background.overlay_opacity = op;
+      currentConfig.background.vignette = vig;
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+    }
+
+    function onMotionChange() {
+      const fi = parseInt(document.getElementById('ctrlFadeIn').value) || 0;
+      const fo = parseInt(document.getElementById('ctrlFadeOut').value) || 0;
+      document.getElementById('ctrlFadeInVal').innerText = `${fi}ms`;
+      document.getElementById('ctrlFadeOutVal').innerText = `${fo}ms`;
+      currentConfig.typography.fade_in_ms = fi;
+      currentConfig.typography.fade_out_ms = fo;
+      syncConfigToJsonEditor();
+      queueAutoSave();
+    }
+
+    function setFontWeight(w) {
+      currentConfig.typography.font_weight = w;
+      updateWeightButtons(w);
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+    function updateWeightButtons(w) {
+      const n = document.getElementById('weightNormalBtn');
+      const b = document.getElementById('weightBoldBtn');
+      if (!n || !b) return;
+      n.className = w < 600 ? "py-1.5 rounded-xl bg-accent-muted text-accent font-semibold transition cursor-pointer" : "py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer";
+      b.className = w >= 600 ? "py-1.5 rounded-xl bg-accent-muted text-accent font-semibold transition cursor-pointer" : "py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer";
+    }
+
+    function setTextColor(hex) {
+      currentConfig.typography.color = hex;
+      const picker = document.getElementById('ctrlTextColor');
+      if (picker) picker.value = hex;
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function setGlowPreset(preset) {
+      if (preset === 'white') {
+        currentConfig.typography.glow_color = 'rgba(255, 255, 255, 0.45)';
+        currentConfig.typography.secondary_glow = 'rgba(255, 255, 255, 0.2)';
+      } else if (preset === 'gold') {
+        currentConfig.typography.glow_color = 'rgba(255, 255, 255, 0.4)';
+        currentConfig.typography.secondary_glow = 'rgba(212, 175, 55, 0.35)';
+      } else if (preset === 'emerald') {
+        currentConfig.typography.glow_color = 'rgba(255, 255, 255, 0.4)';
+        currentConfig.typography.secondary_glow = 'rgba(16, 185, 129, 0.35)';
+      } else {
+        currentConfig.typography.glow_blur = 0;
+        document.getElementById('ctrlGlow').value = 0;
+        document.getElementById('ctrlGlowVal').innerText = '0';
+      }
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function setPosition(pos) {
+      currentConfig.typography.position_y = pos;
+      updatePositionButtons(pos);
+      updateMockupPreview();
+      syncConfigToJsonEditor();
+      queueAutoSave();
+      pushHistory();
+    }
+
+    function updatePositionButtons(pos) {
+      const map = { top: 'posTopBtn', center: 'posCenterBtn', bottom: 'posBottomBtn' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = k === pos
+          ? "py-1.5 rounded-xl bg-accent-muted text-accent font-bold transition cursor-pointer"
+          : "py-1.5 rounded-xl bg-surface2 text-slate-300 hover:text-white transition cursor-pointer";
+      });
+    }
+
+    function selectFontAndApply(fontName, size, weight) {
+      currentConfig.typography.font_family = fontName;
+      if (size) currentConfig.typography.font_size = size;
+      if (weight) currentConfig.typography.font_weight = weight;
+      syncConfigToControls();
+      syncConfigToJsonEditor();
+      updateMockupPreview();
+      queueAutoSave();
+      pushHistory();
+      showToast(`تم تطبيق الخط: ${fontName}`, '✓');
+    }
+
+    function applyPreset(presetKey) {
+      if (presetKey === 'candle_ruqaa') {
+        currentConfig.typography.font_family = 'Aref Ruqaa';
+        currentConfig.typography.font_size = 78;
+        currentConfig.typography.color = '#FFFFFF';
+      } else if (presetKey === 'rain_amiri') {
+        currentConfig.typography.font_family = 'Amiri';
+        currentConfig.typography.font_size = 82;
+        currentConfig.typography.color = '#FFFFFF';
+      } else if (presetKey === 'gold_mushaf') {
+        currentConfig.typography.font_family = 'Othmani';
+        currentConfig.typography.font_size = 84;
+        currentConfig.typography.color = '#FDE68A';
+      } else if (presetKey === 'minimal_cairo') {
+        currentConfig.typography.font_family = 'Cairo';
+        currentConfig.typography.font_size = 70;
+        currentConfig.typography.color = '#FFFFFF';
+        currentConfig.typography.glow_blur = 0.6;
+      }
+      syncConfigToControls();
+      syncConfigToJsonEditor();
+      updateMockupPreview();
+      queueAutoSave();
+      pushHistory();
+      showToast('تم تطبيق القالب');
+    }
+
+    function setPhrase(idx) {
+      if (currentConfig.phrases && currentConfig.phrases[idx]) {
+        activePhraseIndex = idx;
+        renderScriptCards();
+        updateMockupPreview();
+        if (activeDrawerTab === 'fonts') populateFontsUI();
+      }
+    }
+
+    function toggleVerseAnimation() {
+      const verseEl = document.getElementById('mockupVerseText');
+      const btn = document.getElementById('animToggleBtn');
+      isAnimating = !isAnimating;
+      verseEl.classList.toggle('animate-verse-smooth', isAnimating);
+      if (btn) btn.innerText = isAnimating ? 'تلاشي: تشغيل' : 'تلاشي: متوقف';
+    }
+
+    function updateMockupPreview() {
+      const verseEl = document.getElementById('mockupVerseText');
+      const posContainer = document.getElementById('versePositionContainer');
+      const surahBadge = document.getElementById('mockupSurahBadge');
+      const recLabel = document.getElementById('mockupReciterLabel');
+      const ambIcon = document.getElementById('mockupAmbientIcon');
+      const ambLabel = document.getElementById('mockupAmbientLabel');
+      const overlayEl = document.getElementById('overlayDarknessLayer');
+      const vigEl = document.getElementById('vignetteOverlay');
+      const tlRecLabel = document.getElementById('timelineReciterLabel');
+      const tlAmbLabel = document.getElementById('timelineAmbientLabel');
+      const tlAmbBadge = document.getElementById('timelineAmbientBadge');
+
+      if (!verseEl) return;
+      const typo = currentConfig.typography || {};
+      const phrase = (currentConfig.phrases && currentConfig.phrases[activePhraseIndex]) || { text: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ' };
+      if (!isDirectEditing) verseEl.innerText = phrase.text;
+
+      verseEl.style.fontFamily = `"${typo.font_family || 'Aref Ruqaa'}", "Aref Ruqaa", sans-serif`;
+      verseEl.style.fontSize = `${Math.max(18, Math.round((typo.font_size || 74) * 0.42))}px`;
+      verseEl.style.fontWeight = typo.font_weight || 700;
+      verseEl.style.color = typo.color || '#FFFFFF';
+
+      const glowPx = Math.round((typo.glow_blur ?? 1.6) * 7);
+      verseEl.style.textShadow = glowPx > 0
+        ? `0 2px ${glowPx}px ${typo.glow_color || 'rgba(255,255,255,0.4)'}, 0 0 ${glowPx * 1.8}px ${typo.secondary_glow || 'rgba(212,175,55,0.2)'}`
+        : '0 2px 10px rgba(0,0,0,0.65)';
+
+      if (posContainer) {
+        posContainer.className = `canvas-selectable ${activeInspectorContext === 'text' ? 'is-active' : ''} relative z-20 w-full px-2 py-2 flex flex-col items-center justify-center transition-all duration-300`;
+        if (typo.position_y === 'top') posContainer.classList.add('mt-12', 'mb-auto');
+        else if (typo.position_y === 'bottom') posContainer.classList.add('mt-auto', 'mb-12');
+        else posContainer.classList.add('my-auto');
+      }
+
+      // Overlay & Vignette
+      if (overlayEl) overlayEl.style.opacity = String((currentConfig.background && currentConfig.background.overlay_opacity !== undefined) ? currentConfig.background.overlay_opacity : 0.45);
+      if (vigEl) vigEl.style.opacity = (currentConfig.background && currentConfig.background.vignette === false) ? '0' : '1';
+      updateMockupBackgroundVideo();
+
+      // Metadata labels
+      const sName = currentConfig.surah_name || (SURAH_MAP[currentConfig.surah] && SURAH_MAP[currentConfig.surah].name) || '';
+      const aRange = (currentConfig.ayah_range || [1, 2]).join('-');
+      if (surahBadge) surahBadge.innerText = `سورة ${sName} • آية ${aRange}`;
+
+      const rName = currentConfig.reciter === 'custom'
+        ? ((currentConfig.audio && currentConfig.audio.custom_recording) || 'تسجيل خاص')
+        : (reciterNames[currentConfig.reciter] || currentConfig.reciter);
+      if (recLabel) recLabel.innerText = `القارئ: ${rName}`;
+      if (tlRecLabel) tlRecLabel.innerText = rName;
+
+      const amb = (currentConfig.audio && (currentConfig.audio.ambient_filename || currentConfig.audio.ambient_preset)) || 'none';
+      const ambVol = Math.round(((currentConfig.audio && currentConfig.audio.ambient_volume) || 0.15) * 100);
+      if (amb === 'none') {
+        if (ambIcon) ambIcon.innerText = '🔇';
+        if (ambLabel) ambLabel.innerText = 'بدون صوت محيطي';
+        if (tlAmbBadge) tlAmbBadge.classList.add('hidden');
+      } else {
+        if (ambIcon) ambIcon.innerText = '♪';
+        if (ambLabel) ambLabel.innerText = `${amb} (${ambVol}%)`;
+        if (tlAmbLabel) tlAmbLabel.innerText = `${amb} ${ambVol}%`;
+        if (tlAmbBadge) tlAmbBadge.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // JSON SYNC & AUTO-SAVE
+    // =========================================================================
+    function syncConfigToJsonEditor() {
+      const editor = document.getElementById('jsonEditor');
+      if (editor && document.activeElement !== editor) {
+        editor.value = JSON.stringify(currentConfig, null, 2);
+      }
+    }
+
+    function onJsonEditorInput() {
+      const editor = document.getElementById('jsonEditor');
+      try {
+        currentConfig = JSON.parse(editor.value);
+        syncConfigToControls();
+        updateMockupPreview();
+        queueAutoSave();
+      } catch (e) {}
+    }
+
+    function toggleAutoSaveState() {
+      autoSaveEnabled = document.getElementById('autoSaveToggle').checked;
+      updateAutoSaveBadge(autoSaveEnabled, autoSaveEnabled ? 'حفظ تلقائي نشط' : 'الحفظ التلقائي متوقف');
+    }
+
+    function queueAutoSave() {
+      if (!autoSaveEnabled) return;
+      clearTimeout(autoSaveDebounceTimer);
+      autoSaveDebounceTimer = setTimeout(executeSaveOperation, 300);
+    }
+
+    async function executeSaveOperation() {
+      const jsonStr = JSON.stringify(currentConfig, null, 2);
+      localStorage.setItem('quran_reel_config', jsonStr);
+      let saved = false;
+
+      if (directFileHandle) {
+        try {
+          const w = await directFileHandle.createWritable();
+          await w.write(jsonStr);
+          await w.close();
+          saved = true;
+          updateAutoSaveBadge(true, `محفوظ في ${directFileHandle.name}`);
+        } catch (e) {}
+      }
+
+      if (!saved) {
+        for (const ep of [`${API_BASE}/api/config`, '/api/config']) {
+          try {
+            const res = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: jsonStr });
+            if (res.ok) { saved = true; updateAutoSaveBadge(true, 'متصل • محفوظ تلقائياً'); break; }
+          } catch (e) {}
+        }
+      }
+
+      const t = document.getElementById('lastSavedTime');
+      if (t) t.innerText = `آخر حفظ: ${new Date().toLocaleTimeString('ar-SA')}`;
+      if (saved) flashPulseDot();
+    }
+
+    async function linkDirectConfigFile() {
+      if (!('showSaveFilePicker' in window)) { downloadConfigFile(); return; }
+      try {
+        directFileHandle = await window.showSaveFilePicker({
+          suggestedName: 'reel_config.json',
+          types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+        });
+        await executeSaveOperation();
+        const lbl = document.getElementById('headerLinkLabel');
+        if (lbl) lbl.innerText = `متصل: ${directFileHandle.name}`;
+        showToast('تم ربط ملف الإعدادات بنجاح');
+      } catch (e) {}
+    }
+
+    async function manualSaveNow() {
+      await executeSaveOperation();
+      showToast('تم حفظ الإعدادات بنجاح');
+    }
+
+    function importJsonFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          currentConfig = JSON.parse(evt.target.result);
+          syncConfigToControls();
+          syncConfigToJsonEditor();
+          updateMockupPreview();
+          queueAutoSave();
+          pushHistory();
+          showToast(`تم استيراد ${file.name}`);
+        } catch (err) { showToast('ملف JSON غير صالح', '⚠️'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function updateAutoSaveBadge(ok, text) {
+      const lbl = document.getElementById('autoSaveLabel');
+      const dot = document.getElementById('syncPulseDot');
+      if (lbl) lbl.innerText = text;
+      if (dot) dot.className = `w-1.5 h-1.5 rounded-full transition-transform ${ok ? 'bg-accent' : 'bg-amber-400'}`;
+    }
+
+    function flashPulseDot() {
+      const dot = document.getElementById('syncPulseDot');
+      if (!dot) return;
+      dot.classList.add('scale-150');
+      setTimeout(() => dot.classList.remove('scale-150'), 300);
+    }
+
+    function formatJsonText() {
+      try {
+        const el = document.getElementById('jsonEditor');
+        el.value = JSON.stringify(JSON.parse(el.value), null, 2);
+        queueAutoSave();
+        showToast('تم تنسيق JSON');
+      } catch (e) { showToast('يرجى إصلاح أخطاء JSON أولاً', '⚠️'); }
+    }
+
+    function copyJsonText() {
+      navigator.clipboard.writeText(document.getElementById('jsonEditor').value).then(() => showToast('تم نسخ JSON'));
+    }
+
+    function copyCliCommand() {
+      navigator.clipboard.writeText('python generate_reel.py --config reel_config.json').then(() => showToast('تم نسخ أمر التشغيل'));
+    }
+
+    function downloadConfigFile() {
+      const blob = new Blob([JSON.stringify(currentConfig, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'reel_config.json';
+      a.click();
+    }
+
+    // =========================================================================
+    // FINAL EXPORTS GALLERY
+    // =========================================================================
+    async function refreshFinalReels() {
+      for (const ep of [`${API_BASE}/api/outputs`, '/api/outputs']) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.reels)) {
+              finalReelsList = data.reels;
+              renderFinalReelsUI();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      renderFinalReelsUI();
+    }
+
+    function formatReelTitle(filename) {
+      const m = String(filename || '').match(/surah_(\d+)_(\d+)_(\d+)/i);
+      if (m) {
+        const sid = parseInt(m[1], 10);
+        const fromA = parseInt(m[2], 10);
+        const toA = parseInt(m[3], 10);
+        const sName = SURAH_MAP[sid] ? SURAH_MAP[sid].name : `رقم ${sid}`;
+        return fromA === toA ? `سورة ${sName} (${fromA})` : `سورة ${sName} (${fromA}–${toA})`;
+      }
+      return String(filename || '').replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+    }
+
+    function formatReelDate(ts) {
+      if (!ts) return '';
+      try {
+        const d = new Date(ts * 1000);
+        return d.toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' });
+      } catch (e) { return ''; }
+    }
+
+    function renderFinalReelsUI() {
+      const container = document.getElementById('finalReelsCardsContainer');
+      const countBadge = document.getElementById('finalReelsCountBadge');
+      const railBadge = document.getElementById('railExportsCount');
+      if (countBadge) countBadge.innerText = `${finalReelsList.length} فيديو مصدّر`;
+      if (railBadge) railBadge.innerText = finalReelsList.length;
+      if (!container) return;
+
+      container.innerHTML = '';
+      if (finalReelsList.length === 0) {
+        container.innerHTML = '<div class="py-10 text-center text-xs text-slate-500">لا توجد فيديوهات مصدرة بعد. اضغط على "تصدير الريلز" لبدء الإنتاج.</div>';
+        return;
+      }
+
+      finalReelsList.forEach(reel => {
+        const humanTitle = formatReelTitle(reel.filename);
+        const dateStr = formatReelDate(reel.modified);
+        const metaParts = [`${reel.size_mb} MB`, dateStr].filter(Boolean).join(' • ');
+        const card = document.createElement('div');
+        card.className = "rounded-xl bg-surface2/50 overflow-hidden transition hover:bg-surface2";
+        card.innerHTML = `
+          <div class="relative h-44 bg-black">
+            <video src="${escapeHtml(reel.path)}" controls preload="metadata" playsinline class="w-full h-full object-cover"></video>
+          </div>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(humanTitle)}</div>
+              <div class="text-[10px] text-slate-400 truncate mt-0.5" title="${escapeHtml(reel.filename)}">
+                <span class="font-mono">${escapeHtml(metaParts)}</span> • <bdi dir="ltr" class="font-mono text-slate-500">${escapeHtml(reel.filename)}</bdi>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a href="${escapeHtml(reel.path)}" download="${escapeHtml(reel.filename)}" class="px-2.5 py-1 rounded-lg bg-accent-muted hover:bg-accent text-accent hover:text-[#04110c] text-[10px] font-bold transition">تنزيل</a>
+              <button type="button" onclick="copyFilePath('${escapeAttrJs(reel.path)}')" class="w-7 h-7 rounded-lg bg-surface0 hover:bg-white/10 text-slate-300 text-[10px] cursor-pointer" title="نسخ المسار">📋</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function copyFilePath(path) {
+      navigator.clipboard.writeText(path).then(() => showToast('تم نسخ المسار'));
+    }
+
+    // =========================================================================
+    // ASYNC RENDER ENGINE & COMPACT HEADER LOADING BAR
+    // =========================================================================
+    let renderPollTimer = null;
+
+    function hideRenderBar() {
+      const c = document.getElementById('renderProgressContainer');
+      if (c) c.classList.add('hidden');
+    }
+
+    function updateRenderLoadingBar(state) {
+      const container = document.getElementById('renderProgressContainer');
+      const fill = document.getElementById('renderProgressFill');
+      const pctEl = document.getElementById('renderProgressPct');
+      const stageEl = document.getElementById('renderStageText');
+      const iconEl = document.getElementById('renderStageIcon');
+      const elapsedEl = document.getElementById('renderElapsedText');
+      const detailEl = document.getElementById('renderDetailText');
+      if (!container) return;
+
+      container.classList.remove('hidden');
+      const pct = Math.max(0, Math.min(100, Math.round(state.progress || 0)));
+      if (fill) fill.style.width = `${pct}%`;
+      if (pctEl) pctEl.innerText = `${pct}%`;
+      if (stageEl && state.stage) stageEl.innerText = state.stage;
+      if (detailEl) detailEl.innerText = state.detail || '';
+
+      if (elapsedEl && state.started_at) {
+        const secs = Math.max(0, Math.floor((Date.now() / 1000) - state.started_at));
+        elapsedEl.innerText = formatTimeMMSS(secs);
+      }
+
+      if (iconEl) {
+        if (state.status === 'done') { iconEl.classList.remove('animate-spin'); iconEl.innerText = '✅'; }
+        else if (state.status === 'error') { iconEl.classList.remove('animate-spin'); iconEl.innerText = '❌'; }
+        else { iconEl.classList.add('animate-spin'); iconEl.innerText = '⚙️'; }
+      }
+    }
+
+    function setRenderButtonBusy(busy) {
+      const btn = document.getElementById('headerRenderBtn');
+      const icon = document.getElementById('renderIcon');
+      const text = document.getElementById('renderBtnText');
+      if (btn) btn.disabled = busy;
+      if (icon) icon.innerText = busy ? '⏳' : '🚀';
+      if (text) text.innerText = busy ? 'جاري التصدير...' : 'تصدير الريلز';
+    }
+
+    async function checkOngoingRenderStatus() {
+      for (const ep of [`${API_BASE}/api/render_status`, '/api/render_status']) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const st = await res.json();
+            if (st && st.running) {
+              setRenderButtonBusy(true);
+              updateRenderLoadingBar(st);
+              startRenderPolling();
+            }
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    function startRenderPolling() {
+      if (renderPollTimer) clearInterval(renderPollTimer);
+      renderPollTimer = setInterval(async () => {
+        for (const ep of [`${API_BASE}/api/render_status`, '/api/render_status']) {
+          try {
+            const res = await fetch(ep, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const st = await res.json();
+            updateRenderLoadingBar(st);
+            if (!st.running) {
+              clearInterval(renderPollTimer);
+              renderPollTimer = null;
+              setRenderButtonBusy(false);
+              if (st.status === 'done') {
+                showToast('تم تصدير الفيديو بنجاح! افتح تبويب التصديرات.', '✅');
+                await refreshFinalReels();
+                toggleResourceDrawer('exports', true);
+              } else if (st.status === 'error') {
+                showToast(`خطأ أثناء الرندرة: ${st.error || 'حدث خطأ'}`, '❌');
+              }
+            }
+            return;
+          } catch (e) {}
+        }
+      }, 500);
+    }
+
+    async function triggerRenderReel() {
+      setRenderButtonBusy(true);
+      updateRenderLoadingBar({
+        status: 'running', running: true, progress: 5,
+        stage: 'جاري حفظ الإعدادات وبدء الرندرة...', started_at: Date.now() / 1000
+      });
+
+      for (const ep of [`${API_BASE}/api/config`, '/api/config']) {
+        try {
+          const r = await fetch(ep, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(currentConfig, null, 2)
+          });
+          if (r.ok) break;
+        } catch (e) {}
+      }
+
+      let started = false;
+      for (const ep of [`${API_BASE}/api/render`, '/api/render']) {
+        try {
+          const res = await fetch(ep, { method: 'POST' });
+          if (res.ok) {
+            updateRenderLoadingBar(await res.json());
+            startRenderPolling();
+            started = true;
+            break;
+          }
+        } catch (e) {}
+      }
+
+      if (!started) {
+        setRenderButtonBusy(false);
+        updateRenderLoadingBar({ status: 'error', running: false, progress: 0, stage: 'تعذر الاتصال بالسيرفر المحلي' });
+        showToast('شغّل اختصار Quran Reels Studio أولاً', '⚠️');
+      }
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(message, icon = '✅') {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toastMsg').innerText = message;
+      document.getElementById('toastIcon').innerText = icon;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'pointer-events-none'), 2400);
+    }
+  </script>
+</body>
+</html>
