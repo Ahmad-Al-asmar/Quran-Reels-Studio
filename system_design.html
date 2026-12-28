@@ -99,7 +99,9 @@
       --hairline: rgba(255, 255, 255, 0.06);
       --accent: #10B981;
       --accent-soft: rgba(16, 185, 129, 0.14);
+      --dir-flip: 1;
     }
+    html[dir="ltr"] { --dir-flip: -1; }
 
     * { box-sizing: border-box; }
 
@@ -365,14 +367,9 @@
         <span>الفيديو</span>
       </button>
 
-      <button type="button" data-tab="fonts" onclick="toggleResourceDrawer('fonts')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer text-slate-400 hover:text-white hover:bg-surface2/60">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 20 7-16 7 16"/><path d="M6.5 14h9"/></svg>
-        <span>الخطوط</span>
-      </button>
-
       <button type="button" data-tab="audio" onclick="toggleResourceDrawer('audio')" class="rail-btn w-14 py-2 rounded-xl flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition cursor-pointer text-slate-400 hover:text-white hover:bg-surface2/60">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        <span>الصوتيات</span>
+        <span>الصوت</span>
       </button>
 
       <div class="w-8 h-px bg-white/10 my-1"></div>
@@ -518,10 +515,15 @@
       <!-- Drawer Panel: LIVE FONTS PICKER -->
       <div id="drawer-fonts" class="drawer-panel hidden flex-1 flex flex-col min-h-0">
         <div class="px-4 py-3 hairline-b shrink-0 space-y-2">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-bold text-white">معرض الخطوط الحي</h2>
-              <p id="fontCountDisplay" class="text-[11px] text-slate-400">مرر المؤشر للمعاينة الفورية</p>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" onclick="toggleResourceDrawer('text', true)" title="العودة للنصوص" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs shrink-0 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" style="transform: scaleX(var(--dir-flip, 1));" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-white truncate">معرض الخطوط الحي</h2>
+                <p id="fontCountDisplay" class="text-[11px] text-slate-400 truncate">مرر المؤشر للمعاينة الفورية</p>
+              </div>
             </div>
             <div class="flex items-center gap-1">
               <button type="button" onclick="triggerFontFilePicker()" title="تثبيت خط جديد (.ttf/.otf)" class="px-2 py-1 rounded-lg bg-accent-muted hover:bg-accent text-accent hover:text-[#04110c] text-[10px] font-bold transition cursor-pointer">+ خط</button>
@@ -551,12 +553,12 @@
         </div>
       </div>
 
-      <!-- Drawer Panel: AUDIO & RECORDINGS -->
+      <!-- Drawer Panel: UNIFIED AUDIO (RECITER + RECORDINGS + AMBIENT) -->
       <div id="drawer-audio" class="drawer-panel hidden flex-1 flex flex-col min-h-0">
         <div class="px-4 py-3 hairline-b shrink-0 flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-bold text-white">الأصوات المحيطية</h2>
-            <p id="audioCountBadge" class="text-[11px] text-slate-400">مكتبة أصوات الخلفية</p>
+            <h2 id="audioDrawerTitle" class="text-sm font-bold text-white">الصوت والتلاوة</h2>
+            <p id="audioCountBadge" class="text-[11px] text-slate-400">القارئ والأصوات المحيطية</p>
           </div>
           <div class="flex items-center gap-1">
             <button type="button" onclick="triggerAudioFilePicker()" title="اختيار ملف صوتي" class="w-7 h-7 rounded-lg bg-surface2/80 hover:bg-surface2 text-slate-300 hover:text-white flex items-center justify-center text-xs transition cursor-pointer">+</button>
@@ -565,7 +567,59 @@
           </div>
         </div>
 
-        <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
+        <div class="flex-1 overflow-y-auto p-3 space-y-3">
+          <!-- Reciter Selector (single source of truth) -->
+          <div class="p-3 rounded-xl bg-surface2/40 space-y-2.5">
+            <label id="lblReciterLabel" class="block text-[11px] font-semibold text-slate-300">القارئ</label>
+            <select id="ctrlReciter" onchange="onControlChange()" class="w-full bg-surface0 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
+              <optgroup label="القراء المتاحون">
+                <option value="alafasy">مشاري راشد العفاسي</option>
+                <option value="dossari">ياسر الدوسري</option>
+                <option value="husary">محمود خليل الحصري (مرتل)</option>
+                <option value="husary_mujawwad">محمود خليل الحصري (مجود)</option>
+                <option value="minshawi">محمد صديق المنشاوي (مرتل)</option>
+                <option value="minshawi_mujawwad">محمد صديق المنشاوي (مجود)</option>
+                <option value="abdulbasit">عبدالباسط عبدالصمد (مرتل)</option>
+                <option value="abdulbasit_mujawwad">عبدالباسط عبدالصمد (مجود)</option>
+                <option value="muaiqly">ماهر المعيقلي</option>
+                <option value="nufais">أحمد النفيس</option>
+                <option value="diya">عمر ضياء الدين</option>
+                <option value="ousi">عبدالرحمن العوسي</option>
+                <option value="turki">عبدالعزيز التركي</option>
+                <option value="yamani">وديع اليمني</option>
+                <option value="rifai">هاني الرفاعي</option>
+              </optgroup>
+              <optgroup label="ملف خاص">
+                <option value="custom">تسجيل صوتي خاص (My Recording)</option>
+              </optgroup>
+            </select>
+
+            <!-- Custom User Recording Panel -->
+            <div id="customRecordingPanel" class="hidden pt-2 border-t border-white/10 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-white">تسجيلك الخاص</span>
+                <button type="button" onclick="document.getElementById('ctrlCustomRecFilePicker').click()" class="px-2 py-1 rounded-lg bg-accent-muted text-accent text-[10px] font-semibold cursor-pointer">+ رفع ملف</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <select id="ctrlCustomRecSelect" onchange="onCustomRecSelectChanged(this.value)" class="flex-1 min-w-0 bg-surface0 rounded-lg px-2 py-1.5 text-[11px] text-white">
+                  <option value="">-- اختر تسجيلاً --</option>
+                </select>
+                <button type="button" onclick="openSystemFolder('recordings')" title="فتح مجلد التسجيلات" class="w-7 h-7 rounded-lg bg-surface0 text-slate-300 hover:text-white text-xs cursor-pointer">📂</button>
+                <button type="button" onclick="loadCustomRecordings(false)" title="تحديث" class="w-7 h-7 rounded-lg bg-surface0 text-slate-300 hover:text-white text-xs cursor-pointer">↻</button>
+              </div>
+              <div id="customRecInfoBox" class="hidden space-y-1.5">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span id="customRecActiveName" class="text-accent font-medium truncate">--</span>
+                  <span id="customRecActiveMeta" class="text-slate-400 font-mono shrink-0">--</span>
+                </div>
+                <audio id="customRecAudioPreview" controls class="w-full h-7"></audio>
+              </div>
+            </div>
+          </div>
+
+          <div class="h-px bg-white/5"></div>
+          <div id="lblAmbientSection" class="text-[11px] font-semibold text-slate-400 px-1">الأصوات المحيطية</div>
+
           <!-- None Option Card -->
           <button type="button" id="audioNoneCard" onclick="selectBackgroundAudio('none')" class="w-full p-3 rounded-xl bg-surface2/60 hover:bg-surface2 text-right transition flex items-center justify-between cursor-pointer">
             <div>
@@ -803,11 +857,16 @@
           <!-- Sub-panel: STYLE -->
           <div id="tsub-style" class="tsub-panel space-y-4">
             <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label class="text-[11px] font-medium text-slate-400">نوع الخط</label>
-                <button type="button" onclick="toggleResourceDrawer('fonts', true)" class="text-[10px] text-accent hover:underline cursor-pointer">فتح المعرض الحي</button>
-              </div>
-              <select id="ctrlFont" onchange="onControlChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
+              <label class="block text-[11px] font-medium text-slate-400 mb-1.5">الخط</label>
+              <button type="button" id="activeFontCardBtn" onclick="toggleResourceDrawer('fonts', true)" class="w-full p-3 rounded-xl bg-surface2/70 hover:bg-surface2 ring-1 ring-white/5 hover:ring-accent/50 transition flex items-center justify-between gap-2 text-start cursor-pointer">
+                <div class="min-w-0">
+                  <div id="activeFontCardName" class="text-sm text-white truncate leading-snug" style="font-family: 'Aref Ruqaa', serif;">Aref Ruqaa</div>
+                  <div id="activeFontFileName" class="mt-0.5 text-[10px] text-slate-400 font-mono truncate"></div>
+                </div>
+                <span id="changeFontBadge" class="shrink-0 px-2 py-1 rounded-lg bg-accent-muted text-accent text-[10px] font-bold">تغيير ↗</span>
+              </button>
+              <!-- Hidden compatibility select synced by populateFontsUI() -->
+              <select id="ctrlFont" onchange="onControlChange()" class="hidden">
                 <option value="Othmani">Othmani (Othmani.ttf)</option>
                 <option value="Aref Ruqaa">Aref Ruqaa (رقعة)</option>
                 <option value="Amiri Quran">Amiri Quran</option>
@@ -818,7 +877,6 @@
                 <option value="DecoType Naskh Variants">DecoType Naskh Variants</option>
                 <option value="Farsi Simple Bold">Farsi Simple Bold</option>
               </select>
-              <div id="activeFontFileName" class="mt-1 text-[10px] text-slate-500 font-mono truncate"></div>
             </div>
 
             <!-- Font Size -->
@@ -991,60 +1049,25 @@
           </label>
         </div>
 
-        <!-- CONTEXT 3: AUDIO INSPECTOR -->
+        <!-- CONTEXT 3: AUDIO INSPECTOR (TUNING ONLY — SELECTION IN RIGHT DRAWER) -->
         <div id="inspector-audio" class="inspector-panel hidden space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold text-white">الصوت والتلاوة</h3>
-            <button type="button" onclick="toggleResourceDrawer('audio', true)" class="text-[10px] text-accent hover:underline cursor-pointer">مكتبة الأصوات</button>
-          </div>
+          <h3 class="text-xs font-bold text-white">ضبط الصوت والتوقيت</h3>
 
-          <!-- Reciter Select -->
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1.5">القارئ</label>
-            <select id="ctrlReciter" onchange="onControlChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
-              <optgroup label="القراء المتاحون">
-                <option value="alafasy">مشاري راشد العفاسي</option>
-                <option value="dossari">ياسر الدوسري</option>
-                <option value="husary">محمود خليل الحصري (مرتل)</option>
-                <option value="husary_mujawwad">محمود خليل الحصري (مجود)</option>
-                <option value="minshawi">محمد صديق المنشاوي (مرتل)</option>
-                <option value="minshawi_mujawwad">محمد صديق المنشاوي (مجود)</option>
-                <option value="abdulbasit">عبدالباسط عبدالصمد (مرتل)</option>
-                <option value="abdulbasit_mujawwad">عبدالباسط عبدالصمد (مجود)</option>
-                <option value="muaiqly">ماهر المعيقلي</option>
-                <option value="nufais">أحمد النفيس</option>
-                <option value="diya">عمر ضياء الدين</option>
-                <option value="ousi">عبدالرحمن العوسي</option>
-                <option value="turki">عبدالعزيز التركي</option>
-                <option value="yamani">وديع اليمني</option>
-                <option value="rifai">هاني الرفاعي</option>
-              </optgroup>
-              <optgroup label="ملف خاص">
-                <option value="custom">تسجيل صوتي خاص (My Recording)</option>
-              </optgroup>
-            </select>
-          </div>
+          <!-- Active Audio Summary Card (opens unified Audio drawer) -->
+          <button type="button" id="activeAudioCardBtn" onclick="toggleResourceDrawer('audio', true)" class="w-full p-3 rounded-xl bg-surface2/70 hover:bg-surface2 ring-1 ring-white/5 hover:ring-accent/50 transition flex items-center justify-between gap-2 text-start cursor-pointer">
+            <div class="min-w-0 space-y-0.5">
+              <div id="activeAudioReciterName" class="text-xs font-bold text-white truncate">مشاري راشد العفاسي</div>
+              <div id="activeAudioAmbientName" class="text-[10px] text-slate-400 truncate">بدون صوت محيطي</div>
+            </div>
+            <span id="changeAudioBadge" class="shrink-0 px-2 py-1 rounded-lg bg-accent-muted text-accent text-[10px] font-bold">تغيير ↗</span>
+          </button>
 
-          <!-- Custom User Recording Panel -->
-          <div id="customRecordingPanel" class="hidden p-3 rounded-xl bg-surface2/60 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-white">تسجيلك الخاص</span>
-              <button type="button" onclick="document.getElementById('ctrlCustomRecFilePicker').click()" class="px-2 py-1 rounded-lg bg-accent-muted text-accent text-[10px] font-semibold cursor-pointer">+ رفع ملف</button>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <select id="ctrlCustomRecSelect" onchange="onCustomRecSelectChanged(this.value)" class="flex-1 min-w-0 bg-surface0 rounded-lg px-2 py-1.5 text-[11px] text-white">
-                <option value="">-- اختر تسجيلاً --</option>
-              </select>
-              <button type="button" onclick="openSystemFolder('recordings')" title="فتح مجلد التسجيلات" class="w-7 h-7 rounded-lg bg-surface0 text-slate-300 hover:text-white text-xs cursor-pointer">📂</button>
-              <button type="button" onclick="loadCustomRecordings(false)" title="تحديث" class="w-7 h-7 rounded-lg bg-surface0 text-slate-300 hover:text-white text-xs cursor-pointer">↻</button>
-            </div>
-            <div id="customRecInfoBox" class="hidden space-y-1.5">
-              <div class="flex items-center justify-between text-[10px]">
-                <span id="customRecActiveName" class="text-accent font-medium truncate">--</span>
-                <span id="customRecActiveMeta" class="text-slate-400 font-mono shrink-0">--</span>
-              </div>
-              <audio id="customRecAudioPreview" controls class="w-full h-7"></audio>
-            </div>
+          <!-- Hidden compatibility select synced by populateBackgroundAudioUI() -->
+          <select id="ctrlAmbient" onchange="onControlChange()" class="hidden">
+            <option value="none">بدون صوت محيطي</option>
+          </select>
+          <div id="activeAudioFileDisplay" class="hidden">
+            <span id="activeAudioFileName"></span>
           </div>
 
           <!-- Smart Timing Offset (Single Unified Control) -->
@@ -1058,19 +1081,6 @@
               <button type="button" onclick="nudgeOffset(-0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">-0.2 ث</button>
               <button type="button" onclick="nudgeOffset(0, true)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-400 cursor-pointer">تصفير</button>
               <button type="button" onclick="nudgeOffset(0.2)" class="flex-1 py-1 rounded-lg bg-surface0 hover:bg-surface2 text-slate-300 cursor-pointer">+0.2 ث</button>
-            </div>
-          </div>
-
-          <div class="h-px bg-white/5"></div>
-
-          <!-- Ambient Audio Select -->
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1.5">صوت الخلفية المحيطي</label>
-            <select id="ctrlAmbient" onchange="onControlChange()" class="w-full bg-surface2 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-accent">
-              <option value="none">بدون صوت محيطي</option>
-            </select>
-            <div id="activeAudioFileDisplay" class="hidden mt-1 text-[10px] text-slate-400 truncate">
-              <span id="activeAudioFileName"></span>
             </div>
           </div>
 
@@ -1282,9 +1292,9 @@
         tourBtn: 'جولة', fontCatalogTitle: 'خطوط إضافية للتنزيل (SIL OFL)', fontDownload: 'تنزيل', fontInstalled: 'مثبّت ✓', fontDownloading: 'جارٍ...',
         tourPrev: 'السابق', tourNext: 'التالي', tourFinish: 'ابدأ العمل ✓', tourSkip: 'تخطي',
         tourSteps: [
-          { title: 'شريط الأدوات الرئيسي', body: 'تنقّل بسرعة بين النصوص، مكتبة الفيديو، معرض الخطوط، الأصوات المحيطية، وسجل التصديرات النهائية.' },
+          { title: 'شريط الأدوات الرئيسي (4 أيقونات)', body: 'أصبح أبسط وأوضح: النصوص، الفيديو، الصوت، والتصديرات. النقر على أي أيقونة يفتح خصائصها تلقائياً على اليسار.' },
           { title: 'اختيار السورة والمشاهد', body: 'اختر السورة ونطاق الآيات لتُجلب العبارات تلقائياً بتقسيم متوازن. يمكنك السحب لإعادة الترتيب أو النقر للتعديل المباشر.' },
-          { title: 'مكتبة الخطوط الحيّة (15+ خطاً)', body: 'مرّر المؤشر فوق أي خط لمعاينة الآية الفعلية فوراً على شاشة الهاتف. بالأسفل يمكنك تنزيل خطوط SIL OFL إضافية بنقرة واحدة.' },
+          { title: 'مكتبة الخطوط الحيّة (15+ خطاً)', body: 'تُفتح مباشرة من بطاقة الخط في تبويب «النص». مرّر المؤشر لمعاينة الآية فوراً أو نزّل خطوط SIL OFL إضافية بنقرة واحدة.' },
           { title: 'خلفيات الفيديو والمونتاج', body: 'مرّر المؤشر لمعاينة أي مقطع بصمت، وانقر لاختياره كخلفية أو لبناء تسلسل متعدد المقاطع بانتقالات ناعمة.' },
           { title: 'معاينة الهاتف الحيّة (9:16)', body: 'تبقى أمامك طوال الوقت. انقر على النص لتعديله مباشرة، واستخدم «معاينة صافية» لإخفاء عناصر Reels الوهمية.' },
           { title: 'الشريط الزمني التفاعلي', body: 'انقر أو اسحب مؤشر التشغيل الأخضر للقفز إلى أي ثانية ومراجعة تزامن الفيديو والنص والصوت.' },
@@ -1313,9 +1323,9 @@
         tourBtn: 'Tour', fontCatalogTitle: 'More SIL OFL Fonts', fontDownload: 'Get', fontInstalled: 'Installed ✓', fontDownloading: '...',
         tourPrev: 'Back', tourNext: 'Next', tourFinish: 'Start Creating ✓', tourSkip: 'Skip',
         tourSteps: [
-          { title: 'Workspace Navigation', body: 'Quickly switch between Text & Verses, Video Backgrounds, Live Fonts, Ambient Audio, and Final Exports.' },
+          { title: 'Workspace Navigation (4 Icons)', body: 'Clean and unified: Text, Videos, Audio, and Exports. Clicking any tab auto-syncs the left Inspector.' },
           { title: 'Surah & Scene Cards', body: 'Pick a surah and ayah range to auto-sync balanced phrases. Drag cards to reorder or click to edit.' },
-          { title: 'Live Font Gallery (15+ Fonts)', body: 'Hover any Arabic font to preview your actual verse live on the phone. Download extra SIL OFL fonts below with one click.' },
+          { title: 'Live Font Gallery (15+ Fonts)', body: 'Opened right from the Font card under Text. Hover any Arabic font to preview live, or download extra SIL OFL fonts below.' },
           { title: 'Video Library & Sequences', body: 'Hover clips to preview silently and click to pick a single background or build a multi-clip montage.' },
           { title: 'Live 9:16 Canvas', body: 'Always visible while editing. Click the verse to edit inline and toggle Clean View to hide overlay chrome.' },
           { title: 'Interactive Mini-Timeline', body: 'Click or drag the emerald playhead to scrub across video clips, verse phrases, and audio.' },
@@ -1344,9 +1354,9 @@
         tourBtn: 'Visite', fontCatalogTitle: 'Plus de polices (SIL OFL)', fontDownload: 'Obtenir', fontInstalled: 'Installée ✓', fontDownloading: '...',
         tourPrev: 'Précédent', tourNext: 'Suivant', tourFinish: 'Commencer ✓', tourSkip: 'Passer',
         tourSteps: [
-          { title: 'Barre de navigation', body: 'Passez rapidement du texte aux vidéos, polices, sons d’ambiance et exports finaux.' },
+          { title: 'Barre de navigation (4 icônes)', body: 'Épurée et synchronisée : Texte, Vidéos, Audio et Exports. Chaque onglet ouvre automatiquement ses réglages.' },
           { title: 'Sourate & scènes', body: 'Choisissez une sourate et des versets pour générer des phrases équilibrées. Réorganisez par glisser-déposer.' },
-          { title: 'Galerie de polices (15+)', body: 'Survolez une police pour prévisualiser votre verset en direct. Téléchargez d’autres polices SIL OFL en un clic.' },
+          { title: 'Galerie de polices (15+)', body: 'S’ouvre depuis la carte Police sous Texte. Survolez pour prévisualiser ou téléchargez des polices SIL OFL.' },
           { title: 'Vidéothèque & montage', body: 'Survolez pour prévisualiser et cliquez pour créer un fond unique ou une séquence multi-clips.' },
           { title: 'Aperçu téléphone 9:16', body: 'Toujours visible. Cliquez sur le texte pour éditer et activez Vue pure pour masquer l’interface fictive.' },
           { title: 'Timeline interactive', body: 'Cliquez ou glissez le curseur vert pour parcourir la vidéo, le texte et l’audio.' },
@@ -1375,9 +1385,9 @@
         tourBtn: 'Tur', fontCatalogTitle: 'Ek SIL OFL Yazı Tipleri', fontDownload: 'İndir', fontInstalled: 'Kurulu ✓', fontDownloading: '...',
         tourPrev: 'Geri', tourNext: 'İleri', tourFinish: 'Başla ✓', tourSkip: 'Atla',
         tourSteps: [
-          { title: 'Araç Çubuğu', body: 'Metin, Video, Yazı Tipi, Ortam Sesleri ve Çıktılar sekmeleri arasında hızlıca geçiş yapın.' },
+          { title: 'Araç Çubuğu (4 Simge)', body: 'Sade ve senkronize: Metin, Video, Ses ve Çıktılar. Her sekme kendi ayar panelini otomatik açar.' },
           { title: 'Sure ve Sahne Kartları', body: 'Sure ve ayet aralığını seçin; dengeli cümleler otomatik oluşturulsun. Sürükleyip sıralayın.' },
-          { title: 'Canlı Font Galerisi (15+ Font)', body: 'Ayetinizi canlı görmek için fontun üzerine gelin. Aşağıdan tek tıkla ek SIL OFL fontlar indirin.' },
+          { title: 'Canlı Font Galerisi (15+ Font)', body: 'Metin sekmesindeki Font kartından açılır. Canlı görmek için üzerine gelin veya ek SIL OFL fontlar indirin.' },
           { title: 'Video Kütüphanesi', body: 'Önizlemek için üzerine gelin, tekli veya çoklu klip dizisi oluşturmak için tıklayın.' },
           { title: 'Canlı 9:16 Önizleme', body: 'Her zaman görünür. Metne tıklayarak düzenleyin, Temiz Görünüm ile sahte ikonları gizleyin.' },
           { title: 'Etkileşimli Zaman Çizelgesi', body: 'Video, metin ve ses akışında gezinmek için yeşil imleci tıklayın veya sürükleyin.' },
@@ -1459,7 +1469,12 @@
       setTxt('#drawer-fonts h2', t('fontsTitle'));
       const fSearch = document.getElementById('fontSearchInput');
       if (fSearch) fSearch.placeholder = t('fontSearch');
-      setTxt('#drawer-audio h2', t('audioTitle'));
+      setTxt('#drawer-audio h2', currentUiLang === 'ar' ? 'الصوت والتلاوة' : (currentUiLang === 'fr' ? 'Audio & Récitation' : (currentUiLang === 'tr' ? 'Ses ve Tilavet' : 'Audio & Recitation')));
+      setTxt('#lblReciterLabel', t('reciterPrefix').replace(/[:\s]+$/, ''));
+      setTxt('#lblAmbientSection', t('audioTitle'));
+      const changeLbl = currentUiLang === 'ar' ? 'تغيير ↗' : (currentUiLang === 'fr' ? 'Changer ↗' : (currentUiLang === 'tr' ? 'Değiştir ↗' : 'Change ↗'));
+      setTxt('#changeFontBadge', changeLbl);
+      setTxt('#changeAudioBadge', changeLbl);
       setTxt('#audioNoneCard div.text-xs', t('audioNoneTitle'));
       setTxt('#audioNoneCard div.text-\\[10px\\]', t('audioNoneSub'));
       setTxt('#drawer-exports h2', t('exportsTitle'));
@@ -1738,7 +1753,13 @@
       document.querySelectorAll('.drawer-panel').forEach(p => p.classList.add('hidden'));
       const target = document.getElementById(`drawer-${tab}`);
       if (target) target.classList.remove('hidden');
-      updateRailActiveState(tab);
+      // Keep rail highlighted on 'text' when viewing the sub-panel 'fonts'
+      updateRailActiveState(tab === 'fonts' ? 'text' : tab);
+
+      // Auto-sync Left Inspector context with Right Resource Drawer
+      if (tab === 'text' || tab === 'fonts') setInspectorContext('text');
+      else if (tab === 'videos') setInspectorContext('background');
+      else if (tab === 'audio') setInspectorContext('audio');
 
       if (tab === 'fonts') populateFontsUI();
       if (tab === 'videos') populateDownloadedVideosUI();
@@ -2686,9 +2707,14 @@
       if (countDisp) countDisp.innerText = `${uniqueFonts.length} خط متاح • مرر للمعاينة الفورية`;
 
       const activeFile = document.getElementById('activeFontFileName');
+      const activeCardName = document.getElementById('activeFontCardName');
+      const activeFontObj = uniqueFonts.find(f => f.font_family === currentVal);
       if (activeFile) {
-        const obj = uniqueFonts.find(f => f.font_family === currentVal);
-        activeFile.innerText = obj ? obj.filename : '';
+        activeFile.innerText = activeFontObj ? activeFontObj.filename : '';
+      }
+      if (activeCardName) {
+        activeCardName.innerText = activeFontObj ? (activeFontObj.display_label || activeFontObj.font_family) : currentVal;
+        activeCardName.style.fontFamily = `'${escapeAttrJs(currentVal)}', 'Aref Ruqaa', serif`;
       }
 
       // Populate Live Font Picker List
@@ -3665,18 +3691,23 @@
       const rName = currentConfig.reciter === 'custom'
         ? ((currentConfig.audio && currentConfig.audio.custom_recording) || 'تسجيل خاص')
         : (reciterNames[currentConfig.reciter] || currentConfig.reciter);
-      if (recLabel) recLabel.innerText = `القارئ: ${rName}`;
+      if (recLabel) recLabel.innerText = `${t('reciterPrefix')} ${rName}`;
       if (tlRecLabel) tlRecLabel.innerText = rName;
+      const cardRecName = document.getElementById('activeAudioReciterName');
+      if (cardRecName) cardRecName.innerText = rName;
 
       const amb = (currentConfig.audio && (currentConfig.audio.ambient_filename || currentConfig.audio.ambient_preset)) || 'none';
       const ambVol = Math.round(((currentConfig.audio && currentConfig.audio.ambient_volume) || 0.15) * 100);
+      const cardAmbName = document.getElementById('activeAudioAmbientName');
       if (amb === 'none') {
         if (ambIcon) ambIcon.innerText = '🔇';
-        if (ambLabel) ambLabel.innerText = 'بدون صوت محيطي';
+        if (ambLabel) ambLabel.innerText = t('noAmbient');
+        if (cardAmbName) cardAmbName.innerText = t('noAmbient');
         if (tlAmbBadge) tlAmbBadge.classList.add('hidden');
       } else {
         if (ambIcon) ambIcon.innerText = '♪';
         if (ambLabel) ambLabel.innerText = `${amb} (${ambVol}%)`;
+        if (cardAmbName) cardAmbName.innerText = `${amb} (${ambVol}%)`;
         if (tlAmbLabel) tlAmbLabel.innerText = `${amb} ${ambVol}%`;
         if (tlAmbBadge) tlAmbBadge.classList.remove('hidden');
       }
