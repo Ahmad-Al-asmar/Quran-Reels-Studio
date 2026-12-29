@@ -75,7 +75,7 @@
 
 ### 1. استنساخ المستودع وتجهيز الإعدادات
 ```bash
-git clone https://github.com/Ahmad-Al-asmar/Quran-Reels-Studio.git
+git clone https://github.com/ahmadalasmar8/Quran-Reels-Studio.git
 cd Quran-Reels-Studio
 cp reel_config.example.json reel_config.json
 ```
